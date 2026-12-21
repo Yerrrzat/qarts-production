@@ -1,9 +1,9 @@
 /* ============================================================
    АДМИН-ПАНЕЛЬ Q-ARTS × ÖRLE (раздел #admin на главной)
-   Данные хранятся в Google Таблице, пароль проверяет Apps Script.
+   Заявки хранятся на сервере сайта (server/logic/leads.js), пароль проверяет он же.
    ============================================================ */
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbwcV_AhFkFySZrZl86-KCwi_MM_0SGqGCCxHD0UsehX5bR1O6EA1QE7duroUrSitD2W/exec";
+  var API = "/api/leads/admin";
   var STATUSES = ["Новый", "Разбор готов", "Отправлен", "Записан на пробное", "Не отвечает", "Не интересно"];
   var root = document.getElementById("admin-root");
   var key = "", rows = [], open = null;
@@ -89,7 +89,7 @@
       if (!res.ok) { key = ""; try { sessionStorage.removeItem("qarts-admin"); } catch (e) {} login(res.error === "bad_key" ? "Неверный пароль." : "Ошибка: " + res.error); return; }
       try { sessionStorage.setItem("qarts-admin", key); } catch (e) {}
       rows = res.rows.reverse(); render();
-    }).catch(function (e) { login("Нет связи с базой. Проверьте интернет и развёртывание скрипта."); throw e; });
+    }).catch(function (e) { login("Нет связи с базой. Проверьте интернет или попробуйте позже."); throw e; });
   }
 
   /* ---------- Панель ---------- */
@@ -98,7 +98,7 @@
     root.innerHTML = "";
     var box = el("div", "adm");
     var top = el("div", "adm-top");
-    var t = el("div"); t.append(el("h1", "", "База теста"), el("p", "muted", "Все, кто начал или прошёл тест. Данные из Google Таблицы «ORLE X Q ARTS»."));
+    var t = el("div"); t.append(el("h1", "", "База теста"), el("p", "muted", "Все, кто начал или прошёл тест."));
     var act = el("div"); act.style.display = "flex"; act.style.gap = "8px";
     var rb = el("button", "adm-ghost", "↻ Обновить"); rb.onclick = function () { rb.textContent = "Обновляем…"; load(); };
     var lo = el("button", "adm-ghost", "Выйти"); lo.onclick = function () { key = ""; try { sessionStorage.removeItem("qarts-admin"); } catch (e) {} login(); };

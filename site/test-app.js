@@ -226,15 +226,15 @@ var NEXT = {
 };
 
 /* ---------- Состояние ---------- */
-/* База: ответы уходят в Google Таблицу через веб-приложение Apps Script. */
-var SHEET_URL = "https://script.google.com/macros/s/AKfycbwcV_AhFkFySZrZl86-KCwi_MM_0SGqGCCxHD0UsehX5bR1O6EA1QE7duroUrSitD2W/exec";
+/* Ответы принимает сервер сайта (server/logic/leads.js), видны они в админке: #admin на главной */
+var LEADS_URL = "/api/leads";
 var sid = "";
 function newSid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function send(form, data) {
   data["form-name"] = form; data.session_id = sid;
   var body = new URLSearchParams(data).toString();
-  /* no-cors: ответ прочитать нельзя, поэтому ошибкой считается только сбой сети */
-  return fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body });
+  return fetch(LEADS_URL, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); });
 }
 var lang = "ru", role = null, band = null, info = {}, ans = {}, times = {}, idx = 0, result = null, shownAt = 0;
 try { var sl = localStorage.getItem("qarts-test-lang"); if (sl === "kz" || sl === "ru") lang = sl; } catch (e) {}

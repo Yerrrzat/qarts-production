@@ -1,7 +1,7 @@
 // «Путь к себе» — клиентское приложение (без сборки и фреймворков).
 (() => {
   const app = document.getElementById('app');
-  // Подсайт: приложение живёт по адресу /put/ на сайте Q-arts, сервер — Google Apps Script.
+  // Подсайт: приложение живёт по адресу /put/ на сайте Q-arts, сервер — папка server/ (адрес в config.js).
   const BASE = window.PKS_BASE || '/put';
   const appPath = () => (location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : location.pathname).replace(/^\/index\.html$/, '/') || '/';
   const withBase = p => (p.startsWith('/') && !p.startsWith(BASE + '/') && p !== BASE ? BASE + p : p);

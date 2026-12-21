@@ -1,0 +1,1455 @@
+{
+ "version": "292f743efc",
+ "builtAt": "2026-12-18T12:27:14.160Z",
+ "rules": {
+  "child-7-10": {
+   "1": {
+    "o1": [
+     "str:curiosity",
+     "dir:research"
+    ],
+    "o2": [
+     "str:ideas",
+     "dir:creativity"
+    ],
+    "o3": [
+     "dir:sport"
+    ],
+    "o4": [
+     "str:focus"
+    ],
+    "o5": [
+     "str:rapport",
+     "dir:communication"
+    ],
+    "o6": [
+     "str:independence"
+    ],
+    "o7": [
+     "str:care",
+     "dir:social"
+    ],
+    "o8": [
+     "str:problem_solving",
+     "dir:engineering"
+    ]
+   },
+   "3": {
+    "o2": [
+     "need:visible_result"
+    ],
+    "o4": [
+     "dir:research"
+    ],
+    "o5": [
+     "dir:creativity",
+     "dir:engineering"
+    ]
+   },
+   "5": {
+    "o1": [
+     "dir:creativity"
+    ],
+    "o2": [
+     "dir:music_stage"
+    ],
+    "o3": [
+     "dir:media"
+    ],
+    "o4": [
+     "dir:engineering"
+    ],
+    "o5": [
+     "dir:storytelling"
+    ],
+    "o6": [
+     "dir:sport"
+    ],
+    "o7": [
+     "dir:nature"
+    ],
+    "o8": [
+     "dir:research",
+     "str:problem_solving"
+    ],
+    "o9": [
+     "dir:tech"
+    ],
+    "o10": [
+     "dir:communication"
+    ],
+    "o11": [
+     "dir:social"
+    ],
+    "o12": [
+     "dir:entrepreneurship",
+     "str:ideas"
+    ]
+   },
+   "7": {
+    "o1": [
+     "dir:music_stage"
+    ],
+    "o2": [
+     "dir:media"
+    ],
+    "o3": [
+     "dir:music_stage",
+     "dir:communication"
+    ],
+    "o4": [
+     "dir:music_stage"
+    ],
+    "o5": [
+     "dir:media",
+     "dir:creativity"
+    ],
+    "o6": [
+     "dir:engineering"
+    ],
+    "o7": [
+     "dir:research"
+    ],
+    "o8": [
+     "dir:entrepreneurship"
+    ],
+    "o9": [
+     "dir:tech"
+    ],
+    "o10": [
+     "dir:organizing"
+    ],
+    "o11": [
+     "str:curiosity"
+    ]
+   },
+   "9": {
+    "o1": [
+     "str:ideas"
+    ],
+    "o2": [
+     "str:explaining",
+     "dir:communication"
+    ],
+    "o3": [
+     "str:handcraft",
+     "dir:creativity"
+    ],
+    "o4": [
+     "str:memory"
+    ],
+    "o5": [
+     "str:problem_solving",
+     "dir:research"
+    ],
+    "o6": [
+     "str:rapport",
+     "dir:communication"
+    ],
+    "o7": [
+     "str:organizing",
+     "dir:organizing"
+    ],
+    "o8": [
+     "str:storytelling",
+     "dir:storytelling"
+    ],
+    "o9": [
+     "str:handcraft",
+     "dir:engineering"
+    ],
+    "o10": [
+     "str:detail"
+    ],
+    "o11": [
+     "str:care",
+     "dir:social"
+    ],
+    "o12": [
+     "str:curiosity"
+    ]
+   },
+   "10": {
+    "o1": [
+     "str:persistence"
+    ],
+    "o2": [
+     "str:care"
+    ],
+    "o3": [
+     "str:ideas"
+    ],
+    "o4": [
+     "str:care"
+    ],
+    "o5": [
+     "dir:creativity"
+    ],
+    "o6": [
+     "str:memory"
+    ],
+    "o7": [
+     "str:initiative"
+    ],
+    "o8": [
+     "str:responsibility"
+    ]
+   },
+   "12": {
+    "o1": [
+     "str:persistence"
+    ],
+    "o2": [
+     "str:asks_help"
+    ],
+    "o3": [
+     "str:problem_solving"
+    ],
+    "o4": [
+     "str:persistence",
+     "need:safe_mistakes"
+    ],
+    "o5": [
+     "need:safe_mistakes"
+    ]
+   },
+   "13": {
+    "o1": [
+     "learn:listening"
+    ],
+    "o2": [
+     "learn:visual"
+    ],
+    "o3": [
+     "learn:hands_on"
+    ],
+    "o4": [
+     "learn:play"
+    ],
+    "o5": [
+     "learn:example"
+    ],
+    "o6": [
+     "learn:discussion"
+    ],
+    "o7": [
+     "learn:reading"
+    ]
+   },
+   "14": {
+    "o1": [
+     "dir:research"
+    ],
+    "o2": [
+     "str:ideas"
+    ],
+    "o3": [
+     "learn:hands_on",
+     "dir:engineering"
+    ],
+    "o4": [
+     "dir:communication"
+    ],
+    "o5": [
+     "need:peers",
+     "learn:discussion"
+    ],
+    "o6": [
+     "dir:research"
+    ]
+   },
+   "15": {
+    "o1": [
+     "str:openness"
+    ],
+    "o2": [
+     "str:openness"
+    ],
+    "o3": [
+     "learn:example"
+    ],
+    "o4": [
+     "need:safe_mistakes",
+     "need:confidence"
+    ],
+    "o5": [
+     "need:time_to_adapt"
+    ]
+   },
+   "16": {
+    "o1": [
+     "str:rapport"
+    ],
+    "o2": [
+     "need:time_to_adapt"
+    ],
+    "o3": [
+     "need:time_to_adapt"
+    ],
+    "o4": [
+     "need:time_to_adapt"
+    ]
+   },
+   "17": {
+    "o1": [
+     "str:shares_feelings"
+    ],
+    "o2": [
+     "need:own_time"
+    ],
+    "o4": [
+     "str:asks_help"
+    ],
+    "o5": [
+     "need:express_feelings"
+    ]
+   },
+   "18": {
+    "o1": [
+     "need:support"
+    ],
+    "o2": [
+     "need:preparation"
+    ],
+    "o3": [
+     "need:support"
+    ],
+    "o4": [
+     "need:autonomy"
+    ],
+    "o5": [
+     "need:no_comparison"
+    ],
+    "o6": [
+     "need:safe_mistakes"
+    ]
+   },
+   "20": {
+    "o1": [
+     "need:small_group"
+    ],
+    "o2": [
+     "need:small_group"
+    ],
+    "o3": [
+     "dir:communication"
+    ]
+   },
+   "21": {
+    "o1": [
+     "str:negotiation"
+    ],
+    "o2": [
+     "str:voice"
+    ],
+    "o3": [
+     "str:listening"
+    ],
+    "o4": [
+     "str:asks_help"
+    ],
+    "o5": [
+     "need:conflict_skills"
+    ],
+    "o6": [
+     "need:conflict_skills"
+    ]
+   },
+   "23": {
+    "o1": [
+     "str:independence"
+    ],
+    "o2": [
+     "str:independence"
+    ],
+    "o3": [
+     "str:responsibility"
+    ],
+    "o4": [
+     "str:organizing"
+    ],
+    "o5": [
+     "str:initiative"
+    ],
+    "o6": [
+     "str:independence"
+    ],
+    "o7": [
+     "str:asks_help"
+    ]
+   },
+   "29": {
+    "o1": [
+     "need:own_time"
+    ],
+    "o2": [
+     "need:try_new"
+    ],
+    "o3": [
+     "need:support"
+    ],
+    "o4": [
+     "need:peers"
+    ],
+    "o5": [
+     "need:autonomy"
+    ],
+    "o6": [
+     "need:rest"
+    ],
+    "o7": [
+     "need:confidence"
+    ]
+   },
+   "31": {
+    "o1": [
+     "need:support_ideas"
+    ],
+    "o2": [
+     "need:try_new"
+    ],
+    "o3": [
+     "need:safe_mistakes"
+    ],
+    "o4": [
+     "need:be_heard"
+    ],
+    "o5": [
+     "need:autonomy"
+    ],
+    "o6": [
+     "need:learn_interests"
+    ],
+    "o7": [
+     "need:family_time"
+    ]
+   }
+  },
+  "child-11-14": {
+   "2": {
+    "o1": [
+     "str:ideas",
+     "dir:creativity"
+    ],
+    "o2": [
+     "str:analysis",
+     "dir:research"
+    ],
+    "o3": [
+     "str:rapport",
+     "dir:communication"
+    ],
+    "o4": [
+     "str:independence"
+    ],
+    "o5": [
+     "str:care",
+     "dir:social"
+    ],
+    "o6": [
+     "dir:music_stage",
+     "dir:communication"
+    ],
+    "o7": [
+     "str:reflection"
+    ],
+    "o8": [
+     "str:organizing",
+     "dir:organizing"
+    ],
+    "o9": [
+     "str:handcraft",
+     "dir:engineering"
+    ],
+    "o10": [
+     "str:curiosity",
+     "dir:research"
+    ]
+   },
+   "6": {
+    "o1": [
+     "dir:media",
+     "dir:music_stage"
+    ],
+    "o2": [
+     "dir:music_stage"
+    ],
+    "o3": [
+     "dir:creativity"
+    ],
+    "o4": [
+     "dir:media"
+    ],
+    "o5": [
+     "dir:tech"
+    ],
+    "o6": [
+     "dir:research"
+    ],
+    "o7": [
+     "dir:research",
+     "str:analysis"
+    ],
+    "o8": [
+     "dir:entrepreneurship"
+    ],
+    "o9": [
+     "dir:sport"
+    ],
+    "o10": [
+     "dir:social",
+     "dir:communication"
+    ],
+    "o11": [
+     "dir:education"
+    ],
+    "o12": [
+     "dir:social"
+    ],
+    "o13": [
+     "dir:nature"
+    ],
+    "o14": [
+     "dir:languages"
+    ]
+   },
+   "9": {
+    "o1": [
+     "dir:creativity",
+     "str:ideas"
+    ],
+    "o2": [
+     "dir:research"
+    ],
+    "o3": [
+     "str:problem_solving"
+    ],
+    "o4": [
+     "dir:communication"
+    ],
+    "o5": [
+     "dir:organizing"
+    ],
+    "o6": [
+     "dir:education",
+     "dir:social"
+    ],
+    "o7": [
+     "dir:sport",
+     "need:visible_result"
+    ],
+    "o8": [
+     "dir:communication",
+     "dir:music_stage"
+    ]
+   },
+   "10": {
+    "o1": [
+     "str:self_learning"
+    ],
+    "o2": [
+     "str:self_learning"
+    ],
+    "o5": [
+     "need:try_new"
+    ]
+   },
+   "11": {
+    "o1": [
+     "str:curiosity"
+    ],
+    "o2": [
+     "str:ideas"
+    ],
+    "o3": [
+     "str:analysis",
+     "dir:research"
+    ],
+    "o4": [
+     "str:explaining",
+     "dir:education"
+    ],
+    "o5": [
+     "str:negotiation",
+     "dir:communication"
+    ],
+    "o6": [
+     "str:organizing",
+     "dir:organizing"
+    ],
+    "o7": [
+     "dir:creativity"
+    ],
+    "o8": [
+     "str:problem_solving"
+    ],
+    "o9": [
+     "str:detail"
+    ],
+    "o10": [
+     "str:care",
+     "dir:social"
+    ],
+    "o11": [
+     "str:persistence"
+    ]
+   },
+   "15": {
+    "o1": [
+     "str:initiative"
+    ],
+    "o2": [
+     "str:analysis"
+    ],
+    "o3": [
+     "learn:discussion"
+    ],
+    "o4": [
+     "str:problem_solving"
+    ],
+    "o5": [
+     "need:first_step"
+    ],
+    "o6": [
+     "need:confidence"
+    ]
+   },
+   "16": {
+    "o1": [
+     "mot:process"
+    ],
+    "o2": [
+     "mot:result"
+    ],
+    "o3": [
+     "mot:growth"
+    ],
+    "o4": [
+     "mot:recognition"
+    ],
+    "o5": [
+     "mot:self_test"
+    ],
+    "o6": [
+     "mot:support"
+    ],
+    "o7": [
+     "mot:usefulness"
+    ],
+    "o8": [
+     "mot:competition"
+    ],
+    "o9": [
+     "mot:autonomy",
+     "need:autonomy"
+    ]
+   },
+   "17": {
+    "o1": [
+     "str:reflection"
+    ],
+    "o2": [
+     "str:persistence"
+    ],
+    "o3": [
+     "str:asks_help"
+    ],
+    "o4": [
+     "need:safe_mistakes"
+    ],
+    "o5": [
+     "need:confidence"
+    ]
+   },
+   "19": {
+    "o1": [
+     "bar:time"
+    ],
+    "o2": [
+     "bar:support",
+     "need:support"
+    ],
+    "o3": [
+     "bar:fear_mistakes",
+     "need:safe_mistakes"
+    ],
+    "o4": [
+     "bar:confidence",
+     "need:confidence"
+    ],
+    "o5": [
+     "bar:time"
+    ],
+    "o6": [
+     "bar:first_step",
+     "need:first_step"
+    ],
+    "o7": [
+     "bar:interest"
+    ],
+    "o8": [
+     "bar:opportunities",
+     "need:try_new"
+    ]
+   },
+   "20": {
+    "o1": [
+     "str:planning"
+    ],
+    "o2": [
+     "str:initiative"
+    ],
+    "o3": [
+     "learn:discussion"
+    ],
+    "o5": [
+     "need:first_step"
+    ],
+    "o6": [
+     "need:goal_setting"
+    ]
+   },
+   "22": {
+    "o1": [
+     "str:reflection"
+    ],
+    "o2": [
+     "str:reflection"
+    ],
+    "o3": [
+     "need:gentle_feedback"
+    ],
+    "o4": [
+     "need:gentle_feedback"
+    ],
+    "o5": [
+     "need:gentle_feedback"
+    ]
+   },
+   "24": {
+    "o1": [
+     "bar:comparison",
+     "need:no_comparison"
+    ],
+    "o2": [
+     "bar:fear_mistakes",
+     "need:safe_mistakes"
+    ],
+    "o3": [
+     "bar:judgement",
+     "sig:peer"
+    ],
+    "o4": [
+     "bar:experience",
+     "need:try_new"
+    ],
+    "o5": [
+     "bar:understanding",
+     "sig:peer"
+    ],
+    "o6": [
+     "bar:expectations"
+    ],
+    "o7": [
+     "bar:past_failure"
+    ]
+   },
+   "26": {
+    "o1": [
+     "need:own_time"
+    ],
+    "o2": [
+     "need:small_group"
+    ],
+    "o3": [
+     "need:small_group"
+    ],
+    "o4": [
+     "dir:organizing"
+    ]
+   },
+   "27": {
+    "o1": [
+     "str:ideas"
+    ],
+    "o2": [
+     "str:organizing"
+    ],
+    "o3": [
+     "str:responsibility"
+    ],
+    "o4": [
+     "str:analysis"
+    ],
+    "o5": [
+     "str:negotiation"
+    ],
+    "o6": [
+     "str:explaining",
+     "dir:communication"
+    ]
+   },
+   "30": {
+    "o8": [
+     "sig:peer"
+    ],
+    "o7": [
+     "need:privacy"
+    ],
+    "o4": [
+     "need:be_yourself"
+    ]
+   },
+   "31": {
+    "o1": [
+     "str:independence"
+    ],
+    "o2": [
+     "str:independence"
+    ],
+    "o4": [
+     "need:autonomy"
+    ],
+    "o5": [
+     "need:autonomy"
+    ]
+   },
+   "32": {
+    "o1": [
+     "dir:communication"
+    ],
+    "o2": [
+     "str:planning"
+    ],
+    "o3": [
+     "str:organizing",
+     "dir:entrepreneurship"
+    ],
+    "o4": [
+     "str:initiative"
+    ],
+    "o5": [
+     "str:analysis"
+    ],
+    "o6": [
+     "need:first_step"
+    ]
+   },
+   "34": {
+    "o1": [
+     "val:family"
+    ],
+    "o2": [
+     "val:friendship"
+    ],
+    "o3": [
+     "val:freedom"
+    ],
+    "o4": [
+     "val:self_realization"
+    ],
+    "o5": [
+     "val:growth"
+    ],
+    "o6": [
+     "val:money"
+    ],
+    "o7": [
+     "val:recognition"
+    ],
+    "o8": [
+     "val:help"
+    ],
+    "o9": [
+     "val:creativity"
+    ],
+    "o10": [
+     "val:travel"
+    ],
+    "o11": [
+     "val:stability"
+    ],
+    "o12": [
+     "val:impact"
+    ]
+   },
+   "38": {
+    "o1": [
+     "need:try_new"
+    ],
+    "o2": [
+     "need:support"
+    ],
+    "o3": [
+     "need:own_time"
+    ],
+    "o4": [
+     "need:confidence"
+    ],
+    "o5": [
+     "need:autonomy"
+    ],
+    "o6": [
+     "need:practical_skills"
+    ],
+    "o7": [
+     "need:like_minded"
+    ],
+    "o8": [
+     "need:mentor"
+    ],
+    "o9": [
+     "need:clarity"
+    ]
+   }
+  },
+  "child-15-18": {
+   "8": {
+    "o1": [
+     "dir:creativity"
+    ],
+    "o2": [
+     "dir:media",
+     "dir:music_stage"
+    ],
+    "o3": [
+     "dir:music_stage"
+    ],
+    "o4": [
+     "dir:media"
+    ],
+    "o5": [
+     "dir:tech"
+    ],
+    "o6": [
+     "dir:engineering"
+    ],
+    "o7": [
+     "dir:research"
+    ],
+    "o8": [
+     "dir:health_bio"
+    ],
+    "o9": [
+     "dir:entrepreneurship"
+    ],
+    "o10": [
+     "dir:law_society"
+    ],
+    "o11": [
+     "dir:education",
+     "dir:social"
+    ],
+    "o12": [
+     "dir:sport"
+    ],
+    "o13": [
+     "dir:nature"
+    ],
+    "o14": [
+     "dir:languages"
+    ],
+    "o15": [
+     "dir:law_society",
+     "dir:social"
+    ]
+   },
+   "14": {
+    "o1": [
+     "str:analysis",
+     "dir:research"
+    ],
+    "o2": [
+     "str:analysis",
+     "dir:tech"
+    ],
+    "o3": [
+     "str:ideas"
+    ],
+    "o4": [
+     "str:writing",
+     "dir:media"
+    ],
+    "o5": [
+     "str:explaining",
+     "dir:communication"
+    ],
+    "o6": [
+     "str:visual",
+     "dir:creativity"
+    ],
+    "o7": [
+     "str:problem_solving"
+    ],
+    "o8": [
+     "str:organizing",
+     "dir:organizing"
+    ],
+    "o9": [
+     "str:handcraft",
+     "dir:engineering"
+    ],
+    "o10": [
+     "str:analysis",
+     "dir:research"
+    ],
+    "o11": [
+     "str:care",
+     "dir:social"
+    ],
+    "o12": [
+     "str:self_learning",
+     "dir:tech"
+    ]
+   },
+   "20": {
+    "o1": [
+     "think:planner"
+    ],
+    "o2": [
+     "think:researcher"
+    ],
+    "o3": [
+     "think:collaborator"
+    ],
+    "o4": [
+     "think:experimenter"
+    ],
+    "o5": [
+     "think:inventor"
+    ],
+    "o6": [
+     "think:reflective"
+    ]
+   },
+   "21": {
+    "o1": [
+     "think:planner",
+     "dir:research"
+    ],
+    "o2": [
+     "think:inventor"
+    ],
+    "o3": [
+     "think:researcher",
+     "dir:research"
+    ],
+    "o4": [
+     "think:inventor",
+     "dir:entrepreneurship"
+    ],
+    "o5": [
+     "think:planner",
+     "dir:organizing"
+    ],
+    "o6": [
+     "think:collaborator",
+     "dir:social"
+    ]
+   },
+   "22": {
+    "o1": [
+     "str:flexibility"
+    ],
+    "o2": [
+     "str:flexibility"
+    ],
+    "o3": [
+     "str:asks_help"
+    ],
+    "o5": [
+     "need:visible_result"
+    ],
+    "o6": [
+     "str:reflection"
+    ]
+   },
+   "25": {
+    "o1": [
+     "val:family"
+    ],
+    "o2": [
+     "val:freedom"
+    ],
+    "o3": [
+     "val:justice"
+    ],
+    "o4": [
+     "val:growth"
+    ],
+    "o5": [
+     "val:creativity",
+     "val:self_realization"
+    ],
+    "o6": [
+     "val:money"
+    ],
+    "o7": [
+     "val:stability"
+    ],
+    "o8": [
+     "val:recognition"
+    ],
+    "o9": [
+     "val:help"
+    ],
+    "o10": [
+     "val:reliability"
+    ],
+    "o11": [
+     "val:impact"
+    ],
+    "o12": [
+     "val:travel"
+    ],
+    "o13": [
+     "val:impact",
+     "val:self_realization"
+    ],
+    "o14": [
+     "val:harmony"
+    ]
+   },
+   "30": {
+    "o1": [
+     "mot:process"
+    ],
+    "o2": [
+     "mot:result"
+    ],
+    "o3": [
+     "mot:growth"
+    ],
+    "o4": [
+     "mot:money"
+    ],
+    "o5": [
+     "mot:recognition"
+    ],
+    "o6": [
+     "mot:autonomy"
+    ],
+    "o7": [
+     "mot:usefulness"
+    ],
+    "o8": [
+     "mot:support"
+    ],
+    "o9": [
+     "mot:self_test"
+    ],
+    "o10": [
+     "mot:impact"
+    ]
+   },
+   "33": {
+    "o1": [
+     "bar:knowledge",
+     "need:practical_skills"
+    ],
+    "o2": [
+     "bar:experience",
+     "need:try_new"
+    ],
+    "o3": [
+     "bar:time"
+    ],
+    "o4": [
+     "bar:money"
+    ],
+    "o5": [
+     "bar:support",
+     "need:support"
+    ],
+    "o6": [
+     "bar:first_step",
+     "need:first_step"
+    ],
+    "o7": [
+     "bar:too_many_interests",
+     "need:focus"
+    ],
+    "o8": [
+     "bar:fear_mistakes",
+     "need:safe_mistakes"
+    ],
+    "o9": [
+     "bar:regularity",
+     "need:routine"
+    ]
+   },
+   "38": {
+    "o1": [
+     "str:reflection"
+    ],
+    "o2": [
+     "str:reflection"
+    ],
+    "o3": [
+     "str:asks_help"
+    ],
+    "o4": [
+     "need:safe_mistakes"
+    ],
+    "o5": [
+     "need:safe_mistakes"
+    ]
+   },
+   "41": {
+    "o1": [
+     "str:planning"
+    ],
+    "o2": [
+     "str:focus"
+    ],
+    "o3": [
+     "str:asks_help"
+    ],
+    "o4": [
+     "need:routine"
+    ],
+    "o5": [
+     "need:first_step"
+    ]
+   },
+   "44": {
+    "o1": [
+     "res:family"
+    ],
+    "o2": [
+     "res:friends"
+    ],
+    "o3": [
+     "res:mentors"
+    ],
+    "o4": [
+     "res:adults"
+    ],
+    "o5": [
+     "res:self"
+    ],
+    "o6": [
+     "need:support",
+     "need:mentor"
+    ]
+   },
+   "46": {
+    "o1": [
+     "fut:clear"
+    ],
+    "o2": [
+     "fut:several"
+    ],
+    "o3": [
+     "fut:general"
+    ],
+    "o4": [
+     "fut:unclear",
+     "need:clarity"
+    ],
+    "o5": [
+     "fut:try_first",
+     "need:try_new"
+    ]
+   },
+   "47": {
+    "o3": [
+     "dir:creativity"
+    ],
+    "o5": [
+     "dir:social"
+    ],
+    "o6": [
+     "dir:entrepreneurship"
+    ],
+    "o7": [
+     "dir:organizing"
+    ]
+   },
+   "48": {
+    "o1": [
+     "try:project"
+    ],
+    "o2": [
+     "try:internship"
+    ],
+    "o3": [
+     "try:team"
+    ],
+    "o4": [
+     "try:research",
+     "dir:research"
+    ],
+    "o5": [
+     "try:creative",
+     "dir:creativity"
+    ],
+    "o6": [
+     "try:event",
+     "dir:organizing"
+    ],
+    "o7": [
+     "try:business",
+     "dir:entrepreneurship"
+    ],
+    "o8": [
+     "try:civic",
+     "dir:social"
+    ],
+    "o9": [
+     "try:teach",
+     "dir:education"
+    ]
+   },
+   "49": {
+    "o3": [
+     "inf:parents"
+    ],
+    "o6": [
+     "inf:money"
+    ],
+    "o9": [
+     "inf:fear",
+     "need:safe_mistakes"
+    ],
+    "o10": [
+     "inf:no_info",
+     "need:try_new"
+    ],
+    "o8": [
+     "inf:prestige"
+    ]
+   },
+   "54": {
+    "o1": [
+     "need:mentor"
+    ],
+    "o2": [
+     "need:practical_skills"
+    ],
+    "o3": [
+     "need:try_new"
+    ],
+    "o4": [
+     "need:project_support"
+    ],
+    "o5": [
+     "need:education_choice"
+    ],
+    "o6": [
+     "need:like_minded"
+    ],
+    "o7": [
+     "need:goal_setting"
+    ]
+   }
+  },
+  "parent-7-10": {
+   "30": {
+    "o1": [
+     "dir:storytelling"
+    ],
+    "o2": [
+     "dir:engineering"
+    ],
+    "o3": [
+     "dir:research"
+    ],
+    "o4": [
+     "dir:organizing"
+    ],
+    "o5": [
+     "dir:social"
+    ],
+    "o6": [
+     "dir:music_stage",
+     "dir:communication"
+    ],
+    "o7": [
+     "str:detail"
+    ],
+    "o8": [
+     "dir:research"
+    ]
+   },
+   "A3": {
+    "o1": [
+     "dir:organizing"
+    ],
+    "o2": [
+     "dir:research"
+    ],
+    "o3": [
+     "dir:creativity"
+    ],
+    "o4": [
+     "dir:social"
+    ],
+    "o5": [
+     "dir:storytelling"
+    ],
+    "o6": [
+     "str:detail"
+    ]
+   }
+  },
+  "parent-11-14": {
+   "30": {
+    "o1": [
+     "dir:storytelling"
+    ],
+    "o2": [
+     "dir:engineering"
+    ],
+    "o3": [
+     "dir:research"
+    ],
+    "o4": [
+     "dir:organizing"
+    ],
+    "o5": [
+     "dir:social"
+    ],
+    "o6": [
+     "dir:music_stage",
+     "dir:communication"
+    ],
+    "o7": [
+     "str:detail"
+    ],
+    "o8": [
+     "dir:research"
+    ]
+   }
+  },
+  "parent-15-18": {
+   "30": {
+    "o1": [
+     "dir:storytelling"
+    ],
+    "o2": [
+     "dir:engineering"
+    ],
+    "o3": [
+     "dir:research"
+    ],
+    "o4": [
+     "dir:organizing"
+    ],
+    "o5": [
+     "dir:social"
+    ],
+    "o6": [
+     "dir:music_stage",
+     "dir:communication"
+    ],
+    "o7": [
+     "str:detail"
+    ],
+    "o8": [
+     "dir:research"
+    ]
+   }
+  }
+ }
+}

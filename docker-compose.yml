@@ -1,0 +1,37 @@
+# Сайт целиком: Caddy (HTTPS и файлы сайта) + сервер (server/) с базой SQLite. Настройки — в файле .env
+name: qarts
+services:
+  app:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Задайте ADMIN_PASSWORD в .env}
+      SITE_URL: ${SITE_URL:-}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    volumes:
+      - data:/data                               # база и ежедневные копии
+      - ./site/put/content:/content:ro           # анкеты
+    logging: &logs
+      options: { max-size: 10m, max-file: "3" }
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app: { condition: service_healthy }
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?Задайте SITE_ADDRESS в .env}
+      GOMEMLIMIT: ${WEB_MEMORY:-350MiB}        # сколько памяти занимать, считает deploy/setup.sh
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./deploy:/etc/caddy:ro
+      - ./site:/srv/site:ro
+      - caddy_data:/data                         # сертификаты HTTPS
+      - caddy_config:/config
+    logging: *logs
+
+volumes:
+  data:
+  caddy_data:
+  caddy_config:

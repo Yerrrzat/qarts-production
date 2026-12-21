@@ -11,7 +11,7 @@
 <meta property="og:description" content="Кино, музыка и лидерство для любого возраста. Астана, Бухар жырау 32.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/logo-gold-v.png">
-<link rel="icon" href="img/q-gold.png">
+<link rel="icon" href="img/favicon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,6 +137,8 @@ section { padding: 72px 0; }
 .dir .big { position: absolute; right: -20px; bottom: -40px; font-family: var(--font-display); font-size: 180px; line-height: 1; opacity: .12; }
 .c-school { --c1: #f9b934; --c2: #e0751c; }
 .c-orle { --c1: #ff8a3d; --c2: #e8264f; }
+.c-put { --c1: #2f9a7c; --c2: #155746; }
+.c-club { --c1: #3277b5; --c2: #17324d; }
 .c-qpro { --c1: #b14dff; --c2: #ff3ea5; }
 
 /* Медиа-заглушки: сюда встанут ваши фото и видео */
@@ -285,10 +287,9 @@ footer img { height: 34px; width: auto; }
 }
 
 /* Кнопка теста */
-.test-btn { border: 0; color: #fff; background: linear-gradient(#0b0920, #0b0920) padding-box, linear-gradient(90deg, var(--gold), var(--orle), var(--qpro-2), var(--sky)) border-box; border: 2px solid transparent; }
-.test-btn:hover { box-shadow: 0 10px 30px -10px var(--qpro-2); }
-nav a.nav-test { color: var(--gold-2); }
 #page-put { --brand: var(--gold); --brand-2: var(--gold-2); }
+.up-link { display: table; margin-bottom: 14px; color: var(--muted); font-weight: 600; text-decoration: none; }
+.up-link:hover { color: var(--text); }
 .put-c { padding: 22px; }
 .put-c h3 { font-size: 18px; }
 .muted-note { color: var(--muted); margin-top: 18px; }
@@ -429,10 +430,7 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
       <a href="#school">Киношкола</a>
       <a href="#orle">ÖRLE</a>
       <a href="#qpro">Q-pro Studio</a>
-      <a href="#put">Путь к себе</a>
-      <a href="club/">Клуб</a>
       <a href="#contacts">Контакты</a>
-      <a href="test.html" class="nav-test">Тест ✦</a>
     </nav>
   </div>
 </header>
@@ -442,9 +440,9 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
 <!-- ============ ГЛАВНАЯ ============ -->
 <div class="page" id="page-home">
   <div class="hero-bg">
-  <!-- Фоновое видео: склейка ваших трейлеров. Положите файл img/showreel.mp4 (без звука, до 15 МБ) -->
-  <video class="bg-video" autoplay muted loop playsinline poster="img/teaser-poster.jpg" aria-hidden="true">
-    <source src="img/showreel.mp4" type="video/mp4">
+  <!-- Фоновое видео: склейка ваших трейлеров. Оригинал img/showreel.mp4, на сайте его лёгкие копии: -m для компьютера, -s для телефона.
+       Включается после загрузки страницы (скрипт внизу), до этого видна картинка. -->
+  <video class="bg-video" muted loop playsinline preload="none" poster="img/teaser-poster.jpg" aria-hidden="true">
   </video>
   <div class="bg-shade" aria-hidden="true"></div>
   <div class="wrap hero">
@@ -455,7 +453,7 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
       <div class="btns">
         <a class="btn primary" href="https://wa.me/77773446050"><svg width="20" height="20"><use href="#i-wa"/></svg>Записаться в WhatsApp</a>
       </div>
-      <a class="potential" href="test.html">
+      <a class="potential" href="#put">
         <span class="pi" aria-hidden="true">✦</span>
         <span><b>Хочу раскрыть потенциал ребёнка</b><small>Получить персональную рекомендацию и подобрать программу развития.</small></span>
         <span class="pa" aria-hidden="true">→</span>
@@ -463,7 +461,7 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
     </div>
     <div class="emblem" aria-hidden="true">
       <span class="star s1">✦</span><span class="star s2">✦</span><span class="star s3">✦</span>
-      <img src="img/q-gold.png" alt="">
+      <img src="img/q-gold.webp" alt="">
     </div>
   </div>
   </div>
@@ -596,9 +594,9 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
   <section><div class="wrap">
     <div class="head"><span class="eyebrow">Команда</span><h2>Кто учит и снимает</h2></div>
     <div class="grid">
-      <div class="card person"><div class="media square"><img src="img/team/producer.jpg" alt="DANA IZBASSAR"></div><span class="role">Продюсер</span><h3>DANA IZBASSAR</h3></div>
-      <div class="card person"><div class="media square"><img src="img/team/director.jpg" alt="AYANA AKYLTAI"></div><span class="role">Режиссёр</span><h3>AYANA AKYLTAI</h3></div>
-      <div class="card person"><div class="media square"><img src="img/team/operator.jpg" alt="ADILETBEK KHASSANOV"></div><span class="role">Оператор</span><h3>ADILETBEK KHASSANOV</h3></div>
+      <div class="card person"><div class="media square"><img src="img/team/producer.jpg" alt="DANA IZBASSAR" loading="lazy"></div><span class="role">Продюсер</span><h3>DANA IZBASSAR</h3></div>
+      <div class="card person"><div class="media square"><img src="img/team/director.jpg" alt="AYANA AKYLTAI" loading="lazy"></div><span class="role">Режиссёр</span><h3>AYANA AKYLTAI</h3></div>
+      <div class="card person"><div class="media square"><img src="img/team/operator.jpg" alt="ADILETBEK KHASSANOV" loading="lazy"></div><span class="role">Оператор</span><h3>ADILETBEK KHASSANOV</h3></div>
     </div>
   </div></section>
 </div>
@@ -627,6 +625,26 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
   </div></section>
 
   <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Проекты ÖRLE</span><h2>Для детей и родителей</h2></div>
+    <div class="dirs">
+      <a class="dir c-put" href="#put">
+        <span class="ico"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 29 C 10 18, 22 26, 17 15 S 22 5, 29 5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="5" cy="29" r="3.3" fill="#fff"/><circle cx="29" cy="5" r="3.3" fill="#fff"/></svg></span>
+        <small>Бесплатная диагностика</small>
+        <h3>Путь к себе</h3>
+        <p>Интересы и сильные стороны ребёнка 7–18 лет. Ребёнок и родитель отвечают отдельно, семья получает отчёт и план на месяц.</p>
+        <span class="go">Узнать больше →</span>
+      </a>
+      <a class="dir c-club" href="club/">
+        <span class="ico"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l4 9 10 1-7.5 7 2 10-8.5-5-8.5 5 2-10L3 14l10-1z" fill="#fff"/></svg></span>
+        <small>Семейный игровой клуб</small>
+        <h3>Поколение созидателей</h3>
+        <p>Ребёнок создаёт героя, открывает карту территорий и проходит личные, командные и семейные миссии вместе с родителями.</p>
+        <span class="go">Перейти в клуб →</span>
+      </a>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
     <div class="head"><span class="eyebrow">Кейсы</span><h2>Выпускники и события</h2></div>
     <div class="grid">
       <div class="card"><div class="media"><div class="in"><span class="play"></span>Фото / видео</div></div><span class="tag">Событие</span><h3>Название события</h3><p class="meta">Дата</p></div>
@@ -638,7 +656,7 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
   <section><div class="wrap">
     <div class="head"><span class="eyebrow">Команда</span><h2>Наставники ÖRLE</h2></div>
     <div class="grid">
-      <div class="card person"><div class="media square"><img src="img/team/producer.jpg" alt="DANA IZBASSAR"></div><span class="role">Тренер</span><h3>DANA IZBASSAR</h3></div>
+      <div class="card person"><div class="media square"><img src="img/team/producer.jpg" alt="DANA IZBASSAR" loading="lazy"></div><span class="role">Тренер</span><h3>DANA IZBASSAR</h3></div>
     </div>
   </div></section>
 </div>
@@ -686,8 +704,8 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
   <section><div class="wrap">
     <div class="head"><span class="eyebrow">Команда</span><h2>Кто делает музыку</h2></div>
     <div class="grid">
-      <div class="card person"><div class="media square"><img src="img/team/darkhan.jpg" alt="DARKHAN NARIMAN"></div><span class="role">Музыкальный продюсер</span><h3>DARKHAN NARIMAN</h3></div>
-      <div class="card person"><div class="media square"><img src="img/team/clipmaker.jpg" alt="ADILETBEK KHASSANOV"></div><span class="role">Клипмейкер</span><h3>ADILETBEK KHASSANOV</h3></div>
+      <div class="card person"><div class="media square"><img src="img/team/darkhan.jpg" alt="DARKHAN NARIMAN" loading="lazy"></div><span class="role">Музыкальный продюсер</span><h3>DARKHAN NARIMAN</h3></div>
+      <div class="card person"><div class="media square"><img src="img/team/clipmaker.jpg" alt="ADILETBEK KHASSANOV" loading="lazy"></div><span class="role">Клипмейкер</span><h3>ADILETBEK KHASSANOV</h3></div>
     </div>
   </div></section>
 </div>
@@ -698,6 +716,7 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
 <div class="page" id="page-put">
   <div class="wrap page-hero">
     <div>
+      <a class="up-link" href="#orle">← ÖRLE</a>
       <span class="eyebrow">Проект «Поколение созидателей» · бесплатно</span>
       <h1>Путь <span class="grad">к себе</span></h1>
       <p class="lead">Бесплатная диагностика интересов и сильных сторон для детей 7–18 лет и их родителей. Ребёнок и родитель отвечают каждый на свои вопросы, а семья получает подробный отчёт и план на ближайший месяц.</p>
@@ -795,7 +814,7 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
 <script>
   var routes = ["home", "school", "orle", "qpro", "put", "contacts", "admin"];
   /* Адрес приложения «Путь к себе» на сервере в РК. Пока пусто — кнопки ведут в WhatsApp. */
-  var PKS_URL = /claudeusercontent|claude\.(ai|site)|^localhost$|^127\.|^$/i.test(location.hostname) ? "put/index.html" : "put/"; /* превью или боевой сайт на любом домене */
+  var PKS_URL = /claudeusercontent|claude\.(ai|site)|^$/i.test(location.hostname) ? "put/index.html" : "put/"; /* превью или боевой сайт на любом домене */
   if (PKS_URL) document.querySelectorAll("[data-pks]").forEach(function (a) { a.href = PKS_URL; a.lastChild.textContent = "Пройти диагностику"; });
   var adminLoaded = false;
   function show() {
@@ -804,8 +823,9 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
     routes.forEach(function (n) {
       document.getElementById("page-" + n).classList.toggle("active", n === r);
     });
+    var tab = r === "put" ? "orle" : r; /* «Путь к себе» — раздел внутри ÖRLE */
     document.querySelectorAll("nav a").forEach(function (a) {
-      if (a.getAttribute("href") === "#" + r) a.setAttribute("aria-current", "page");
+      if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
     window.scrollTo(0, 0);
@@ -816,15 +836,23 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
 
 
   /* ===== ФОТО СО СЪЁМОК =====
-     Файлы img/bts/bts-01.jpg ... Чтобы добавить фото, положите bts-56.jpg и увеличьте BTS_COUNT. */
+     Файлы img/bts/bts-01.jpg ... Чтобы добавить фото, положите bts-56.jpg и увеличьте BTS_COUNT.
+     В ленте показываем лёгкие копии img/bts/s/bts-01.webp (ширина 640), по клику открывается оригинал. Нет копии — покажется оригинал. */
   var BTS_COUNT = 55;
   var RUN = [1,2,4,6,7,9,15,17,18,19,21,23,25,27,29,31,34,38,39,44,50,52];
   function btsSrc(n) { return "img/bts/bts-" + (n < 10 ? "0" : "") + n + ".jpg"; }
+  /* Заставки клипов грузим, когда до их ленты почти долистали */
+  function posterLater(v, src, box) {
+    if (!("IntersectionObserver" in window)) { v.poster = src; return; }
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { v.poster = src; io.disconnect(); } }, { rootMargin: "600px" });
+    io.observe(box);
+  }
+  function btsSmall(im, n) { im.onerror = function () { im.onerror = null; im.src = btsSrc(n); }; im.src = btsSrc(n).replace("bts/", "bts/s/").replace(".jpg", ".webp"); }
   var run = document.querySelector("[data-photo-run]");
   [0, 1].forEach(function (copy) {
     RUN.forEach(function (n) {
       var im = document.createElement("img");
-      im.src = btsSrc(n); im.alt = copy ? "" : "Съёмки Q-arts Production"; im.loading = "lazy";
+      im.loading = "lazy"; im.alt = copy ? "" : "Съёмки Q-arts Production"; btsSmall(im, n);
       if (copy) im.setAttribute("aria-hidden", "true");
       run.appendChild(im);
     });
@@ -834,7 +862,7 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
   function step(d) { openLb(((cur - 1 + d + BTS_COUNT) % BTS_COUNT) + 1); }
   for (var n = 1; n <= BTS_COUNT; n++) {
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Открыть фото " + n);
-    var im = document.createElement("img"); im.src = btsSrc(n); im.alt = "Бэкстейдж съёмок"; im.loading = "lazy";
+    var im = document.createElement("img"); im.loading = "lazy"; im.alt = "Бэкстейдж съёмок"; btsSmall(im, n);
     b.appendChild(im); b.addEventListener("click", (function (n) { return function () { openLb(n); }; })(n));
     grid.appendChild(b);
   }
@@ -872,7 +900,7 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
       if (homeOnly && !sn.home) return;
       var card = document.createElement("div"); card.className = "artist";
       var v = document.createElement("video");
-      v.className = "snip"; v.src = "img/video/" + sn.file + ".mp4"; v.poster = "img/video/" + sn.file + ".jpg";
+      v.className = "snip"; v.src = "img/video/" + sn.file + ".mp4"; posterLater(v, "img/video/" + sn.file + ".jpg", box);
       v.preload = "none"; v.controls = true; v.playsInline = true;
       v.addEventListener("play", function () {
         document.querySelectorAll("video.snip").forEach(function (o) { if (o !== v) o.pause(); });
@@ -992,9 +1020,15 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
   })();
 
-  /* Если файла фонового видео ещё нет, показываем градиент */
+  /* Фоновое видео: сначала страница, потом видео. При экономии трафика остаётся картинка, если файла нет — градиент */
   var bg = document.querySelector(".bg-video");
   bg.addEventListener("error", function () { bg.remove(); }, true);
+  function playBg() {
+    if (navigator.connection && navigator.connection.saveData) return;
+    bg.src = matchMedia("(max-width: 820px)").matches ? "img/showreel-s.mp4" : "img/showreel-m.mp4";
+    var p = bg.play(); if (p) p.catch(function () {});
+  }
+  if (document.readyState === "complete") playBg(); else addEventListener("load", playBg);
 </script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Сайт локально",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/dev.mjs",
+      "console": "integratedTerminal",
+      "serverReadyAction": { "pattern": "Сайт: (http://localhost:\\d+)", "uriFormat": "%s", "action": "openExternally" }
+    }
+  ]
+}

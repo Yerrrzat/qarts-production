@@ -1,0 +1,57 @@
+# SITE_ADDRESS берётся из .env. Для домена сертификат HTTPS выпускается и продлевается сам.
+{
+	admin off
+}
+
+{$SITE_ADDRESS} {
+	encode gzip   # zstd сжимает чуть лучше, но при наплыве посетителей съедает память
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+	}
+
+	# www.домен → домен
+	@www header_regexp www Host ^www\.(.+)$
+	redir @www https://{re.www.1}{uri} permanent
+
+	handle /api/* {
+		reverse_proxy app:3000 {
+			# соединения с сервером используем повторно; закрываем их раньше, чем он сам (65 с в server/main.js)
+			transport http {
+				keepalive 30s
+				keepalive_idle_conns_per_host 1024
+			}
+		}
+	}
+
+	handle {
+		root * /srv/site
+
+		# код и тексты браузер каждый раз сверяет, картинки и видео хранит неделю
+		@media path *.jpg *.jpeg *.png *.svg *.webp *.mp4 *.woff2
+		@code not path *.jpg *.jpeg *.png *.svg *.webp *.mp4 *.woff2
+		header @media Cache-Control "public, max-age=604800"
+		header @code Cache-Control "no-cache"
+
+		redir /test/ /test
+		rewrite /test /test.html
+
+		# внутренние адреса подсайтов: /put/c/..., /club/family и т. п.
+		@put {
+			path /put/*
+			not path_regexp \.[a-z0-9]+$
+			not file {path} {path}/index.html
+		}
+		rewrite @put /put/index.html
+		@club {
+			path /club/*
+			not path_regexp \.[a-z0-9]+$
+			not file {path} {path}/index.html
+		}
+		rewrite @club /club/index.html
+
+		file_server
+	}
+}

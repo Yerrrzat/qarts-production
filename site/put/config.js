@@ -4,6 +4,6 @@ window.PKS_CONFIG = {
   clubUrl: location.origin + (window.PKS_SITE || '/') + 'club/',
   // Видеообращение основателя: ссылка на mp4-файл (например /video/welcome.mp4). Пусто — блок скрыт.
   welcomeVideo: '',
-  // Сервер (Google Apps Script). Адрес развёртывания веб-приложения.
-  apiUrl: 'https://script.google.com/macros/s/AKfycbwcV_AhFkFySZrZl86-KCwi_MM_0SGqGCCxHD0UsehX5bR1O6EA1QE7duroUrSitD2W/exec',
+  // Сервер «Пути к себе» и клуба (папка server/). Работает на том же домене, что и сайт.
+  apiUrl: '/api/rpc',
 };
