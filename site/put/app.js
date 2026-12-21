@@ -27,7 +27,9 @@
     return el;
   }
   if (window.PKS_DEMO) document.addEventListener('DOMContentLoaded', () => document.body.prepend(h('div', { class: 'demo-bar' }, 'Демо-просмотр: ответы сохраняются только в этом браузере. Пароль админки — demo.')));
-  const mount = (...nodes) => { app.replaceChildren(...nodes); app.focus({ preventScroll: true }); window.scrollTo(0, 0); };
+  let quest = null;   // запущенная игра
+  const endQuest = () => { if (quest) quest.destroy(); quest = null; document.documentElement.classList.remove('questing'); };
+  const mount = (...nodes) => { endQuest(); app.replaceChildren(...nodes); app.focus({ preventScroll: true }); window.scrollTo(0, 0); };
   const toast = msg => { const el = h('div', { class: 'toast', role: 'status' }, msg); document.body.append(el); setTimeout(() => el.remove(), 2400); };
 
   // ---------- API ----------
@@ -94,7 +96,7 @@
   // ---------- главная ----------
   function home() {
     track('page_view');
-    const stopLabels = { ru: ['Анкеты', 'Отчёт', '30 дней'], kk: ['Сауалнамалар', 'Есеп', '30 күн'], en: ['Questionnaires', 'Report', '30 days'] }[lang];
+    const stopLabels = { ru: ['Путешествие', 'Отчёт', '30 дней'], kk: ['Саяхат', 'Есеп', '30 күн'], en: ['Journey', 'Report', '30 days'] }[lang];
     mount(h('div', { class: 'wrap wide' },
       h('section', { class: 'hero' },
         h('div', {},
@@ -178,110 +180,39 @@
       h('button', { class: 'btn danger small', onclick: async () => { if (confirm(t('deleteConfirm'))) { await api('DELETE', '/api/family'); toast(t('deleted')); go('/'); } } }, t('deleteData'))));
   }
 
-  // ---------- прохождение анкеты (общий модуль для родителя и ребёнка) ----------
-  function runner({ q, answers, save, complete, theme, scope, onDone }) {
-    const qs = q.sections.flatMap(s => s.questions.map(x => ({ ...x, section: s })));
-    const pendKey = 'pks:pending:' + scope;
+  // ---------- прохождение: игра с орлом (папка quest/), файлы грузим только здесь ----------
+  let questFiles = null;
+  function loadQuest() {
+    const add = (tag, attrs) => new Promise((ok, fail) => { const el = h(tag, attrs); el.async = false; /* порядок файлов важен */ el.onload = ok; el.onerror = () => { el.remove(); fail(new Error('network')); }; document.head.append(el); });
+    const js = f => add('script', { src: `${BASE}/quest/${f}` });
+    return questFiles ||= Promise.all([add('link', { rel: 'stylesheet', href: `${BASE}/quest/quest.css` }), js('quest-ru.js'), js('world3d.js'), js('quest.js')]).catch(e => { questFiles = null; throw e; });
+  }
+  async function runner({ qnrId, q, answers, save, scope, onDone, onExit }) {
+    const pendKey = 'pks:pending:' + scope;   // ответы, которые ещё не дошли до сервера
     const pending = () => JSON.parse(localStorage.getItem(pendKey) || '{}');
     const setPending = p => localStorage.setItem(pendKey, JSON.stringify(p));
-    Object.assign(answers, pending()); // восстановление того, что не успело уйти на сервер
-    let i = qs.findIndex(x => answers[x.id] == null); if (i < 0) i = qs.length - 1;
-    const savedEl = h('div', { class: 'saved', 'aria-live': 'polite' });
-    async function flush() {
-      const p = pending();
-      for (const [qid, v] of Object.entries(p)) {
-        try { await save(qid, v); const np = pending(); delete np[qid]; setPending(np); savedEl.textContent = t('saved'); }
-        catch (e) { if (e.status === 400) { const np = pending(); delete np[qid]; setPending(np); } else { savedEl.textContent = t('offline'); return; } }
+    Object.assign(answers, pending());
+    let sending = null, warned = false;
+    const send = async () => {
+      for (let e; (e = Object.entries(pending())[0]);) {
+        const [qid, v] = e;
+        try { await save(qid, v); warned = false; } catch (x) { if (x.status !== 400) { if (!warned) toast(t('offline')); warned = true; return; } }
+        const p = pending(); if (JSON.stringify(p[qid]) === JSON.stringify(v)) { delete p[qid]; setPending(p); }   // пока отправляли, ответ могли изменить
       }
-    }
-    let timer, nextBtn = null;
-    function put(qid, v) { answers[qid] = v; if (nextBtn && nextBtn.dataset.kind === 'next') nextBtn.textContent = v == null ? t('skip') : t('next'); const p = pending(); p[qid] = v; setPending(p); savedEl.textContent = t('saving'); clearTimeout(timer); timer = setTimeout(flush, 500); }
+    };
+    const flush = () => (sending ||= send().finally(() => { sending = null; }));
+    const path = appPath();
+    try { await loadQuest(); } catch { return toast(terr('network')); }
+    if (appPath() !== path) return;
+    mount();
+    document.documentElement.classList.add('questing');
     window.addEventListener('online', flush);
+    const game = QUEST.run({ mount: app, lang, assets: `${BASE}/quest/`, qnrId, qnr: q, answers,
+      onAnswer: (qid, v) => { const p = pending(); p[qid] = v; setPending(p); flush(); },
+      onDone: async () => { await flush(); await flush(); if (Object.keys(pending()).length) return toast(terr('network')); try { await onDone(); } catch (e) { toast(terr(e.message)); } },
+      onExit: async () => { await flush(); onExit(); } });
+    quest = { destroy() { window.removeEventListener('online', flush); game.destroy(); } };
     flush();
-
-    function scaleLabels(x) {
-      if (x.scaleLabels) return x.scaleLabels;
-      if (x.type === 'scale+open') return { 1: { ru: 'нет', kk: 'жоқ', en: 'no' }[lang], 5: { ru: 'да', kk: 'иә', en: 'yes' }[lang] };
-      return q.scaleLabels || { 1: { ru: 'совсем нет', kk: 'мүлде жоқ', en: 'not at all' }[lang], 5: { ru: 'полностью да', kk: 'толығымен иә', en: 'completely' }[lang] };
-    }
-
-    function input(x) {
-      const a = answers[x.id] || {};
-      const wrap = h('div', {});
-      if (x.type === 'open' || x.type === 'short') {
-        const ta = h('textarea', { placeholder: x.type === 'short' ? t('shortPh') : t('openPh'), 'aria-label': x.text, maxlength: x.type === 'short' ? 1500 : 4000, style: x.type === 'short' ? 'min-height:80px' : null }); ta.value = a.v || '';
-        ta.addEventListener('input', () => put(x.id, ta.value.trim() ? { v: ta.value } : null)); wrap.append(ta);
-      }
-      if (x.type === 'scale' || x.type === 'scale+open') {
-        const labels = scaleLabels(x);
-        const cur = h('div', { class: 'scale-current' }, a.v ? `${a.v} — ${labels[a.v] || ''}` : '');
-        const btns = [1, 2, 3, 4, 5].map(n => h('button', { type: 'button', 'aria-pressed': String(a.v === n), 'aria-label': `${n}${labels[n] ? ' — ' + labels[n] : ''}`, onclick: () => {
-          const nv = { ...(answers[x.id] || {}), v: n }; put(x.id, nv); btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k + 1 === n))); cur.textContent = `${n}${labels[n] ? ' — ' + labels[n] : ''}`;
-        } }, String(n)));
-        wrap.append(h('div', { class: 'scale', role: 'group' }, btns), h('div', { class: 'scale-labels' }, h('span', {}, '1 — ' + (labels[1] || '')), h('span', {}, '5 — ' + (labels[5] || ''))), cur);
-        if (x.type === 'scale+open') { const ta = h('textarea', { placeholder: t('commentPh'), style: 'min-height:80px' }); ta.value = a.text || ''; ta.addEventListener('input', () => { const cur2 = answers[x.id] || {}; put(x.id, { ...cur2, text: ta.value || undefined, v: cur2.v ?? null }); }); wrap.append(ta); }
-      }
-      if (['single', 'multi', 'single+open'].includes(x.type)) {
-        const multi = x.type === 'multi';
-        const sel = new Set(multi ? a.v || [] : a.v ? [a.v] : []);
-        const other = h('input', { type: 'text', placeholder: t('otherPh'), class: 'hidden', maxlength: 500, style: 'margin-bottom:14px' }); other.value = a.other || '';
-        const counter = h('div', { class: 'small muted', style: 'margin-bottom:8px' });
-        const sync = () => {
-          const v = multi ? [...sel] : [...sel][0];
-          const cur = answers[x.id] || {};
-          const hasOther = [...sel].some(id => x.options.find(o => o.id === id)?.other);
-          other.classList.toggle('hidden', !hasOther);
-          if (multi && x.max) counter.textContent = `${t('upTo')} ${x.max} · ${t('chosen')}: ${sel.size}`;
-          put(x.id, sel.size ? { v, ...(hasOther && other.value ? { other: other.value } : {}), ...(cur.text ? { text: cur.text } : {}) } : null);
-        };
-        const btns = x.options.map(o => h('button', { type: 'button', class: 'opt' + (multi ? ' multi' : ''), 'aria-pressed': String(sel.has(o.id)), onclick: e => {
-          if (multi) {
-            if (sel.has(o.id)) sel.delete(o.id);
-            else if (o.neutral) { sel.clear(); sel.add(o.id); } // «Пока не знаю», «По-разному» — исключают остальные варианты
-            else { for (const id of [...sel]) if (x.options.find(z => z.id === id)?.neutral) sel.delete(id); if (x.max && sel.size >= x.max) { toast(`${t('upTo')} ${x.max}`); return; } sel.add(o.id); }
-          }
-          else { sel.clear(); sel.add(o.id); }
-          btns.forEach((b, k) => b.setAttribute('aria-pressed', String(sel.has(x.options[k].id)))); sync();
-        } }, h('span', { class: 'mark' }), h('span', {}, o.text)));
-        other.addEventListener('input', sync);
-        if (multi && x.max) counter.textContent = `${t('upTo')} ${x.max} · ${t('chosen')}: ${sel.size}`;
-        other.classList.toggle('hidden', ![...sel].some(id => x.options.find(o => o.id === id)?.other));
-        wrap.append(counter, h('div', { class: 'opts', role: 'group' }, btns), other);
-        if (x.followup) { const ta = h('textarea', { placeholder: x.followup, 'aria-label': x.followup, style: 'min-height:80px' }); ta.value = a.text || ''; ta.addEventListener('input', () => { const cur = answers[x.id] || {}; if (cur.v) put(x.id, { ...cur, text: ta.value || undefined }); }); wrap.append(h('p', { class: 'small', style: 'margin:0 0 6px' }, x.followup), ta); }
-      }
-      if (x.type === 'sentences') {
-        const vals = a.sentences || x.options.map(() => '');
-        x.options.forEach((o, k) => { const inp = h('input', { type: 'text', 'aria-label': o.text, maxlength: 1000 }); inp.value = vals[k] || ''; inp.addEventListener('input', () => { vals[k] = inp.value; put(x.id, vals.some(Boolean) ? { sentences: [...vals] } : null); }); wrap.append(h('label', { class: 'field' }, h('span', {}, o.text), inp)); });
-      }
-      return wrap;
-    }
-
-    function show() {
-      const x = qs[i];
-      const secIdx = q.sections.indexOf(x.section);
-      const body = h('div', { class: `wrap age-${theme}` },
-        h('div', { class: 'q-head' }, h('div', { class: 'q-progress' }, h('span', {}, `${t('question')} ${i + 1} ${t('of')} ${qs.length}`), h('div', { class: 'q-bar' }, h('i', { style: `width:${Math.round(100 * (i + 1) / qs.length)}%` })))),
-        h('div', { class: 'q-section' }, x.section.title),
-        h('p', { class: 'q-text' + (x.text.length > 100 ? ' long' : ''), id: 'qt' }, x.text),
-        x.hint ? h('p', { class: 'q-hint' }, x.hint) : x.type === 'multi' ? h('p', { class: 'q-hint' }, t('multiHint')) : null,
-        x.untranslated && lang !== 'ru' ? h('p', { class: 'flag-note' }, { kk: 'Бұл сұрақтың аудармасы әлі дайын емес.', en: 'This question has not been translated yet.' }[lang]) : null,
-        input(x),
-        h('div', { class: 'q-nav' },
-          h('button', { class: 'btn ghost small', type: 'button', disabled: i === 0, onclick: () => { i--; show(); } }, t('back')),
-          savedEl,
-          nextBtn = i < qs.length - 1
-            ? h('button', { class: 'btn', type: 'button', 'data-kind': 'next', onclick: () => { i++; show(); } }, answers[x.id] ? t('next') : t('skip'))
-            : h('button', { class: 'btn', type: 'button', onclick: finish }, t('finish'))));
-      mount(body);
-    }
-    async function finish() {
-      await flush();
-      if (Object.keys(pending()).length) { toast(terr('network')); return; }
-      const missing = qs.filter(x => answers[x.id] == null).length;
-      if (missing && !confirm(`${t('unanswered')} ${missing}. ${t('finishAnyway')}?`)) return;
-      await onDone();
-    }
-    show();
   }
 
   async function parentRun(id) {
@@ -289,8 +220,8 @@
     if (d.done) return go('/family', true);
     const q = await api('GET', `/api/q/parent-${d.ageGroup}`);
     const startScreen = () => mount(h('div', { class: 'wrap' }, h('h1', {}, q.meta.title), q.meta.time ? h('p', { class: 'muted' }, q.meta.time) : null, ...q.intro.map(p => h('p', {}, p)),
-      h('button', { class: 'btn', onclick: run }, Object.keys(d.answers).length ? t('continue') : t('begin'))));
-    const run = () => runner({ q, answers: d.answers, theme: 'parent', scope: 'p' + id, save: (qid, value) => api('PUT', `/api/diag/${id}/parent/answer`, { qid, value }),
+      h('button', { class: 'btn', onclick: e => { e.currentTarget.disabled = true; const b = e.currentTarget; run().finally(() => { b.disabled = false; }); } }, Object.keys(d.answers).length ? t('continue') : t('begin'))));
+    const run = () => runner({ qnrId: `parent-${d.ageGroup}`, q, answers: d.answers, scope: 'p' + id, onExit: () => go('/family'), save: (qid, value) => api('PUT', `/api/diag/${id}/parent/answer`, { qid, value }),
       onDone: async () => { await api('POST', `/api/diag/${id}/parent/complete`); mount(h('div', { class: 'wrap' }, h('h1', {}, t('finishTitle')), h('p', {}, t('finishParent')), h('a', { class: 'btn', href: '/family', 'data-link': true }, t('toFamily')))); } });
     startScreen();
   }
@@ -353,8 +284,8 @@
       trail(['', '', '', ''], 0, 420, 180),
       ...q.intro.map((p, k) => k === 0 ? h('h1', {}, p.replace('!', `, ${c.name}!`)) : h('p', {}, p)),
       h('div', { class: 'note' }, h('h3', {}, t('whoSeesT')), h('p', {}, t('whoSees_' + band)), h('p', { class: 'small muted' }, t('whoSees_safety'))),
-      h('button', { class: 'btn', onclick: async () => { await api('POST', `/api/child/${token}/informed`).catch(() => {}); run(); } }, Object.keys(data.answers).length ? t('continue') : t('childIntroBtn'))));
-    const run = () => runner({ q, answers: data.answers, theme: c.ageGroup, scope: 'c' + token,
+      h('button', { class: 'btn', onclick: async e => { const b = e.currentTarget; b.disabled = true; await api('POST', `/api/child/${token}/informed`).catch(() => {}); await run(); b.disabled = false; } }, Object.keys(data.answers).length ? t('continue') : t('childIntroBtn'))));
+    const run = () => runner({ qnrId: `child-${c.ageGroup}`, q, answers: data.answers, scope: 'c' + token, onExit: () => render(),
       save: async (qid, value) => { const r = await api('PUT', `/api/child/${token}/answer`, { qid, value }); if (r.support) showSupport(); return r; },
       onDone: () => finishChild(token, c) });
     intro();
@@ -364,7 +295,7 @@
     if (supportShown) return; supportShown = true;
     const msg = { ru: 'Если тебе сейчас тяжело или небезопасно, ты можешь бесплатно позвонить по номеру 150 — телефон доверия для детей и молодёжи, или 111 — по вопросам семьи и защиты прав детей. В опасной ситуации звони 112. Ты не один(одна).', kk: 'Егер саған қазір қиын не қауіпті болса, 150 нөміріне тегін қоңырау шала аласың — балалар мен жастарға арналған сенім телефоны, немесе 111 — отбасы және бала құқықтарын қорғау мәселелері бойынша. Қауіпті жағдайда 112-ге қоңырау шал. Сен жалғыз емессің.', en: 'If things feel hard or unsafe right now, you can call 150 for free — the helpline for children and young people — or 111 for family and child-protection issues. In danger, call 112. You are not alone.' }[lang];
     const box = h('div', { class: 'help', role: 'alert' }, h('p', { style: 'margin:0' }, msg));
-    app.querySelector('.wrap')?.prepend(box);
+    (app.querySelector('.qside') || app.querySelector('.wrap'))?.prepend(box);
   }
   function finishChild(token, c) {
     const done = async share => { await api('POST', `/api/child/${token}/complete`, { shareMessage: share }); mount(h('div', { class: `wrap age-${c.ageGroup}` }, trail(['', '', '', ''], 3, 420, 180), h('h1', {}, t('childDone')), h('a', { class: 'btn', href: `/c/${token}/report`, 'data-link': true }, t('myReport')))); };
