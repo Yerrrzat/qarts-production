@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Путь к себе — Поколение созидателей</title>
+<meta name="description" content="Бесплатная диагностика интересов и сильных сторон для детей 7–18 лет и их родителей.">
+<meta name="theme-color" content="#F1F4F6">
+<script>
+  /* Адрес подсайта: /put на Netlify, другой префикс в превью. Всё грузится от него — так работают и прямые ссылки (/put/c/…). */
+  window.PKS_BASE = (location.pathname.match(/^(.*?\/put)(\/|$)/) || [, '/put'])[1];
+  window.PKS_SITE = window.PKS_BASE.replace(/\/put$/, '') + '/';
+  document.write('<link rel="preload" href="' + PKS_BASE + '/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="' + PKS_BASE + '/styles.css">');
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="back-main" href="/" title="Q-arts Production">← Q-arts</a>
+  <a class="brand" href="/put/" data-link>
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 29 C 10 18, 22 26, 17 15 S 22 5, 29 5" fill="none" stroke="#F2B33D" stroke-width="4" stroke-linecap="round"/><circle cx="5" cy="29" r="3.5" fill="#17324D"/><circle cx="29" cy="5" r="3.5" fill="#17324D"/></svg>
+    <span id="brandText">Путь к себе</span>
+  </a>
+  <div class="langs" role="group" aria-label="Язык / Тіл / Language">
+    <button type="button" data-lang="kk">ҚАЗ</button><button type="button" data-lang="ru">РУС</button><button type="button" data-lang="en">ENG</button>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="foot" id="foot"></footer>
+<script>
+  /* Превью (вне сайта Q-arts) — демо-режим: сервер выполняется прямо в браузере */
+  var demo = /claudeusercontent|claude\.(ai|site)|^localhost$|^127\.|^$/i.test(location.hostname); /* демо только в превью и локально */
+  ['config.js'].concat(demo ? ['demo/demo-bundle.js'] : [], ['i18n.js', 'app.js']).forEach(function (f) { document.write('<script src="' + PKS_BASE + '/' + f + '"><\/script>'); });
+  document.querySelector('.back-main').href = PKS_SITE;
+  document.querySelector('.brand').href = PKS_BASE + '/';
+</script>
+</body>
+</html>

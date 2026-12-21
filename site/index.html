@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-arts Production</title>
+<!-- SEO: эти строки Google показывает в выдаче -->
+<meta name="description" content="Q-arts Production — киношкола в Астане для детей и взрослых. Дочерние проекты: ÖRLE — Академия юных лидеров для школьников 5–11 классов и музыкальный лейбл Q-pro Studio. Кейсы, команда, контакты.">
+<meta name="keywords" content="Q-arts Production, киношкола Астана, актёрская школа для детей и взрослых, актёрские курсы для взрослых, ÖRLE, академия юных лидеров, Q-pro Studio, лейбл Астана, запись трека Астана">
+<meta property="og:title" content="Q-arts Production — киношкола, ÖRLE и Q-pro Studio">
+<meta property="og:description" content="Кино, музыка и лидерство для любого возраста. Астана, Бухар жырау 32.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/logo-gold-v.png">
+<link rel="icon" href="img/q-gold.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Q-arts Production",
+  "logo": "img/logo-gold-v.png",
+  "description": "Киношкола, Академия юных лидеров ÖRLE и музыкальный лейбл Q-pro Studio",
+  "telephone": "+77773446050",
+  "sameAs": ["https://www.instagram.com/qartsproduction", "https://www.instagram.com/orle_leaders_academy", "https://www.instagram.com/studioqpro"],
+  "address": {"@type": "PostalAddress", "streetAddress": "Бухар жырау 32", "addressLocality": "Астана", "addressCountry": "KZ"},
+  "subOrganization": [
+    {"@type": "EducationalOrganization", "name": "ÖRLE — Академия юных лидеров"},
+    {"@type": "Organization", "name": "Q-pro Studio"}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;800&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Ночное небо + золото логотипа. У каждого направления свой яркий цвет. */
+  --bg: #0b0920;
+  --surface: #17143a;
+  --line: rgba(255,255,255,.12);
+  --text: #fff8ec;
+  --muted: #c9c2e6;
+  --gold: #f6c544;
+  --gold-2: #ffe58a;
+  --orle: #ff6a3d;
+  --orle-2: #ffb03b;
+  --qpro: #b14dff;
+  --qpro-2: #ff3ea5;
+  --sky: #34e0ff;
+  --font-display: "Tektur", "Arial Black", sans-serif;
+  --font-body: "Montserrat", "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+  /* Сетка: широкие яркие блоки по одной колонке, карточки — авто-сетка */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+main { overflow-x: clip; }
+body { background: var(--bg); color: var(--text); font: 16px/1.6 var(--font-body); overflow-x: hidden; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+img, video { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: clamp(38px, 7vw, 84px); }
+h2 { font-size: clamp(28px, 4.2vw, 48px); }
+h3 { font-size: 20px; }
+p { margin: 0; max-width: 62ch; }
+.price, .fact strong, .marquee div, .dir .big, .step::before, .release .cover.empty { font-weight: 800; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; }
+
+/* Цветные пятна на фоне */
+.glow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.glow i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: .45; }
+.glow i:nth-child(1) { background: var(--qpro); top: -18vmax; left: -12vmax; }
+.glow i:nth-child(2) { background: var(--gold); top: 10vmax; right: -18vmax; opacity: .3; }
+.glow i:nth-child(3) { background: var(--orle); bottom: -22vmax; left: 20vmax; opacity: .35; }
+.glow i:nth-child(4) { background: var(--sky); bottom: 10vmax; left: -20vmax; opacity: .2; }
+
+/* Шапка */
+header { position: sticky; top: 0; z-index: 20; background: rgba(11,9,32,.78); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+.logo img { height: 40px; width: auto; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { text-decoration: none; padding: 8px 14px; border-radius: 99px; font-weight: 600; font-size: 14px; color: var(--muted); }
+nav a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+nav a[aria-current="page"] { color: #1a1206; background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+
+.page { display: none; }
+.page.active { display: block; }
+section { padding: 72px 0; }
+.eyebrow { display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--brand, var(--gold)); margin-bottom: 14px; }
+.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); margin-top: 18px; }
+.head { display: grid; gap: 6px; margin-bottom: 32px; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.grid.wide { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+
+.grad { background: linear-gradient(90deg, var(--gold-2), var(--gold), var(--orle-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-orle { background: linear-gradient(90deg, var(--orle-2), var(--orle)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-qpro { background: linear-gradient(90deg, var(--qpro-2), var(--qpro), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Кнопки */
+.btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; padding: 15px 26px; border-radius: 99px; font-weight: 800; border: 2px solid var(--line); }
+.btn:hover { border-color: var(--text); }
+.btn.primary { border: 0; color: #1a1206; background: linear-gradient(90deg, var(--b1, var(--gold-2)), var(--b2, var(--gold))); box-shadow: 0 10px 40px -8px var(--b2, var(--gold)); }
+.btn.primary:hover { transform: translateY(-2px); }
+
+/* Главный экран */
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; padding: 64px 0 40px; }
+.hero .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.07); border: 1px solid var(--line); margin-bottom: 22px; }
+.hero .badge b { width: 9px; height: 9px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 12px #ff3b3b; }
+.emblem { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+.emblem::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: conic-gradient(from 0deg, var(--gold), var(--orle), var(--qpro-2), var(--qpro), var(--sky), var(--gold)); filter: blur(28px); opacity: .55; }
+.emblem::after { content: ""; position: absolute; inset: 12%; border-radius: 50%; border: 2px dashed rgba(255,229,138,.4); }
+.emblem img { position: relative; width: 62%; filter: drop-shadow(0 20px 40px rgba(246,197,68,.45)); }
+.star { position: absolute; color: var(--gold-2); font-size: 22px; }
+.star.s1 { top: 6%; right: 14%; } .star.s2 { bottom: 10%; left: 6%; font-size: 16px; color: var(--sky); } .star.s3 { top: 40%; left: 0; font-size: 14px; color: var(--qpro-2); }
+
+/* Бегущая строка */
+.marquee { overflow: hidden; background: linear-gradient(90deg, var(--gold), var(--orle), var(--qpro-2), var(--qpro)); color: #120d24; transform: rotate(-1.5deg); margin: 24px -20px; width: calc(100% + 40px); }
+.marquee div { display: flex; width: max-content; gap: 32px; padding: 14px 0; font-family: var(--font-display); font-size: 22px; white-space: nowrap; }
+
+/* Факты */
+.facts { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.fact { padding: 22px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.fact strong { display: block; font-family: var(--font-display); font-size: 34px; line-height: 1; margin-bottom: 8px; }
+.fact span { color: var(--muted); }
+
+/* Карточки направлений */
+.dirs { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.dir { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 30px; min-height: 360px; border-radius: 26px; text-decoration: none; color: #fff; background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 24px 60px -24px var(--c2); }
+.dir:hover { transform: translateY(-6px) rotate(-.6deg); }
+.dir .ico { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,.22); display: grid; place-items: center; }
+.dir .ico svg { width: 34px; height: 34px; }
+.dir small { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; opacity: .85; }
+.dir h3 { font-size: 28px; }
+.dir p { opacity: .92; }
+.dir .go { margin-top: auto; align-self: flex-start; background: #fff; color: #120d24; font-weight: 800; padding: 10px 18px; border-radius: 99px; }
+.dir .big { position: absolute; right: -20px; bottom: -40px; font-family: var(--font-display); font-size: 180px; line-height: 1; opacity: .12; }
+.c-school { --c1: #f9b934; --c2: #e0751c; }
+.c-orle { --c1: #ff8a3d; --c2: #e8264f; }
+.c-qpro { --c1: #b14dff; --c2: #ff3ea5; }
+
+/* Медиа-заглушки: сюда встанут ваши фото и видео */
+.media { position: relative; aspect-ratio: 16/9; border-radius: 16px; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 13px; padding: 12px; background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px dashed rgba(255,255,255,.25); overflow: hidden; }
+.media.square { aspect-ratio: 1; border-radius: 50%; }
+.media.vertical { aspect-ratio: 9/16; }
+.media .play { width: 58px; height: 58px; border-radius: 50%; background: var(--brand, var(--gold)); display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(255,255,255,.08); margin-bottom: 8px; }
+.media .play::after { content: ""; border-left: 18px solid #120d24; border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px; }
+.media .in { display: grid; justify-items: center; }
+
+.card { background: rgba(23,20,58,.75); border: 1px solid var(--line); border-radius: 22px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.card:hover { border-color: var(--brand, var(--gold)); }
+.card .meta { color: var(--muted); font-size: 14px; }
+.tag { display: inline-block; justify-self: start; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; color: #120d24; background: var(--brand, var(--gold)); }
+.todo { color: var(--muted); font-style: italic; }
+.person { text-align: center; justify-items: center; padding: 22px 16px; }
+.person .media.square { width: 150px; padding: 4px; border: 0; background: conic-gradient(var(--brand, var(--gold)), var(--sky), var(--qpro-2), var(--brand, var(--gold))); }
+.person .media.square span { width: 100%; height: 100%; border-radius: 50%; background: var(--surface); display: grid; place-items: center; }
+.person .media.square img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.person .role { color: var(--brand, var(--gold)); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+
+/* Шаги обучения */
+.steps { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); counter-reset: s; }
+.step { position: relative; padding: 28px 24px 24px; border-radius: 22px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.step::before { counter-increment: s; content: counter(s); position: absolute; top: -18px; left: 22px; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-family: var(--font-display); font-size: 22px; color: #120d24; background: linear-gradient(135deg, var(--brand-2, var(--gold-2)), var(--brand, var(--gold))); }
+.step h3 { margin: 10px 0 6px; }
+.step p { color: var(--muted); }
+.mod { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); }
+.mod li { padding-left: 22px; position: relative; }
+.mod li::before { content: "✦"; position: absolute; left: 0; color: var(--brand, var(--gold)); font-size: 12px; top: 3px; }
+.motto { font-family: var(--font-display); font-weight: 800; font-size: clamp(18px, 2.2vw, 24px); margin-top: 18px; color: var(--brand-2, var(--gold-2)); }
+
+/* Страницы направлений */
+.page-hero { padding: 72px 0 32px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
+.page-hero .mark { width: 190px; height: 190px; border-radius: 40px; display: grid; place-items: center; background: linear-gradient(150deg, var(--brand-2), var(--brand)); box-shadow: 0 30px 70px -20px var(--brand); transform: rotate(6deg); }
+.page-hero .mark svg { width: 96px; height: 96px; }
+.page-hero .mark img { width: 64%; }
+.t-school { --brand: var(--gold); --brand-2: var(--gold-2); --b1: var(--gold-2); --b2: var(--gold); }
+.t-orle { --brand: var(--orle); --brand-2: var(--orle-2); --b1: var(--orle-2); --b2: var(--orle); }
+.t-qpro { --brand: var(--qpro); --brand-2: var(--qpro-2); --b1: var(--qpro-2); --b2: var(--qpro); }
+.t-qpro .btn.primary, .t-orle .btn.primary { color: #fff; }
+
+/* Пакеты Q-pro */
+.prices { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: stretch; }
+.price-card { position: relative; padding: 28px; border-radius: 24px; background: rgba(23,20,58,.8); border: 1px solid var(--line); display: grid; gap: 12px; align-content: start; }
+.price-card.hot { background: linear-gradient(160deg, var(--qpro), var(--qpro-2)); border: 0; box-shadow: 0 24px 60px -20px var(--qpro-2); }
+.price-card.hot .ribbon { position: absolute; top: -14px; right: 20px; background: var(--gold); color: #120d24; font-weight: 800; font-size: 12px; padding: 6px 12px; border-radius: 99px; text-transform: uppercase; letter-spacing: .08em; }
+.price { font-family: var(--font-display); font-size: 36px; font-variant-numeric: tabular-nums; }
+.price-card .what { color: var(--muted); }
+.price-card.hot .what { color: #fff; }
+
+/* Контакты */
+.contacts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.contact { padding: 22px; border-radius: 20px; text-decoration: none; display: grid; gap: 6px; background: linear-gradient(150deg, var(--c1, #2a2560), var(--c2, #17143a)); border: 1px solid var(--line); }
+.contact small { opacity: .85; font-weight: 600; }
+.contact strong { font-size: 19px; }
+.c-wa { --c1: #25d366; --c2: #0e8f53; }
+
+/* Кнопка WhatsApp */
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 99px; background: #25d366; color: #05210f; font-weight: 800; text-decoration: none; box-shadow: 0 12px 30px -6px rgba(37,211,102,.7); }
+.wa-float svg { width: 22px; height: 22px; }
+
+footer { padding: 40px 0 100px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 40px; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+footer img { height: 34px; width: auto; }
+
+/* Фоновое видео на главном экране */
+.hero-bg { position: relative; overflow: hidden; }
+.bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; max-width: none; }
+.bg-shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(11,9,32,.92) 0%, rgba(11,9,32,.6) 55%, rgba(11,9,32,.35) 100%), linear-gradient(0deg, var(--bg), transparent 30%); }
+.hero-bg .hero { position: relative; z-index: 1; }
+
+/* Слайдер */
+.slider-sec { padding: 24px 0 56px; }
+.slider { position: relative; overflow: hidden; border-radius: 28px; }
+.track { display: flex; }
+.slide { flex: 0 0 100%; display: grid; grid-template-columns: 1.1fr 1fr; min-height: 340px; text-decoration: none; color: #fff; background: linear-gradient(130deg, var(--c1), var(--c2)); }
+.slide-media { display: grid; place-items: center; background: rgba(0,0,0,.18); border-right: 1px dashed rgba(255,255,255,.3); }
+.slide-media .ph { color: rgba(255,255,255,.75); font-size: 14px; }
+.slide-text { padding: 36px 40px 56px; display: grid; gap: 12px; align-content: center; }
+.slide-text h3 { font-size: clamp(24px, 3vw, 36px); }
+.slide-text p { opacity: .9; }
+.slide .go { justify-self: start; background: #fff; color: #120d24; font-weight: 800; padding: 10px 18px; border-radius: 99px; }
+.arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #120d24; font-size: 28px; line-height: 1; cursor: pointer; }
+.arrow.prev { left: 14px; } .arrow.next { right: 14px; }
+.dots { position: absolute; bottom: 18px; right: 28px; display: flex; gap: 8px; }
+.dots button { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 0; background: rgba(255,255,255,.45); cursor: pointer; }
+.dots button.on { width: 30px; background: #fff; }
+
+/* Лента артистов */
+.artists { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-color: var(--qpro) transparent; }
+.artist { flex: 0 0 200px; scroll-snap-align: start; text-decoration: none; display: grid; gap: 6px; }
+.artist video.snip { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 16px; background: #000; border: 2px solid transparent; background-clip: padding-box; box-shadow: 0 16px 40px -18px var(--qpro-2); }
+.artist .meta { color: var(--muted); font-size: 14px; }
+.artist h3 { font-size: 17px; }
+
+/* Релизы */
+.releases { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.release { text-decoration: none; display: grid; gap: 14px; padding: 14px; border-radius: 22px; background: rgba(23,20,58,.8); border: 1px solid var(--line); }
+.releases.strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px; scrollbar-color: var(--qpro) transparent; }
+.releases.strip .release { flex: 0 0 230px; scroll-snap-align: start; }
+.release:hover { border-color: var(--qpro-2); transform: translateY(-4px); }
+.release .cover { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px -16px var(--qpro-2); }
+.release .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.release .cover.empty { display: grid; place-items: center; padding: 18px; text-align: center; font-family: var(--font-display); font-size: 22px; line-height: 1.15; color: #fff; background: linear-gradient(140deg, hsl(calc(280 + var(--h)) 90% 60%), hsl(calc(330 + var(--h)) 95% 58%) 55%, hsl(calc(30 + var(--h)) 95% 60%)); }
+.release .eq { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 3px; align-items: flex-end; height: 20px; padding: 4px 6px; border-radius: 8px; background: rgba(0,0,0,.45); }
+.release .eq i { width: 4px; height: 40%; background: #fff; border-radius: 2px; }
+.release .eq i:nth-child(2) { height: 90%; } .release .eq i:nth-child(3) { height: 60%; } .release .eq i:nth-child(4) { height: 75%; }
+.release .info { display: grid; gap: 4px; }
+.release h3 { font-size: 18px; }
+.release p { color: var(--muted); font-size: 14px; }
+.release .listen { justify-self: start; margin-top: 8px; display: inline-flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 99px; font-weight: 800; color: #fff; background: linear-gradient(90deg, var(--qpro-2), var(--qpro)); }
+
+
+/* Лента фото на главной */
+.photo-run { overflow: hidden; padding: 8px 0 28px; }
+.photo-track { display: flex; gap: 14px; width: max-content; }
+.photo-track img { height: 230px; width: auto; max-width: none; border-radius: 16px; object-fit: cover; box-shadow: 0 16px 40px -18px rgba(0,0,0,.8); }
+.photo-track img:nth-child(odd) { transform: rotate(-1.5deg); }
+.photo-track img:nth-child(even) { transform: rotate(1.5deg); }
+
+/* Бэкстейдж: мозаика из плиток разного размера */
+.bts-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 140px; grid-auto-flow: dense; gap: 10px; }
+.bts-grid button { margin: 0; padding: 0; border: 0; background: #000; cursor: zoom-in; border-radius: 12px; overflow: hidden; height: 100%; }
+.bts-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bts-grid button:nth-child(9n+1) { grid-column: span 2; grid-row: span 2; }
+.bts-grid button:nth-child(9n+5) { grid-column: span 2; }
+.bts-grid button:nth-child(9n+7) { grid-row: span 2; }
+.bts-grid button:hover img { transform: scale(1.06); }
+
+/* Просмотр фото */
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(5,4,15,.94); display: grid; place-items: center; padding: 20px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: min(1200px, 92vw); max-height: 86vh; border-radius: 12px; }
+.lb-btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #120d24; font-size: 26px; cursor: pointer; }
+.lb-close { top: 16px; right: 16px; font-size: 18px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 820px) { .photo-track img { height: 160px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-track { animation: photorun 70s linear infinite; }
+  .photo-run:hover .photo-track { animation-play-state: paused; }
+  @keyframes photorun { to { transform: translateX(-50%); } }
+  .bts-grid img { transition: transform .4s; }
+}
+
+/* Кнопка теста */
+.test-btn { border: 0; color: #fff; background: linear-gradient(#0b0920, #0b0920) padding-box, linear-gradient(90deg, var(--gold), var(--orle), var(--qpro-2), var(--sky)) border-box; border: 2px solid transparent; }
+.test-btn:hover { box-shadow: 0 10px 30px -10px var(--qpro-2); }
+nav a.nav-test { color: var(--gold-2); }
+#page-put { --brand: var(--gold); --brand-2: var(--gold-2); }
+.put-c { padding: 22px; }
+.put-c h3 { font-size: 18px; }
+.muted-note { color: var(--muted); margin-top: 18px; }
+.admin-link { color: var(--muted); opacity: .55; font-size: 12px; text-decoration: none; }
+.admin-link:hover { opacity: 1; text-decoration: underline; }
+.potential { display: flex; align-items: center; gap: 14px; margin-top: 16px; max-width: 520px; padding: 16px 18px; border-radius: 20px; text-decoration: none; color: #fff; background: linear-gradient(#141036, #141036) padding-box, linear-gradient(90deg, var(--gold), var(--orle), var(--qpro-2), var(--sky)) border-box; border: 2px solid transparent; box-shadow: 0 18px 40px -18px var(--qpro-2); }
+.potential b { display: block; font-family: var(--font-display); font-size: 19px; line-height: 1.2; }
+.potential small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; line-height: 1.4; }
+.potential .pi { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; color: #1a1206; background: linear-gradient(150deg, var(--gold-2), var(--gold)); }
+.potential .pa { margin-left: auto; font-size: 22px; color: var(--gold); flex: none; }
+@media (hover: hover) { .potential:hover { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: no-preference) { .potential { transition: transform .2s; } }
+
+/* Постер внутри медиа-блока */
+.has-img { position: relative; border-style: solid; padding: 0; overflow: hidden; }
+.has-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.media.has-img .in { position: relative; color: #fff; font-weight: 600; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.slide-media.has-img { min-height: 220px; }
+
+/* Кнопка-карточка «смотреть отрывок» */
+button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+
+/* Окно плеера */
+.player { position: fixed; inset: 0; z-index: 50; background: rgba(5,4,15,.88); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; }
+.player[hidden] { display: none; }
+.player-box { width: min(960px, 100%); display: grid; gap: 12px; }
+.player-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.close { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #120d24; font-size: 18px; cursor: pointer; }
+.player-screen { aspect-ratio: 16/9; background: #000; border-radius: 16px; overflow: hidden; display: grid; place-items: center; }
+.player-screen video, .player-screen iframe { width: 100%; height: 100%; border: 0; max-width: none; }
+.soon { color: var(--muted); text-align: center; padding: 20px; }
+
+@media (max-width: 820px) {
+  .slide { grid-template-columns: 1fr; }
+  .slide-media { min-height: 180px; border-right: 0; border-bottom: 1px dashed rgba(255,255,255,.3); }
+  .slide-text { padding: 24px 24px 52px; }
+  .arrow { display: none; }
+  .hero, .page-hero { grid-template-columns: 1fr; }
+  .emblem { max-width: 340px; margin: 0 auto; order: -1; }
+  .page-hero .mark { width: 120px; height: 120px; border-radius: 28px; order: -1; }
+  .page-hero .mark svg { width: 60px; height: 60px; }
+  .wa-float span { display: none; }
+}
+
+
+/* ===== ТЕЛЕФОННАЯ ВЕРСИЯ ===== */
+@media (max-width: 900px) {
+  .bts-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 110px; gap: 8px; }
+}
+@media (max-width: 640px) {
+  .bar { padding: 8px 14px; gap: 6px; }
+  .logo img { height: 30px; }
+  nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 2px; margin: 0 -4px; }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { padding: 6px 12px; font-size: 13px; white-space: nowrap; flex: none; }
+  section { padding: 44px 0; }
+  .head { margin-bottom: 20px; }
+  .hero { padding: 28px 18px 24px; gap: 16px; }
+  .emblem { max-width: 180px; }
+  .page-hero { padding: 32px 18px 8px; gap: 16px; }
+  .grid:has(.person) .person:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
+  .page-hero .mark { width: 84px; height: 84px; border-radius: 22px; }
+  .page-hero .mark svg { width: 44px; height: 44px; }
+  .lead { font-size: 16px; }
+  .btn { padding: 13px 20px; }
+  .dirs { gap: 14px; }
+  .dir { min-height: 0; padding: 22px; }
+  .dir .big { font-size: 120px; }
+  .grid:has(.person) { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .person { padding: 14px 8px; gap: 6px; }
+  .person .media.square { width: 92px; }
+  .person h3 { font-size: 13px; letter-spacing: 0; }
+  .person .role { font-size: 10px; }
+  .grid, .grid.wide { grid-template-columns: 1fr; gap: 14px; }
+  .facts { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .fact { padding: 14px; }
+  .fact strong { font-size: 22px; }
+  .fact span { font-size: 13px; }
+  .bts-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 96px; gap: 6px; }
+  .bts-grid button { border-radius: 8px; }
+  .artist { flex-basis: 150px; }
+  .releases.strip .release { flex-basis: 170px; }
+  .releases { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .release { padding: 10px; gap: 10px; }
+  .release h3 { font-size: 15px; }
+  .release .listen { padding: 7px 12px; font-size: 13px; }
+  .price-card { padding: 22px; }
+  .contacts { grid-template-columns: 1fr; }
+  .marquee div { font-size: 16px; padding: 10px 0; }
+  .wa-float { padding: 12px; right: 14px; bottom: 14px; }
+  .slide { min-height: 0; }
+  .slide-media.has-img { min-height: 170px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glow i { animation: drift 18s ease-in-out infinite alternate; }
+  .glow i:nth-child(2) { animation-duration: 22s; }
+  .glow i:nth-child(3) { animation-duration: 26s; }
+  @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+  .emblem img { animation: float 5s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-14px) rotate(-3deg); } }
+  .emblem::after { animation: spin 30s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .star { animation: twinkle 2.4s ease-in-out infinite; }
+  .star.s2 { animation-delay: .8s; } .star.s3 { animation-delay: 1.6s; }
+  @keyframes twinkle { 50% { opacity: .2; transform: scale(.7); } }
+  .marquee div { animation: run 28s linear infinite; }
+  @keyframes run { to { transform: translateX(-50%); } }
+  .dir, .btn, .card { transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .track { transition: transform .6s cubic-bezier(.7,0,.2,1); }
+  .slide .slide-text > * { transition: transform .6s .15s, opacity .6s .15s; }
+  .slide:not(.on) .slide-text > * { transform: translateX(40px); opacity: .4; }
+  .release { transition: transform .25s, border-color .25s; }
+  .release .eq i { animation: eq 1s ease-in-out infinite alternate; }
+  .release .eq i:nth-child(2) { animation-delay: .2s; } .release .eq i:nth-child(3) { animation-delay: .4s; } .release .eq i:nth-child(4) { animation-delay: .1s; }
+  @keyframes eq { from { height: 20%; } to { height: 100%; } }
+  .wa-float { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 12px rgba(37,211,102,0); } }
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<!-- Иконки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="14" height="11" rx="2"/><path d="m16 11 6-3v9l-6-3"/><circle cx="6" cy="4" r="2"/><circle cx="12" cy="4" r="2"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 12H5z"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="Q-arts Production — на главную"><img src="img/logo-white-h.png" alt="Q-arts Production"></a>
+    <nav aria-label="Разделы">
+      <a href="#home">Главная</a>
+      <a href="#school">Киношкола</a>
+      <a href="#orle">ÖRLE</a>
+      <a href="#qpro">Q-pro Studio</a>
+      <a href="#put">Путь к себе</a>
+      <a href="club/">Клуб</a>
+      <a href="#contacts">Контакты</a>
+      <a href="test.html" class="nav-test">Тест ✦</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ГЛАВНАЯ ============ -->
+<div class="page" id="page-home">
+  <div class="hero-bg">
+  <!-- Фоновое видео: склейка ваших трейлеров. Положите файл img/showreel.mp4 (без звука, до 15 МБ) -->
+  <video class="bg-video" autoplay muted loop playsinline poster="img/teaser-poster.jpg" aria-hidden="true">
+    <source src="img/showreel.mp4" type="video/mp4">
+  </video>
+  <div class="bg-shade" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div>
+      <span class="badge"><b></b>Продюсерский центр · Астана</span>
+      <h1>Кино. Музыка.<br><span class="grad">Лидерство.</span></h1>
+      <p class="lead">Учим актёрскому мастерству в любом возрасте, от детей до взрослых, и снимаем наших учеников в настоящих сериалах и фильмах. Школьники растут лидерами в ÖRLE, артисты записывают свой первый хит в Q-pro Studio.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://wa.me/77773446050"><svg width="20" height="20"><use href="#i-wa"/></svg>Записаться в WhatsApp</a>
+      </div>
+      <a class="potential" href="test.html">
+        <span class="pi" aria-hidden="true">✦</span>
+        <span><b>Хочу раскрыть потенциал ребёнка</b><small>Получить персональную рекомендацию и подобрать программу развития.</small></span>
+        <span class="pa" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="emblem" aria-hidden="true">
+      <span class="star s1">✦</span><span class="star s2">✦</span><span class="star s3">✦</span>
+      <img src="img/q-gold.png" alt="">
+    </div>
+  </div>
+  </div>
+
+  <!-- Лента фото со съёмок (бегущая строка) -->
+  <div class="photo-run" aria-label="Фото со съёмок Q-arts Production"><div class="photo-track" data-photo-run></div></div>
+
+  <!-- Слайдер: выезжающие плитки -->
+  <section class="slider-sec"><div class="wrap">
+    <div class="slider" id="slider" aria-roledescription="карусель">
+      <div class="track">
+        <a class="slide c-school" href="#school">
+          <div class="slide-media has-img"><img src="img/teaser-poster.jpg" alt="Кадр из сериала «Тоғыз тағдыр»"></div>
+          <div class="slide-text"><span class="tag" style="background:#fff">Киношкола</span><h3>Наши ученики снимаются в настоящем кино</h3><p>Сериалы на YouTube и полный метр</p><span class="go">Смотреть кейсы →</span></div>
+        </a>
+        <a class="slide c-qpro" href="#qpro">
+          <div class="slide-media"><span class="ph">Фото артиста</span></div>
+          <div class="slide-text"><span class="tag" style="background:#fff">Q-pro Studio</span><h3>Имя артиста — новый трек</h3><p>Инициалы · клип снят на Q-pro Studio</p><span class="go">Слушать →</span></div>
+        </a>
+        <a class="slide c-qpro" href="#qpro">
+          <div class="slide-media"><span class="ph">Фото студии</span></div>
+          <div class="slide-text"><span class="tag" style="background:#fff">Q-pro Studio</span><h3>Свой трек с клипом от 350 000 ₸</h3><p>Запись, клип и релиз на всех площадках</p><span class="go">Выбрать пакет →</span></div>
+        </a>
+        <a class="slide c-orle" href="#orle">
+          <div class="slide-media"><span class="ph">Фото с занятий</span></div>
+          <div class="slide-text"><span class="tag" style="background:#fff">ÖRLE</span><h3>Академия юных лидеров</h3><p>Для школьников 5–11 классов</p><span class="go">Подробнее →</span></div>
+        </a>
+      </div>
+      <button class="arrow prev" type="button" aria-label="Предыдущий слайд">‹</button>
+      <button class="arrow next" type="button" aria-label="Следующий слайд">›</button>
+      <div class="dots"></div>
+    </div>
+  </div></section>
+
+  <!-- Артисты Q-pro: лента, которую можно листать -->
+  <section style="padding-top:0"><div class="wrap t-qpro">
+    <div class="head"><span class="eyebrow">Новые релизы Q-pro Studio</span><h2>Слушайте <span class="grad-qpro">прямо сейчас</span></h2></div>
+    <div class="releases strip" data-releases style="margin-bottom:48px"></div>
+    <div class="head"><span class="eyebrow">Артисты Q-pro Studio</span><h2>Наши <span class="grad-qpro">звёзды</span></h2></div>
+    <div class="artists" data-snippets="home"></div>
+  </div></section>
+
+  <div class="marquee" aria-hidden="true"><div>
+    <span>КИНО ✦ МУЗЫКА ✦ ЛИДЕРСТВО ✦ СЪЁМКИ ✦ СЦЕНА ✦ КЛИПЫ ✦ СЕРИАЛЫ ✦</span>
+    <span>КИНО ✦ МУЗЫКА ✦ ЛИДЕРСТВО ✦ СЪЁМКИ ✦ СЦЕНА ✦ КЛИПЫ ✦ СЕРИАЛЫ ✦</span>
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="facts">
+      <div class="fact"><strong class="grad">6 мес.</strong><span>актёрского мастерства с нуля</span></div>
+      <div class="fact"><strong class="grad">6–8 серий</strong><span>в каждом нашем YouTube-сериале</span></div>
+      <div class="fact"><strong class="grad">Полный метр</strong><span>для лучших учеников киношколы</span></div>
+      <div class="fact"><strong class="grad">3 в 1</strong><span>направления в одном офисе</span></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Наши направления</span><h2>Выберите своё направление</h2></div>
+    <div class="dirs">
+      <a class="dir c-school" href="#school">
+        <span class="ico"><svg><use href="#i-cam"/></svg></span>
+        <small>Головная компания</small>
+        <h3>Киношкола Q-arts Production</h3>
+        <p>Полгода актёрского мастерства, потом настоящие съёмки: сериалы на YouTube и большое кино.</p>
+        <span class="go">Хочу в кино →</span><span class="big" aria-hidden="true">Q</span>
+      </a>
+      <a class="dir c-orle" href="#orle">
+        <span class="ico"><svg><use href="#i-crown"/></svg></span>
+        <small>Дочерняя компания</small>
+        <h3>ÖRLE — Академия юных лидеров</h3>
+        <p>Для школьников 5–11 классов: уверенность, лидерство, критическое мышление и навыки будущего.</p>
+        <span class="go">Стать лидером →</span><span class="big" aria-hidden="true">Ö</span>
+      </a>
+      <a class="dir c-qpro" href="#qpro">
+        <span class="ico"><svg><use href="#i-mic"/></svg></span>
+        <small>Дочерняя компания</small>
+        <h3>Q-pro Studio — музыкальный лейбл</h3>
+        <p>Трек под ключ: запись, клип и релиз на всех площадках. Отбор через прослушивание.</p>
+        <span class="go">Записать трек →</span><span class="big" aria-hidden="true">♪</span>
+      </a>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Кейсы</span><h2>Смотрите, что мы <span class="grad">уже сняли</span></h2></div>
+    <div class="grid">
+      <button class="card t-school watch" type="button" data-video="img/teaser.mp4" data-title="«Тоғыз тағдыр» — тизер"><div class="media has-img"><img src="img/teaser-poster.jpg" alt="" loading="lazy"><div class="in"><span class="play"></span>Смотреть тизер</div></div><span class="tag">Киношкола</span><h3>«Тоғыз тағдыр»</h3><p class="meta">Сериал по реальным событиям</p></button>
+      <div class="card t-orle"><div class="media"><div class="in"><span class="play"></span>Видео с события</div></div><span class="tag">ÖRLE</span><h3>Название кейса</h3><p class="meta">Дата</p></div>
+      <button class="card t-qpro watch" type="button" data-video="img/video/nurzhan-clip.mp4" data-title="NURZHAN — Paradise"><div class="media has-img"><img src="img/video/nurzhan-clip.jpg" alt="" loading="lazy"><div class="in"><span class="play"></span>Смотреть клип</div></div><span class="tag">Q-pro Studio</span><h3>NURZHAN — Paradise</h3><p class="meta">Клип</p></button>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ КИНОШКОЛА ============ -->
+<div class="page t-school" id="page-school">
+  <div class="wrap page-hero">
+    <div>
+      <span class="eyebrow">Головная компания</span>
+      <h1>Киношкола <span class="grad">Q-arts</span></h1>
+      <p class="lead">Учим всех: детей, подростков и взрослых. Полгода актёрского мастерства, а потом роли в наших YouTube-сериалах на 6–8 серий и в полнометражных фильмах.</p>
+      <div class="btns"><a class="btn primary" href="https://wa.me/77773446050"><svg width="20" height="20"><use href="#i-wa"/></svg>Записаться на пробное</a></div>
+    </div>
+    <div class="mark"><img src="img/q-white.png" alt=""></div>
+  </div>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Путь ученика</span><h2>От первого урока до премьеры</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Актёрское мастерство</h3><p>6 месяцев занятий: сцена, эмоции, работа с камерой. <span class="todo">Возраст и расписание</span></p></div>
+      <div class="step"><h3>Съёмки сериала</h3><p>Роли в наших YouTube-сериалах на 6–8 серий.</p></div>
+      <div class="step"><h3>Большое кино</h3><p>Лучшие ученики снимаются в полнометражных фильмах.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Кейсы</span><h2>Наши сериалы и фильмы</h2></div>
+    <!-- data-video: путь к файлу трейлера (img/film1.mp4) или ссылка YouTube -->
+    <div class="grid wide">
+      <button class="card watch" type="button" data-video="img/teaser.mp4" data-title="«Тоғыз тағдыр» — тизер"><div class="media has-img"><img src="img/teaser-poster.jpg" alt="" loading="lazy"><div class="in"><span class="play"></span>Смотреть тизер</div></div><span class="tag">Сериал</span><h3>«Тоғыз тағдыр»</h3><p class="meta">Сериал по реальным событиям</p></button>
+      <button class="card watch" type="button" data-video="img/video/anshi-trailer.mp4" data-title="«Әнші» — трейлер фильма"><div class="media has-img"><img src="img/video/anshi-trailer.jpg" alt="" loading="lazy"><div class="in"><span class="play"></span>Смотреть трейлер</div></div><span class="tag">Фильм</span><h3>«Әнші»</h3><p class="meta">Полнометражный фильм</p></button>
+      <button class="card watch" type="button" data-video="img/video/qarts-trailer.mp4" data-title="Q-arts Production — трейлер"><div class="media has-img"><img src="img/video/qarts-trailer.jpg" alt="" loading="lazy"><div class="in"><span class="play"></span>Смотреть трейлер</div></div><span class="tag">Трейлер</span><h3>Трейлер Q-arts Production</h3><p class="meta">Наши проекты</p></button>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Бэкстейдж</span><h2>Как мы <span class="grad">снимаем</span></h2><p class="lead">Настоящие съёмочные дни наших учеников: свет, звук, камера и хлопушка.</p></div>
+    <div class="bts-grid" data-bts></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Команда</span><h2>Кто учит и снимает</h2></div>
+    <div class="grid">
+      <div class="card person"><div class="media square"><img src="img/team/producer.jpg" alt="DANA IZBASSAR"></div><span class="role">Продюсер</span><h3>DANA IZBASSAR</h3></div>
+      <div class="card person"><div class="media square"><img src="img/team/director.jpg" alt="AYANA AKYLTAI"></div><span class="role">Режиссёр</span><h3>AYANA AKYLTAI</h3></div>
+      <div class="card person"><div class="media square"><img src="img/team/operator.jpg" alt="ADILETBEK KHASSANOV"></div><span class="role">Оператор</span><h3>ADILETBEK KHASSANOV</h3></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ ÖRLE ============ -->
+<div class="page t-orle" id="page-orle">
+  <div class="wrap page-hero">
+    <div>
+      <span class="eyebrow">Дочерняя компания Q-arts Production</span>
+      <h1><span class="grad-orle">ÖRLE</span><br>Академия юных лидеров</h1>
+      <p class="lead">Образовательная программа для школьников 5–11 классов, развивающая уверенность, лидерство, критическое мышление, коммуникацию и навыки будущего. Помогаем детям раскрыть потенциал, познакомиться с разными профессиями, создавать собственные проекты и готовиться к участию в международных форумах.</p>
+      <p class="motto">ÖRLE — раскрываем потенциал. Формируем лидеров будущего.</p>
+      <div class="btns"><a class="btn primary" href="https://wa.me/77773446050?text=%D0%9B%D0%B8%D0%B4%D0%B5%D1%80"><svg width="20" height="20"><use href="#i-wa"/></svg>Записаться</a></div>
+    </div>
+    <div class="mark"><svg style="color:#fff"><use href="#i-crown"/></svg></div>
+  </div>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Программа</span><h2>3 ключевых модуля ÖRLE</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Личность и уверенность</h3><ul class="mod"><li>Лидерство и самооценка</li><li>Эмоциональный интеллект</li><li>Публичные выступления</li><li>Коммуникация и работа в команде</li></ul></div>
+      <div class="step"><h3>Мышление и навыки будущего</h3><ul class="mod"><li>Критическое и креативное мышление</li><li>Финансовая и цифровая грамотность</li><li>Тайм-менеджмент</li><li>Переговоры и решение проблем</li></ul></div>
+      <div class="step"><h3>Профессии и реализация</h3><ul class="mod"><li>Знакомство с профессиями будущего</li><li>Профориентация</li><li>Разработка и защита собственных проектов</li><li>Участие в форумах, интервью и публичных дискуссиях</li></ul></div>
+    </div>
+    <p class="motto" style="margin-top:32px">ÖRLE — от познания себя до реализации собственных идей.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Кейсы</span><h2>Выпускники и события</h2></div>
+    <div class="grid">
+      <div class="card"><div class="media"><div class="in"><span class="play"></span>Фото / видео</div></div><span class="tag">Событие</span><h3>Название события</h3><p class="meta">Дата</p></div>
+      <div class="card"><div class="media"><div class="in"><span class="play"></span>Фото / видео</div></div><span class="tag">Выпускник</span><h3>История выпускника</h3><p class="meta">Имя, возраст</p></div>
+      <div class="card"><div class="media"><div class="in"><span class="play"></span>Фото / видео</div></div><span class="tag">Событие</span><h3>Название события</h3><p class="meta">Дата</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Команда</span><h2>Наставники ÖRLE</h2></div>
+    <div class="grid">
+      <div class="card person"><div class="media square"><img src="img/team/producer.jpg" alt="DANA IZBASSAR"></div><span class="role">Тренер</span><h3>DANA IZBASSAR</h3></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ Q-PRO STUDIO ============ -->
+<div class="page t-qpro" id="page-qpro">
+  <div class="wrap page-hero">
+    <div>
+      <span class="eyebrow">Дочерняя компания Q-arts Production</span>
+      <h1><span class="grad-qpro">Q-pro Studio</span></h1>
+      <p class="lead">Музыкальный лейбл в Астане. Трек под ключ: аранжировка, текст, запись, сведение, фотосессия, обложка, клип и релиз на всех площадках.</p>
+      <div class="btns"><a class="btn primary" href="https://wa.me/77773446050?text=%D0%A2%D1%80%D0%B5%D0%BA"><svg width="20" height="20"><use href="#i-wa"/></svg>Записаться на прослушивание</a></div>
+    </div>
+    <div class="mark"><svg style="color:#fff"><use href="#i-mic"/></svg></div>
+  </div>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Q-pro Studio</span><h2>Наши артисты</h2></div>
+    <div class="artists" data-snippets="all"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Релизы</span><h2>Слушайте <span class="grad-qpro">наши треки</span></h2></div>
+    <div class="releases" data-releases></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Клипы</span><h2>Снято на Q-pro Studio</h2></div>
+    <div class="grid wide">
+      <button class="card watch" type="button" data-video="img/video/esbol-clip.mp4" data-title="ESBOL — клип"><div class="media has-img"><img src="img/video/esbol-clip.jpg" alt="" loading="lazy"><div class="in"><span class="play"></span>Смотреть клип</div></div><span class="tag">Клип</span><h3>ESBOL</h3><p class="meta">Снято на Q-pro Studio</p></button>
+      <button class="card watch" type="button" data-video="img/video/nurzhan-clip.mp4" data-title="NURZHAN — Paradise"><div class="media has-img"><img src="img/video/nurzhan-clip.jpg" alt="" loading="lazy"><div class="in"><span class="play"></span>Смотреть клип</div></div><span class="tag">Клип</span><h3>NURZHAN — Paradise</h3><p class="meta">Снято на Q-pro Studio</p></button>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Музыкальный абонемент</span><h2>Три пакета</h2><p class="lead">Во всех пакетах: аранжировка, текст, 3 сессии записи в разные дни, сведение и мастеринг, фотосессия, обложка, релиз. Отличается только клип.</p></div>
+    <div class="prices">
+      <div class="price-card"><span class="tag">Студийный</span><p class="price">350 000 ₸</p><p class="what">Клип в студии</p></div>
+      <div class="price-card hot"><span class="ribbon">Сюжет</span><span class="tag" style="background:#fff">Сюжетный</span><p class="price">550 000 ₸</p><p class="what">Сюжетный клип с локациями</p></div>
+      <div class="price-card"><span class="tag">Премиум</span><p class="price">750 000 ₸</p><p class="what">Режиссёрский клип со сценарием и актёрами</p></div>
+    </div>
+    <p class="lead" style="font-size:15px">Перед покупкой — обязательное прослушивание в студии.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Команда</span><h2>Кто делает музыку</h2></div>
+    <div class="grid">
+      <div class="card person"><div class="media square"><img src="img/team/darkhan.jpg" alt="DARKHAN NARIMAN"></div><span class="role">Музыкальный продюсер</span><h3>DARKHAN NARIMAN</h3></div>
+      <div class="card person"><div class="media square"><img src="img/team/clipmaker.jpg" alt="ADILETBEK KHASSANOV"></div><span class="role">Клипмейкер</span><h3>ADILETBEK KHASSANOV</h3></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ ПУТЬ К СЕБЕ (диагностика) ============
+     Когда сервер диагностики заработает, впишите его адрес в PKS_URL внизу страницы —
+     все кнопки «Пройти диагностику» поведут туда вместо WhatsApp. -->
+<div class="page" id="page-put">
+  <div class="wrap page-hero">
+    <div>
+      <span class="eyebrow">Проект «Поколение созидателей» · бесплатно</span>
+      <h1>Путь <span class="grad">к себе</span></h1>
+      <p class="lead">Бесплатная диагностика интересов и сильных сторон для детей 7–18 лет и их родителей. Ребёнок и родитель отвечают каждый на свои вопросы, а семья получает подробный отчёт и план на ближайший месяц.</p>
+      <p class="motto">Ребёнку не нужно соответствовать чужим ожиданиям, чтобы иметь ценность.</p>
+      <div class="btns"><a class="btn primary" data-pks href="https://wa.me/77773446050?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D1%80%D0%BE%D0%B9%D1%82%D0%B8%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%BA%20%D1%81%D0%B5%D0%B1%D0%B5%C2%BB"><svg width="20" height="20"><use href="#i-wa"/></svg>Записаться на диагностику</a></div>
+    </div>
+    <div class="mark"><svg width="96" height="96" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 29 C 10 18, 22 26, 17 15 S 22 5, 29 5" fill="none" stroke="#1a1206" stroke-width="3.4" stroke-linecap="round"/><circle cx="5" cy="29" r="3.3" fill="#1a1206"/><circle cx="29" cy="5" r="3.3" fill="#1a1206"/></svg></div>
+  </div>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Как это устроено</span><h2>Три шага</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Ребёнок отвечает</h3><p>Анкета по возрасту: 7–10, 11–14 или 15–18 лет. Вопросы о том, что нравится, как он учится, что помогает и что мешает. Правильных ответов нет.</p></div>
+      <div class="step"><h3>Родитель отвечает</h3><p>Отдельная анкета на 25–30 минут: что вы замечали с детства, ваши ожидания, как вы слышите друг друга. Это не оценка вас как родителя.</p></div>
+      <div class="step"><h3>Семья получает отчёт</h3><p>Перед отправкой отчёт проверяет специалист. Вы получаете отчёт для семьи, а ребёнок — свой личный отчёт.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Что вы получите</span><h2>Отчёт для семьи</h2></div>
+    <div class="grid">
+      <div class="card put-c"><h3>Знакомство с ребёнком</h3><p class="meta">Какие темы чаще всего звучат в его ответах и как ему интереснее узнавать новое.</p></div>
+      <div class="card put-c"><h3>Сильные стороны</h3><p class="meta">Что повторяется в нескольких ответах и что ребёнок сам отмечает у себя.</p></div>
+      <div class="card put-c"><h3>Возможности развития</h3><p class="meta">Направления, которые стоит попробовать на практике. Это не выбор профессии.</p></div>
+      <div class="card put-c"><h3>Что нужно ребёнку</h3><p class="meta">Условия, в которых ему легче развиваться: право на ошибку, выбор, спокойная обратная связь.</p></div>
+      <div class="card put-c"><h3>Взгляд родителя</h3><p class="meta">Где вы с ребёнком видите одно и то же, а где по-разному — и как об этом поговорить.</p></div>
+      <div class="card put-c"><h3>План на 30 дней</h3><p class="meta">Неделя за неделей: что попробовать, совместные идеи и вопросы для разговора.</p></div>
+    </div>
+    <p class="muted-note">Для подростков 15–18 лет — шаги на 30, 60 и 90 дней и направления, которые стоит проверить на практике.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><span class="eyebrow">Доверие</span><h2>Голос ребёнка защищён</h2></div>
+    <div class="grid wide">
+      <div class="card put-c"><h3>Личный отчёт ребёнка</h3><p class="meta">Его видит только сам ребёнок. Открытые ответы ребёнка попадают в отчёт для семьи, только если он сам это разрешил.</p></div>
+      <div class="card put-c"><h3>Без ярлыков и диагнозов</h3><p class="meta">Это образовательная диагностика, а не медицинское или психологическое заключение. Выводы — гипотезы, которые стоит проверить на практике.</p></div>
+      <div class="card put-c"><h3>Три языка</h3><p class="meta">Қазақша, русский и English — на телефоне и компьютере.</p></div>
+    </div>
+    <div class="btns"><a class="btn primary" data-pks href="https://wa.me/77773446050?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%BF%D1%80%D0%BE%D0%B9%D1%82%D0%B8%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%83%20%C2%AB%D0%9F%D1%83%D1%82%D1%8C%20%D0%BA%20%D1%81%D0%B5%D0%B1%D0%B5%C2%BB"><svg width="20" height="20"><use href="#i-wa"/></svg>Записаться на диагностику</a></div>
+  </div></section>
+</div>
+
+<!-- ============ КОНТАКТЫ ============ -->
+<div class="page" id="page-contacts">
+  <div class="wrap page-hero t-school">
+    <div>
+      <span class="eyebrow">Один офис для всех направлений</span>
+      <h1>Приходите <span class="grad">знакомиться</span></h1>
+      <p class="lead">Напишите в WhatsApp — ответим на вопросы и запишем на встречу в офисе.</p>
+    </div>
+    <div class="mark"><img src="img/q-white.png" alt=""></div>
+  </div>
+  <section><div class="wrap" style="display:grid;gap:18px">
+    <div class="contacts">
+      <a class="contact c-wa" href="https://wa.me/77773446050"><small>WhatsApp</small><strong>+7 777 344 60 50</strong></a>
+      <div class="contact"><small>Адрес</small><strong>Астана, Бухар жырау 32</strong></div>
+      <a class="contact c-school" href="https://www.instagram.com/qartsproduction"><small>Instagram Q-arts Production</small><strong>@qartsproduction</strong></a>
+      <a class="contact c-orle" href="https://www.instagram.com/orle_leaders_academy"><small>Instagram ÖRLE</small><strong>@orle_leaders_academy</strong></a>
+      <a class="contact c-qpro" href="https://www.instagram.com/studioqpro"><small>Instagram Q-pro Studio</small><strong>@studioqpro</strong></a>
+    </div>
+    <div class="media" style="aspect-ratio:21/9">Карта 2GIS / Google Maps</div>
+  </div></section>
+</div>
+
+<!-- ============ АДМИН-ПАНЕЛЬ (только по ссылке в подвале, вход по паролю) ============ -->
+<div class="page" id="page-admin"><div id="admin-root"></div></div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-white-h.png" alt="Q-arts Production">
+    <span class="foot-links"><a href="https://www.instagram.com/qartsproduction">@qartsproduction</a> · <a href="https://www.instagram.com/orle_leaders_academy">@orle_leaders_academy</a> · <a href="https://www.instagram.com/studioqpro">@studioqpro</a><br>Астана, Бухар жырау 32 · +7 777 344 60 50<br><a class="admin-link" href="#admin">Для администраторов</a></span>
+  </div>
+</footer>
+
+<!-- Просмотр фото -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Фото со съёмок">
+  <button class="lb-btn lb-close" type="button" aria-label="Закрыть">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Предыдущее фото">‹</button>
+  <img alt="Фото со съёмок">
+  <button class="lb-btn lb-next" type="button" aria-label="Следующее фото">›</button>
+</div>
+
+<!-- Окно просмотра отрывка -->
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="player-title">
+  <div class="player-box">
+    <div class="player-top"><h3 id="player-title">Отрывок</h3><button class="close" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="player-screen"></div>
+  </div>
+</div>
+
+<a class="wa-float" href="https://wa.me/77773446050" aria-label="Написать в WhatsApp"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+
+<script>
+  var routes = ["home", "school", "orle", "qpro", "put", "contacts", "admin"];
+  /* Адрес приложения «Путь к себе» на сервере в РК. Пока пусто — кнопки ведут в WhatsApp. */
+  var PKS_URL = /claudeusercontent|claude\.(ai|site)|^localhost$|^127\.|^$/i.test(location.hostname) ? "put/index.html" : "put/"; /* превью или боевой сайт на любом домене */
+  if (PKS_URL) document.querySelectorAll("[data-pks]").forEach(function (a) { a.href = PKS_URL; a.lastChild.textContent = "Пройти диагностику"; });
+  var adminLoaded = false;
+  function show() {
+    var r = (location.hash || "#home").slice(1);
+    if (routes.indexOf(r) < 0) r = "home";
+    routes.forEach(function (n) {
+      document.getElementById("page-" + n).classList.toggle("active", n === r);
+    });
+    document.querySelectorAll("nav a").forEach(function (a) {
+      if (a.getAttribute("href") === "#" + r) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+    if (r === "admin" && !adminLoaded) { adminLoaded = true; var sc = document.createElement("script"); sc.src = "admin.js"; document.body.appendChild(sc); }
+  }
+  window.addEventListener("hashchange", show);
+  show();
+
+
+  /* ===== ФОТО СО СЪЁМОК =====
+     Файлы img/bts/bts-01.jpg ... Чтобы добавить фото, положите bts-56.jpg и увеличьте BTS_COUNT. */
+  var BTS_COUNT = 55;
+  var RUN = [1,2,4,6,7,9,15,17,18,19,21,23,25,27,29,31,34,38,39,44,50,52];
+  function btsSrc(n) { return "img/bts/bts-" + (n < 10 ? "0" : "") + n + ".jpg"; }
+  var run = document.querySelector("[data-photo-run]");
+  [0, 1].forEach(function (copy) {
+    RUN.forEach(function (n) {
+      var im = document.createElement("img");
+      im.src = btsSrc(n); im.alt = copy ? "" : "Съёмки Q-arts Production"; im.loading = "lazy";
+      if (copy) im.setAttribute("aria-hidden", "true");
+      run.appendChild(im);
+    });
+  });
+  var grid = document.querySelector("[data-bts]"), lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img"), cur = 1;
+  function openLb(n) { cur = n; lbImg.src = btsSrc(n); lb.hidden = false; lb.querySelector(".lb-close").focus(); }
+  function step(d) { openLb(((cur - 1 + d + BTS_COUNT) % BTS_COUNT) + 1); }
+  for (var n = 1; n <= BTS_COUNT; n++) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Открыть фото " + n);
+    var im = document.createElement("img"); im.src = btsSrc(n); im.alt = "Бэкстейдж съёмок"; im.loading = "lazy";
+    b.appendChild(im); b.addEventListener("click", (function (n) { return function () { openLb(n); }; })(n));
+    grid.appendChild(b);
+  }
+  lb.querySelector(".lb-close").addEventListener("click", function () { lb.hidden = true; });
+  lb.querySelector(".lb-prev").addEventListener("click", function () { step(-1); });
+  lb.querySelector(".lb-next").addEventListener("click", function () { step(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.hidden = true; });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") lb.hidden = true;
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
+  });
+
+  /* ===== СНИППЕТЫ АРТИСТОВ (вертикальные видео) =====
+     home: true — показывать и на главной */
+  var SNIPPETS = [
+    { artist: "ODRIA", file: "odria-1", home: true },
+    { artist: "Kalamkas Otebai", file: "kalamkas-1", home: true },
+    { artist: "ODRIA", file: "odria-2", home: true },
+    { artist: "Kalamkas Otebai", file: "kalamkas-2", home: true },
+    { artist: "ODRIA", file: "odria-3", home: true },
+    { artist: "Kalamkas Otebai", file: "kalamkas-3", home: true },
+    { artist: "ODRIA", file: "odria-4" },
+    { artist: "Kalamkas Otebai", file: "kalamkas-4" },
+    { artist: "ODRIA", file: "odria-5" },
+    { artist: "Kalamkas Otebai", file: "kalamkas-5" },
+    { artist: "ODRIA", file: "odria-6" },
+    { artist: "Kalamkas Otebai", file: "kalamkas-6" },
+    { artist: "Kalamkas Otebai", file: "kalamkas-7" }
+  ];
+  document.querySelectorAll("[data-snippets]").forEach(function (box) {
+    var homeOnly = box.getAttribute("data-snippets") === "home";
+    SNIPPETS.forEach(function (sn) {
+      if (homeOnly && !sn.home) return;
+      var card = document.createElement("div"); card.className = "artist";
+      var v = document.createElement("video");
+      v.className = "snip"; v.src = "img/video/" + sn.file + ".mp4"; v.poster = "img/video/" + sn.file + ".jpg";
+      v.preload = "none"; v.controls = true; v.playsInline = true;
+      v.addEventListener("play", function () {
+        document.querySelectorAll("video.snip").forEach(function (o) { if (o !== v) o.pause(); });
+      });
+      var h = document.createElement("h3"); h.textContent = sn.artist;
+      var p = document.createElement("p"); p.className = "meta"; p.textContent = "Сниппет · Q-pro Studio";
+      card.append(v, h, p); box.appendChild(card);
+    });
+  });
+
+  /* ===== РЕЛИЗЫ Q-PRO =====
+     Чтобы добавить трек, скопируйте строку и поменяйте данные.
+     cover — файл обложки в папке img (пусто = цветная заглушка). */
+  var RELEASES = [
+    { title: "Bas tarttym", artist: "ODRIA", cover: "img/covers/bas-tarttym.jpg", link: "https://band.link/MqR0p" },
+    { title: "Мы в пути", artist: "Firuza", cover: "img/covers/my-v-puti.jpg", link: "https://band.link/CWzYP" },
+    { title: "Erteńge qaldyrdym", artist: "Kalamkas Otebai", cover: "img/covers/ertenge-qaldyrdym.jpg", link: "https://band.link/sSmZW" },
+    { title: "Твоя красота", artist: "INJU", cover: "img/covers/tvoya-krasota.jpg", link: "https://band.link/KYEEg" },
+    { title: "Это была не любовь", artist: "R_Man", cover: "img/covers/eto-byla-ne-lyubov.jpg", link: "https://band.link/CER2L" },
+    { title: "Baqytty qylu", artist: "Darkhan Kabdesh", cover: "img/covers/baqytty-qylu.jpg", link: "https://band.link/3gPd4" },
+    { title: "Я иду", artist: "Zhanna Kan", cover: "img/covers/ya-idu.jpg", link: "https://band.link/6WZCs" },
+    { title: "Әлем", artist: "Khanskii", cover: "img/covers/alem.jpg", link: "https://too.fm/mrra54y" },
+    { title: "Сені сағынам", artist: "Asen", cover: "img/covers/seni-sagynam.jpg", link: "https://too.fm/qrwaex5" },
+    { title: "Тыныш ойлар", artist: "Khan", cover: "img/covers/tynysh-oilar.jpg", link: "https://too.fm/jorxdek" },
+    { title: "Bul galamda", artist: "Nurken Slan", cover: "img/covers/bul-galamda.jpg", link: "https://too.fm/y6qry1k" },
+    { title: "Я не сдамся", artist: "Zhibek", cover: "img/covers/ya-ne-sdamsya.jpg", link: "https://too.fm/6eog9m7" },
+    { title: "Иллюзия тебя", artist: "Madi", cover: "img/covers/illyuziya-tebya.jpg", link: "https://too.fm/ly4ywwe" },
+    { title: "Досым", artist: "Rino", cover: "img/covers/dosym.jpg", link: "https://too.fm/owr75j7" },
+    { title: "Холодная любовь", artist: "Daniyarbek", cover: "img/covers/holodnaya-lyubov.jpg", link: "https://too.fm/gqm8a34" },
+    { title: "Возможно, это любовь?", artist: "Damirbek", cover: "img/covers/vozmozhno-eto-lyubov.jpg", link: "https://too.fm/eob6opd" }
+  ];
+  document.querySelectorAll("[data-releases]").forEach(function (box) {
+    RELEASES.forEach(function (r, k) {
+      var a = document.createElement("a");
+      a.className = "release"; a.href = r.link; a.target = "_blank"; a.rel = "noopener";
+      var cover = document.createElement("div");
+      cover.className = "cover" + (r.cover ? "" : " empty");
+      cover.style.setProperty("--h", (k * 47) % 360);
+      /* Название на цветном фоне видно всегда; обложка ложится сверху, когда загрузится */
+      cover.classList.add("empty");
+      var t = document.createElement("span"); t.textContent = r.title; cover.appendChild(t);
+      if (r.cover) {
+        var im = document.createElement("img"); im.alt = "Обложка: " + r.title; im.loading = "lazy";
+        im.addEventListener("error", function () { this.remove(); });
+        im.src = r.cover; cover.appendChild(im);
+      }
+      var eq = document.createElement("span"); eq.className = "eq"; eq.innerHTML = "<i></i><i></i><i></i><i></i>"; cover.appendChild(eq);
+      var info = document.createElement("div"); info.className = "info";
+      var h = document.createElement("h3"); h.textContent = r.title;
+      var p = document.createElement("p"); p.textContent = r.artist;
+      var btn = document.createElement("span"); btn.className = "listen"; btn.innerHTML = "<b>▶</b> Слушать";
+      info.append(h, p, btn);
+      a.append(cover, info);
+      box.appendChild(a);
+    });
+  });
+
+  /* Слайдер */
+  (function () {
+    var root = document.getElementById("slider");
+    var track = root.querySelector(".track");
+    var slides = track.children, n = slides.length, i = 0, timer;
+    var dots = root.querySelector(".dots");
+    for (var k = 0; k < n; k++) {
+      var d = document.createElement("button");
+      d.type = "button"; d.setAttribute("aria-label", "Слайд " + (k + 1));
+      d.addEventListener("click", (function (k) { return function () { go(k); restart(); }; })(k));
+      dots.appendChild(d);
+    }
+    function go(k) {
+      i = (k + n) % n;
+      track.style.transform = "translateX(" + (-100 * i) + "%)";
+      Array.prototype.forEach.call(slides, function (s, j) { s.classList.toggle("on", j === i); });
+      Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle("on", j === i); });
+    }
+    function restart() {
+      clearInterval(timer);
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(function () { go(i + 1); }, 4500);
+    }
+    root.querySelector(".prev").addEventListener("click", function () { go(i - 1); restart(); });
+    root.querySelector(".next").addEventListener("click", function () { go(i + 1); restart(); });
+    var x0 = null;
+    track.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+    });
+    go(0); restart();
+  })();
+
+  /* Просмотр отрывков фильмов */
+  (function () {
+    var box = document.getElementById("player");
+    var screen = box.querySelector(".player-screen");
+    function close() { screen.innerHTML = ""; box.hidden = true; }
+    document.querySelectorAll(".watch").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var src = b.getAttribute("data-video") || "";
+        document.getElementById("player-title").textContent = b.getAttribute("data-title") || "Отрывок";
+        var yt = src.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+        if (yt) {
+          screen.innerHTML = '<iframe src="https://www.youtube.com/embed/' + yt[1] + '?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Трейлер"></iframe>';
+        } else if (src) {
+          var v = document.createElement("video");
+          v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+          screen.appendChild(v);
+        } else {
+          screen.innerHTML = '<p class="soon">Здесь будет отрывок фильма. Пришлите трейлер, и я его подключу.</p>';
+        }
+        box.hidden = false;
+        box.querySelector(".close").focus();
+      });
+    });
+    box.querySelector(".close").addEventListener("click", close);
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
+  })();
+
+  /* Если файла фонового видео ещё нет, показываем градиент */
+  var bg = document.querySelector(".bg-video");
+  bg.addEventListener("error", function () { bg.remove(); }, true);
+</script>
+</body>
+</html>

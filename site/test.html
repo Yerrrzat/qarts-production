@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бесплатный тест: в чём твой талант? — Q-arts × ÖRLE</title>
+<meta name="description" content="Бесплатный тест для учеников 1–11 классов и родителей от Q-arts Production и ÖRLE: 10 вопросов, 3–5 минут, результат сразу. Тегін тест — қазақ және орыс тілдерінде.">
+<meta property="og:title" content="Бесплатный тест личности — Q-arts × ÖRLE">
+<meta property="og:description" content="Узнайте, что интересно ребёнку и с чего ему лучше начать. Результат сразу.">
+<meta property="og:image" content="img/logo-gold-v.png">
+<link rel="icon" href="img/q-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;800&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Та же палитра, что на сайте: ночное небо, золото, цвет у каждого направления */
+  --bg: #0b0920;
+  --surface: #17143a;
+  --line: rgba(255,255,255,.12);
+  --text: #fff8ec;
+  --muted: #c9c2e6;
+  --gold: #f6c544;
+  --gold-2: #ffe58a;
+  --orle: #ff6a3d;
+  --orle-2: #ffb03b;
+  --qpro: #b14dff;
+  --qpro-2: #ff3ea5;
+  --sky: #34e0ff;
+  --font-display: "Tektur", "Arial Black", sans-serif;
+  --font-body: "Montserrat", "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--bg); color: var(--text); font: 16px/1.55 var(--font-body); min-height: 100vh; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.glow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.glow i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: .4; }
+.glow i:nth-child(1) { background: var(--qpro); top: -18vmax; left: -12vmax; }
+.glow i:nth-child(2) { background: var(--gold); top: 20vmax; right: -20vmax; opacity: .25; }
+.glow i:nth-child(3) { background: var(--orle); bottom: -24vmax; left: 10vmax; opacity: .3; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; max-width: 920px; margin: 0 auto; }
+header img { height: 34px; width: auto; display: block; }
+.lang { display: flex; gap: 4px; background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 99px; padding: 4px; }
+.lang button { border: 0; background: none; padding: 6px 14px; border-radius: 99px; font-weight: 800; font-size: 13px; cursor: pointer; color: var(--muted); }
+.lang button[aria-pressed="true"] { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: #1a1206; }
+
+main { max-width: 760px; margin: 0 auto; padding: 8px 18px 60px; }
+.screen[hidden] { display: none; }
+.card { background: rgba(23,20,58,.82); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+.eyebrow { display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.grad { background: linear-gradient(90deg, var(--gold-2), var(--gold), var(--orle-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--muted); font-size: 17px; margin-top: 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 26px; }
+.facts span { font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 99px; background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.who button[data-mode="par"] { border-color: rgba(246,197,68,.45); }
+.who button { cursor: pointer; text-align: left; padding: 20px; border-radius: 20px; border: 2px solid var(--line); background: rgba(255,255,255,.04); display: grid; gap: 6px; }
+.who button:hover { border-color: var(--gold); }
+.who b { font-family: var(--font-display); font-size: 20px; }
+.who small { color: var(--muted); font-size: 13px; }
+.who .ico { font-size: 28px; }
+.note { color: var(--muted); font-size: 12px; margin-top: 18px; }
+
+/* Вопросы */
+.progress { height: 8px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+.progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--orle), var(--qpro-2)); border-radius: 99px; }
+.qmeta { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; color: var(--muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 22px; }
+.qtext { font-size: clamp(22px, 4.4vw, 30px); min-height: 3.4em; display: flex; align-items: center; }
+.scale { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 26px 0 8px; }
+.scale button { border: 3px solid; background: transparent; border-radius: 50%; cursor: pointer; flex: none; }
+.scale button:hover { transform: scale(1.08); }
+.scale button[aria-pressed="true"] { background: currentColor; }
+.s0 { width: 62px; height: 62px; color: #3ddc97; }
+.s1 { width: 50px; height: 50px; color: #3ddc97; }
+.s2 { width: 40px; height: 40px; color: #9a94b8; }
+.s3 { width: 50px; height: 50px; color: var(--qpro-2); }
+.s4 { width: 62px; height: 62px; color: var(--qpro-2); }
+.ends { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
+.ends span:first-child { color: #3ddc97; }
+.ends span:last-child { color: var(--qpro-2); }
+.back { margin-top: 26px; border: 0; background: none; color: var(--muted); cursor: pointer; font-weight: 600; padding: 6px 0; }
+.back[disabled] { visibility: hidden; }
+
+/* Результат */
+.type { position: relative; overflow: hidden; border-radius: 26px; padding: 30px; background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 30px 70px -28px var(--c2); }
+.type .k { font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .9; }
+.type h2 { font-size: clamp(34px, 7vw, 54px); margin: 8px 0 10px; }
+.type p { font-size: 17px; max-width: 52ch; }
+.type .big { position: absolute; right: -10px; bottom: -40px; font-family: var(--font-display); font-size: 200px; line-height: 1; opacity: .13; }
+.d-school { --c1: #f9b934; --c2: #e0751c; color: #1d1203; }
+.d-orle { --c1: #ff8a3d; --c2: #e8264f; color: #fff; }
+.d-qpro { --c1: #b14dff; --c2: #ff3ea5; color: #fff; }
+.block { margin-top: 18px; }
+.block h3 { font-size: 18px; margin-bottom: 14px; }
+.axis { display: grid; gap: 6px; margin-bottom: 16px; }
+.axis .lbl { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+.axis .lbl .on { color: var(--text); }
+.axis .lbl .off { color: var(--muted); font-weight: 600; }
+.bar { position: relative; height: 12px; background: rgba(255,255,255,.08); border-radius: 99px; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--orle-2)); }
+.bar b { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid var(--gold); transform: translate(-50%, -50%); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+.rec { display: flex; gap: 16px; align-items: center; }
+.rec .dot { width: 56px; height: 56px; flex: none; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: linear-gradient(150deg, var(--c1), var(--c2)); }
+.rec b { font-family: var(--font-display); font-size: 20px; display: block; }
+.rec small { color: var(--muted); }
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+input { font: inherit; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+input[aria-invalid="true"] { border-color: var(--qpro-2); }
+select { font: inherit; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+select option { color: #120d24; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 13px; color: var(--muted); }
+.check input { width: 20px; height: 20px; flex: none; margin-top: 1px; accent-color: var(--gold); }
+.formerr { color: #ff7a8a; font-weight: 700; font-size: 14px; }
+.ok { color: #3ddc97; font-weight: 700; font-size: 16px; }
+input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+.row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.wa { display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 99px; padding: 16px 22px; background: #25d366; color: #05210f; font-weight: 800; font-size: 17px; cursor: pointer; text-decoration: none; box-shadow: 0 14px 34px -10px rgba(37,211,102,.7); }
+.wa svg { width: 22px; height: 22px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.ghost { border: 2px solid var(--line); background: none; border-radius: 99px; padding: 11px 18px; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 14px; }
+.ghost:hover { border-color: var(--text); }
+.sent { display: none; color: #3ddc97; font-weight: 700; font-size: 14px; }
+.sent.on { display: block; }
+
+@media (max-width: 560px) {
+  #qnum { white-space: nowrap; }
+  #qhint { font-size: 12px; font-weight: 500; }
+  .card { padding: 22px 18px; border-radius: 20px; }
+  .who { grid-template-columns: 1fr; }
+  .scale { gap: 4px; }
+  .s0, .s4 { width: 52px; height: 52px; }
+  .s1, .s3 { width: 42px; height: 42px; }
+  .s2 { width: 32px; height: 32px; }
+  .type { padding: 24px 20px; }
+  .row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress i { transition: width .35s; }
+  .scale button { transition: transform .15s, background .15s; }
+  .screen:not([hidden]) { animation: rise .35s ease-out; }
+  @keyframes rise { from { transform: translateY(10px); opacity: .4; } }
+}
+
+/* Варианты ответа (1–4 класс) */
+.qsec { display: block; font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.qintro { background: rgba(246,197,68,.1); border: 1px solid rgba(246,197,68,.35); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; font-size: 15px; }
+.choices { display: grid; gap: 10px; margin-top: 18px; }
+.opt { text-align: left; cursor: pointer; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); background: rgba(255,255,255,.04); font-weight: 600; font-size: 15px; line-height: 1.35; }
+@media (hover: hover) { .opt:hover { border-color: var(--gold); } }
+.opt[aria-pressed="true"] { border-color: var(--gold); background: rgba(246,197,68,.16); }
+.free { display: grid; gap: 10px; margin-top: 14px; }
+textarea { font: inherit; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-height: 110px; resize: vertical; }
+textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+.free .btnrow { display: flex; gap: 10px; flex-wrap: wrap; }
+.next { border: 0; border-radius: 99px; padding: 12px 22px; font-weight: 800; cursor: pointer; color: #1a1206; background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+.qtext.small { font-size: clamp(20px, 3.6vw, 26px); min-height: 0; }
+.steps-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--text); }
+.wa[disabled] { opacity: .6; cursor: wait; }
+button.wa { width: 100%; }
+
+.hello h2 { font-size: clamp(30px, 6vw, 44px); margin-bottom: 16px; }
+.hello-text { white-space: pre-line; font-size: 17px; line-height: 1.65; color: var(--text); margin-bottom: 18px; }
+.hello .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.big-next { font-size: 17px; padding: 15px 30px; }
+.thanks-top { text-align: center; padding: 8px 8px 22px; }
+.thanks-top h2 { font-size: clamp(24px, 5vw, 32px); }
+.thanks-top p { color: var(--muted); margin: 10px auto 0; max-width: 52ch; }
+.parent-word { border-color: rgba(246,197,68,.45); background: linear-gradient(160deg, rgba(246,197,68,.12), rgba(23,20,58,.82)); }
+.parent-word h3::before { content: "💛 "; }
+.parent-word p { line-height: 1.65; }
+
+/* ===== Новый короткий тест ===== */
+.who { grid-template-columns: 1fr 1fr; }
+.who button[data-role] { cursor: pointer; text-align: left; padding: 22px; border-radius: 20px; border: 2px solid var(--line); background: rgba(255,255,255,.04); display: grid; gap: 6px; }
+.who button[data-role="par"] { border-color: rgba(246,197,68,.45); }
+@media (hover: hover) { .who button[data-role]:hover { border-color: var(--gold); } }
+.who .ico { font-size: 34px; }
+.fields { display: grid; gap: 12px; margin: 18px 0; }
+.fields input { width: 100%; }
+.gq { font-weight: 800; font-size: 16px; margin: 6px 0 10px; }
+.grades { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.grades button { aspect-ratio: 1; border-radius: 16px; border: 2px solid var(--line); background: rgba(255,255,255,.05); font-family: var(--font-display); font-size: 22px; font-weight: 800; cursor: pointer; }
+.grades button[aria-pressed="true"] { border-color: var(--gold); background: linear-gradient(150deg, var(--gold-2), var(--gold)); color: #1a1206; }
+.btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+.opt { display: flex; align-items: center; gap: 12px; }
+.opt .em { font-size: 24px; line-height: 1; flex: none; width: 30px; text-align: center; }
+.skipq { margin-top: 14px; border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 14px; padding: 4px 0; }
+.support { background: rgba(52,224,255,.1); border: 1px solid rgba(52,224,255,.4); border-radius: 18px; padding: 16px 18px; margin-top: 18px; line-height: 1.6; }
+.phone-why { color: var(--muted); font-size: 13px; margin-top: 10px; }
+.for-par { font-family: var(--font-display); font-size: 22px; margin: 26px 0 4px; }
+
+/* ===== Режим для малышей ===== */
+.bear-wrap { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+.bear { width: 112px; height: auto; flex: none; filter: drop-shadow(0 14px 18px rgba(0,0,0,.35)); }
+.bear-wrap.big .bear { width: 160px; }
+.bubble { position: relative; background: #fff8ec; color: #241a3b; border-radius: 20px; padding: 14px 16px; font-weight: 800; font-size: 18px; line-height: 1.35; flex: 1; margin-bottom: 30px; }
+.bubble::after { content: ""; position: absolute; left: -12px; bottom: 18px; border: 8px solid transparent; border-right: 14px solid #fff8ec; border-left: 0; }
+.speak { border: 0; border-radius: 99px; padding: 10px 16px; font-weight: 800; cursor: pointer; background: rgba(52,224,255,.18); color: var(--text); border: 2px solid rgba(52,224,255,.5); }
+.novoice { color: var(--muted); font-size: 13px; }
+body.kid .qtext { display: none; }
+.choices.kid { grid-template-columns: 1fr 1fr; gap: 12px; }
+.choices.kid .opt { flex-direction: column; justify-content: center; text-align: center; gap: 8px; padding: 16px 10px; min-height: 140px; border-radius: 22px; font-size: 15px; font-weight: 800; }
+.choices.kid .opt .em { font-size: 52px; width: auto; }
+.opt.reading { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(52,224,255,.25); }
+.kid-top { text-align: center; }
+.kid-top .bear-wrap { justify-content: center; }
+.kid-top h2 { font-size: clamp(24px, 5vw, 32px); margin-top: 6px; }
+#confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+#confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: fall linear forwards; }
+@keyframes fall { to { top: 110vh; transform: translateX(40px) rotate(720deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .bear { animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+  .bear .eyes { animation: blink 4.5s infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+  .bear .arm-r { animation: wave 2.4s ease-in-out infinite; transform-origin: 20% 15%; transform-box: fill-box; }
+  .bear.talking .mouth { animation: talk .28s ease-in-out infinite alternate; transform-origin: 50% 0; transform-box: fill-box; }
+  .bear.happy { animation: hop .65s ease-out; }
+  .choices.kid .opt { transition: transform .15s; }
+  .choices.kid .opt:active { transform: scale(.95); }
+  .opt.reading { transform: scale(1.03); }
+}
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-1.5deg); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-26deg); } 80% { transform: rotate(-6deg); } 90% { transform: rotate(-22deg); } }
+@keyframes talk { from { transform: scaleY(.4); } to { transform: scaleY(1.25); } }
+@keyframes hop { 30% { transform: translateY(-26px) scale(1.06, .94); } 55% { transform: translateY(0) scale(.94, 1.06); } 75% { transform: translateY(-8px); } }
+@media (max-width: 560px) {
+  .who { grid-template-columns: 1fr; }
+  .bear { width: 92px; } .bear-wrap.big .bear { width: 130px; }
+  .bubble { font-size: 16px; }
+  .choices.kid .opt { min-height: 124px; }
+  .grades button { font-size: 19px; border-radius: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="confetti" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></symbol>
+</svg>
+
+<header>
+  <a href="index.html" aria-label="Q-arts Production — на сайт"><img src="img/logo-white-h.png" alt="Q-arts Production"></a>
+  <div class="lang" role="group" aria-label="Язык / Тіл">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="kz" aria-pressed="false">ҚАЗ</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Кто вы -->
+  <section class="screen card" id="s-start">
+    <span class="eyebrow" data-t="eyebrow"></span>
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="facts"><span data-t="f1"></span><span data-t="f2"></span><span data-t="f3"></span></div>
+    <h3 style="font-size:18px;margin-bottom:12px" data-t="who"></h3>
+    <div class="who">
+      <button type="button" data-role="st"><span class="ico" aria-hidden="true">🎒</span><b data-t="st"></b><small data-t="stNote"></small></button>
+      <button type="button" data-role="par"><span class="ico" aria-hidden="true">👨‍👩‍👧</span><b data-t="par"></b><small data-t="parNote"></small></button>
+    </div>
+    <p class="note" data-t="disclaimer"></p>
+  </section>
+
+  <!-- 2. Знакомство -->
+  <section class="screen card" id="s-reg" hidden>
+    <h2 id="regTitle"></h2>
+    <p class="lead" id="regNote" style="font-size:15px"></p>
+    <div class="fields" id="stFields">
+      <label><span data-t="first"></span><input id="fFirst" autocomplete="given-name"></label>
+      <label><span data-t="last"></span><input id="fLast" autocomplete="family-name"></label>
+      <label><span data-t="phoneSt"></span><input id="fStPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+    </div>
+    <div class="fields" id="parFields" hidden>
+      <label><span data-t="parentName"></span><input id="fParent" autocomplete="name"></label>
+      <label><span data-t="phone"></span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+      <label><span data-t="child"></span><input id="fChild" autocomplete="off"></label>
+    </div>
+    <p class="gq" id="gradeQ"></p>
+    <div class="grades" id="grades" role="group"></div>
+    <p class="phone-why" data-t="phoneWhy"></p>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="regConsent"><span data-t="consent"></span></label>
+    <p class="formerr" id="regErr" hidden style="margin-top:12px"></p>
+    <div class="btnrow"><button type="button" class="next big-next" id="regNext" data-t="next"></button><button type="button" class="ghost" id="regBack" data-t="back"></button></div>
+  </section>
+
+  <!-- 3. Приветствие -->
+  <section class="screen card hello" id="s-hello" hidden>
+    <div class="bear-wrap big" id="helloBear" hidden><svg class="bear" viewBox="0 0 200 230" aria-hidden="true">
+  <defs>
+    <radialGradient id="fur0" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#e0a565"/><stop offset=".6" stop-color="#b9763a"/><stop offset="1" stop-color="#7d4a1f"/></radialGradient>
+    <radialGradient id="muz0" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#fff0da"/><stop offset="1" stop-color="#e2b582"/></radialGradient>
+    <radialGradient id="gold0" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#e39a1c"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="58" ry="7" fill="rgba(0,0,0,.28)"/>
+  <ellipse cx="66" cy="208" rx="22" ry="14" fill="url(#fur0)"/><ellipse cx="134" cy="208" rx="22" ry="14" fill="url(#fur0)"/>
+  <ellipse cx="100" cy="168" rx="56" ry="50" fill="url(#fur0)"/>
+  <ellipse cx="100" cy="178" rx="34" ry="32" fill="url(#muz0)"/>
+  <circle cx="100" cy="176" r="15" fill="url(#gold0)"/><text x="100" y="182" text-anchor="middle" font-family="Tektur, Arial Black, sans-serif" font-weight="800" font-size="17" fill="#5a3504">Q</text>
+  <ellipse cx="50" cy="160" rx="14" ry="25" fill="url(#fur0)" transform="rotate(18 50 160)"/>
+  <g class="arm-r"><ellipse cx="152" cy="140" rx="14" ry="26" fill="url(#fur0)" transform="rotate(-30 152 140)"/></g>
+  <circle cx="52" cy="40" r="24" fill="url(#fur0)"/><circle cx="52" cy="40" r="12" fill="#f2a7a0"/>
+  <circle cx="148" cy="40" r="24" fill="url(#fur0)"/><circle cx="148" cy="40" r="12" fill="#f2a7a0"/>
+  <circle cx="100" cy="82" r="62" fill="url(#fur0)"/>
+  <ellipse cx="100" cy="106" rx="30" ry="22" fill="url(#muz0)"/>
+  <g class="eyes"><circle cx="77" cy="76" r="8" fill="#2a1608"/><circle cx="123" cy="76" r="8" fill="#2a1608"/><circle cx="80" cy="73" r="2.8" fill="#fff"/><circle cx="126" cy="73" r="2.8" fill="#fff"/></g>
+  <circle cx="62" cy="98" r="9" fill="#ff8f8f" opacity=".45"/><circle cx="138" cy="98" r="9" fill="#ff8f8f" opacity=".45"/>
+  <ellipse cx="100" cy="96" rx="11" ry="8" fill="#3a1f0c"/><ellipse cx="97" cy="93" rx="3.5" ry="2" fill="#fff" opacity=".6"/>
+  <path d="M90 108 Q100 116 110 108" stroke="#3a1f0c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse class="mouth" cx="100" cy="116" rx="7" ry="5" fill="#8c2f2f"/>
+</svg></div>
+    <h2 id="helloTitle"></h2>
+    <p id="helloText" class="hello-text"></p>
+    <p id="helloParent" class="qintro"></p>
+    <div class="btnrow"><button type="button" class="next big-next" id="helloStart" data-t="start"></button><button type="button" class="ghost" id="helloBack" data-t="back"></button></div>
+  </section>
+
+  <!-- 4. Вопросы -->
+  <section class="screen card" id="s-quiz" hidden>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="qmeta"><span id="qnum"></span><span id="qhint"></span></div>
+    <div id="quizBear" hidden>
+      <div class="bear-wrap"><svg class="bear" viewBox="0 0 200 230" aria-hidden="true">
+  <defs>
+    <radialGradient id="fur1" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#e0a565"/><stop offset=".6" stop-color="#b9763a"/><stop offset="1" stop-color="#7d4a1f"/></radialGradient>
+    <radialGradient id="muz1" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#fff0da"/><stop offset="1" stop-color="#e2b582"/></radialGradient>
+    <radialGradient id="gold1" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#e39a1c"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="58" ry="7" fill="rgba(0,0,0,.28)"/>
+  <ellipse cx="66" cy="208" rx="22" ry="14" fill="url(#fur1)"/><ellipse cx="134" cy="208" rx="22" ry="14" fill="url(#fur1)"/>
+  <ellipse cx="100" cy="168" rx="56" ry="50" fill="url(#fur1)"/>
+  <ellipse cx="100" cy="178" rx="34" ry="32" fill="url(#muz1)"/>
+  <circle cx="100" cy="176" r="15" fill="url(#gold1)"/><text x="100" y="182" text-anchor="middle" font-family="Tektur, Arial Black, sans-serif" font-weight="800" font-size="17" fill="#5a3504">Q</text>
+  <ellipse cx="50" cy="160" rx="14" ry="25" fill="url(#fur1)" transform="rotate(18 50 160)"/>
+  <g class="arm-r"><ellipse cx="152" cy="140" rx="14" ry="26" fill="url(#fur1)" transform="rotate(-30 152 140)"/></g>
+  <circle cx="52" cy="40" r="24" fill="url(#fur1)"/><circle cx="52" cy="40" r="12" fill="#f2a7a0"/>
+  <circle cx="148" cy="40" r="24" fill="url(#fur1)"/><circle cx="148" cy="40" r="12" fill="#f2a7a0"/>
+  <circle cx="100" cy="82" r="62" fill="url(#fur1)"/>
+  <ellipse cx="100" cy="106" rx="30" ry="22" fill="url(#muz1)"/>
+  <g class="eyes"><circle cx="77" cy="76" r="8" fill="#2a1608"/><circle cx="123" cy="76" r="8" fill="#2a1608"/><circle cx="80" cy="73" r="2.8" fill="#fff"/><circle cx="126" cy="73" r="2.8" fill="#fff"/></g>
+  <circle cx="62" cy="98" r="9" fill="#ff8f8f" opacity=".45"/><circle cx="138" cy="98" r="9" fill="#ff8f8f" opacity=".45"/>
+  <ellipse cx="100" cy="96" rx="11" ry="8" fill="#3a1f0c"/><ellipse cx="97" cy="93" rx="3.5" ry="2" fill="#fff" opacity=".6"/>
+  <path d="M90 108 Q100 116 110 108" stroke="#3a1f0c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse class="mouth" cx="100" cy="116" rx="7" ry="5" fill="#8c2f2f"/>
+</svg><p class="bubble" id="bubble" aria-hidden="true"></p></div>
+      <div class="btnrow" style="margin:0 0 6px"><button type="button" class="speak" id="speakBtn">🔊</button><span class="novoice" id="noVoice" data-t="noVoice"></span></div>
+    </div>
+    <p class="qintro" id="qintro" hidden></p>
+    <h2 class="qtext small" id="qtext" aria-live="polite"></h2>
+    <div class="choices" id="choices"></div>
+    <button type="button" class="skipq" id="skipQ" data-t="skip" hidden></button>
+    <button type="button" class="back" id="back" data-t="back"></button>
+  </section>
+
+  <!-- 5. Результат -->
+  <section class="screen" id="s-result" hidden>
+    <div class="card kid-top" id="kidTop" hidden style="margin-bottom:18px">
+      <div class="bear-wrap big"><svg class="bear" viewBox="0 0 200 230" aria-hidden="true">
+  <defs>
+    <radialGradient id="fur2" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#e0a565"/><stop offset=".6" stop-color="#b9763a"/><stop offset="1" stop-color="#7d4a1f"/></radialGradient>
+    <radialGradient id="muz2" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#fff0da"/><stop offset="1" stop-color="#e2b582"/></radialGradient>
+    <radialGradient id="gold2" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#e39a1c"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="222" rx="58" ry="7" fill="rgba(0,0,0,.28)"/>
+  <ellipse cx="66" cy="208" rx="22" ry="14" fill="url(#fur2)"/><ellipse cx="134" cy="208" rx="22" ry="14" fill="url(#fur2)"/>
+  <ellipse cx="100" cy="168" rx="56" ry="50" fill="url(#fur2)"/>
+  <ellipse cx="100" cy="178" rx="34" ry="32" fill="url(#muz2)"/>
+  <circle cx="100" cy="176" r="15" fill="url(#gold2)"/><text x="100" y="182" text-anchor="middle" font-family="Tektur, Arial Black, sans-serif" font-weight="800" font-size="17" fill="#5a3504">Q</text>
+  <ellipse cx="50" cy="160" rx="14" ry="25" fill="url(#fur2)" transform="rotate(18 50 160)"/>
+  <g class="arm-r"><ellipse cx="152" cy="140" rx="14" ry="26" fill="url(#fur2)" transform="rotate(-30 152 140)"/></g>
+  <circle cx="52" cy="40" r="24" fill="url(#fur2)"/><circle cx="52" cy="40" r="12" fill="#f2a7a0"/>
+  <circle cx="148" cy="40" r="24" fill="url(#fur2)"/><circle cx="148" cy="40" r="12" fill="#f2a7a0"/>
+  <circle cx="100" cy="82" r="62" fill="url(#fur2)"/>
+  <ellipse cx="100" cy="106" rx="30" ry="22" fill="url(#muz2)"/>
+  <g class="eyes"><circle cx="77" cy="76" r="8" fill="#2a1608"/><circle cx="123" cy="76" r="8" fill="#2a1608"/><circle cx="80" cy="73" r="2.8" fill="#fff"/><circle cx="126" cy="73" r="2.8" fill="#fff"/></g>
+  <circle cx="62" cy="98" r="9" fill="#ff8f8f" opacity=".45"/><circle cx="138" cy="98" r="9" fill="#ff8f8f" opacity=".45"/>
+  <ellipse cx="100" cy="96" rx="11" ry="8" fill="#3a1f0c"/><ellipse cx="97" cy="93" rx="3.5" ry="2" fill="#fff" opacity=".6"/>
+  <path d="M90 108 Q100 116 110 108" stroke="#3a1f0c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse class="mouth" cx="100" cy="116" rx="7" ry="5" fill="#8c2f2f"/>
+</svg></div>
+      <h2 id="kidDone"></h2>
+    </div>
+    <div class="thanks-top"><h2 id="tTitle"></h2><p id="tSub"></p></div>
+    <p class="support" id="support" hidden></p>
+    <h2 class="for-par" id="forParents" data-t="forParents" hidden></h2>
+    <div class="type" id="typeCard" style="margin-top:14px">
+      <span class="k" id="rKicker"></span>
+      <h2 id="rName"></h2>
+      <p id="rDesc"></p>
+      <span class="big" aria-hidden="true">Q</span>
+    </div>
+    <div class="card block"><h3 id="hInt"></h3><div id="ints"></div></div>
+    <div class="card block"><h3 id="hShow"></h3><div class="chips" id="shows"></div></div>
+    <div class="card block"><h3 id="hGrow"></h3><ul class="steps-list" id="grow"></ul></div>
+    <div class="card block" id="blkCl" hidden><h3 id="hCl"></h3><div class="chips" id="cls"></div></div>
+    <div class="card block"><h3 id="hRoute"></h3><div class="rec" id="rRec"></div></div>
+    <div class="card block"><h3 id="hNext"></h3><p id="next"></p></div>
+    <div class="card block parent-word" id="blkParent" hidden><h3 data-t="parentWordTitle"></h3><p data-t="parentWord"></p></div>
+
+    <div class="card block">
+      <h3 data-t="getFull"></h3>
+      <p class="ok" id="sendState"></p>
+      <p class="formerr" id="formErr" hidden></p>
+      <a class="wa" id="waLink" href="https://wa.me/77773446050" target="_blank" rel="noopener" style="margin-top:14px"><svg><use href="#i-wa"/></svg><span data-t="waNow"></span></a>
+      <p class="note" data-t="privacy"></p>
+    </div>
+
+    <!-- Скрытая форма: из неё test-app.js собирает ответы для Google Таблицы -->
+    <form id="leadForm" name="test-results" hidden>
+      <input type="hidden" name="form-name" value="test-results"><input name="bot-field">
+      <input name="session_id"><input name="role"><input name="student_name"><input name="parent_name"><input name="phone"><input name="grade">
+      <input name="group"><input name="language"><input name="type"><input name="type_code"><input name="direction"><input name="scales"><input name="staff_notes"><input name="consent">
+      <textarea name="answers"></textarea>
+    </form>
+
+    <div class="links">
+      <button type="button" class="ghost" id="again" data-t="again"></button>
+      <a class="ghost" href="index.html" data-t="toSite"></a>
+    </div>
+  </section>
+</main>
+
+<script src="test-questions.js"></script>
+<script src="test-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Поколение созидателей — семейный игровой клуб</title>
+<meta name="description" content="Семейный игровой клуб для детей 7–18 лет и их родителей: герой, карта территорий, личные, командные и семейные миссии.">
+<meta name="theme-color" content="#17324D">
+<script>
+  /* Адрес подсайта: /club на Netlify, другой префикс в превью */
+  window.CLUB_BASE = (location.pathname.match(/^(.*?\/club)(\/|$)/) || [, '/club'])[1];
+  window.CLUB_SITE = window.CLUB_BASE.replace(/\/club$/, '') + '/';
+  document.write('<link rel="preload" href="' + CLUB_SITE + 'put/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="' + CLUB_BASE + '/club.css">');
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="back-main" href="/" title="Q-arts Production">← Q-arts</a>
+  <a class="brand" href="/club/" data-link>
+    <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#17324D"/><path d="M17 6l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#F2B33D"/></svg>
+    <span>Поколение созидателей</span>
+  </a>
+</header>
+<main id="app" tabindex="-1"></main>
+<script>
+  var demo = /claudeusercontent|claude\.(ai|site)|^localhost$|^127\.|^$/i.test(location.hostname); /* демо только в превью и локально */
+  [CLUB_SITE + 'put/config.js'].concat(demo ? [CLUB_SITE + 'put/demo/demo-bundle.js'] : [], [CLUB_BASE + '/art.js', CLUB_BASE + '/club.js']).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
+  document.querySelector('.back-main').href = CLUB_SITE;
+  document.querySelector('.brand').href = CLUB_BASE + '/';
+</script>
+</body>
+</html>
