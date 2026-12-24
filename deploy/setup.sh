@@ -19,6 +19,13 @@ grep -q '^ADMIN_PASSWORD=.' .env || put ADMIN_PASSWORD "$(head -c 200 /dev/urand
 if [ -n "$domain" ]; then put SITE_ADDRESS "$domain, www.$domain"; put SITE_URL "https://$domain"; else put SITE_ADDRESS ":80"; put SITE_URL ""; fi
 put WEB_MEMORY "$(awk '/MemTotal/ {m=int($2/1024*0.4); print (m<350 ? 350 : m)}' /proc/meminfo)MiB"   # веб-серверу до 40% памяти
 
+# BBR: быстрее отдаёт файлы, когда в сети провайдера теряются пакеты
+if modprobe tcp_bbr 2>/dev/null; then
+  echo tcp_bbr > /etc/modules-load.d/bbr.conf
+  printf 'net.core.default_qdisc=fq\nnet.ipv4.tcp_congestion_control=bbr\n' > /etc/sysctl.d/90-bbr.conf
+  sysctl -q -p /etc/sysctl.d/90-bbr.conf || true
+fi
+
 echo "→ Запускаю сайт"
 docker compose up -d --build --wait
 docker compose restart web >/dev/null
