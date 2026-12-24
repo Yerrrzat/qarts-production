@@ -26,29 +26,46 @@
   }
   const cache = {}; const VOID = /<(input|img|br)([^>]*?)\/?>/g;
   function tpl(name) { if (!cache[name]) { const e = document.createElement('template'); e.innerHTML = SC[name].t; const k = [...e.content.childNodes].map(comp).filter(Boolean); cache[name] = (s) => k.map((f) => f(s)); } return cache[name]; }
-  class DCLogic extends R.Component { renderVals() { return {}; } componentDidCatch() {} render() { const s = this.renderVals(); s.G = G.view(); return h(R.Fragment, null, ...tpl(this.props.name)(s)); } }
+  /* ---------- сцена во весь экран ----------
+     Экраны нарисованы на листе 1440×810, а окно бывает другой формы. Сцена занимает всё окно:
+     фон растягивается, шапка и меню остаются у краёв, содержимое — по центру. На карте острова, подписи и герои
+     лежат в одном слое с фоном и увеличиваются вместе с ним. */
+  const SCENE = { WorldMap: 1, Flight: 1 }, LOW = { Heroes: 1, DialogueAnim: 1, HeroAges: 1 }, num = (v) => v === undefined ? null : parseFloat(v), px = (v) => v + 'px';
+  const each = (list, f) => R.Children.toArray(list).map((e) => e && e.type === R.Fragment ? R.cloneElement(e, null, ...each(e.props.children, f)) : f(e));
+  const move = (e, st) => R.cloneElement(e, { style: Object.assign({}, e.props.style, st) });
+  function place(name, out) {
+    const bw = 1440, bh = 810, dx = (L.w - bw) / 2, dy = (L.h - bh) / 2; if (G.route() === 'admin' || (dx < .5 && dy < .5 && !SCENE[name])) return out;
+    const k = Math.max(L.w / bw, L.h / bh), ox = (L.w - bw * k) / 2, oy = (L.h - bh * k) / 2, low = LOW[name] ? 2 * dy : name === 'Parent' ? 0 : dy;
+    const one = (e) => { const s = e && e.props && e.props.style; if (!s || s.position !== 'absolute') return e; const l = num(s.left), r = num(s.right), t = num(s.top), b = num(s.bottom), w = num(s.width), o = {};
+      if (s.inset || /%/.test(s.width || '')) return e;
+      if (w >= bw) { if (e.type === 'canvas') return move(e, { width: px(L.w), height: px(L.h) }); if (e.type !== 'img') return move(e, { width: px(L.w) }); return move(e, { left: px(l * k + ox), top: px(t * k + oy), width: px(w * k), height: px(num(s.height) * k) }); }
+      const both = l !== null && r !== null, bar = both && l <= 110 && r <= 110, pin = !both && t !== null && t <= 30 && (w === null || w <= 60);
+      if (!bar && !pin) { if (l !== null) o.left = px(l + dx); if (r !== null) o.right = px(r + dx); }
+      if (t !== null && (t > 30 || e.type === 'canvas')) o.top = px(t + low); if (b !== null && !both && !LOW[name] || b !== null && both && t !== null && t > 30) o.bottom = px(b + (t === null ? dy : 2 * dy - low)); return move(e, o); };
+    /* Арлан с ребёнком встают на ближайшее место, где не закрывают подписи, карточку миссии, шапку и меню */
+    const free = (list, k, ox, oy, name) => { const i = list.findIndex((e) => e.type === 'a'); if (i < 0) return list; const s = list[i].props.style, X = num(s.left), Y = num(s.top), W = 250, H = 234, sc = (a, b, c, d) => [(a - ox) / k, (b - oy) / k, (c - ox) / k, (d - oy) / k];
+      const busy = list.filter((e) => e.type === 'button').map((e) => { const l = num(e.props.style.left), t = num(e.props.style.top); return [l + 10, t, l + 190, t + 74]; }).concat([sc(0, 0, 340, 104), sc(L.w - 400, 0, L.w, 90), sc(0, 104, 262, 350), sc(L.w / 2 - 335, L.h - 100, L.w / 2 + 335, L.h)]), see = sc(8, 8, L.w - 8, L.h - 8); let best = null;
+      for (let x = 0; x <= 1440 - W; x += 15) for (let y = 0; y <= 810 - H; y += 15) { if (x < see[0] || y < see[1] || x + W > see[2] || y + H > see[3]) continue; let hit = 0; for (const b of busy) hit += Math.max(0, Math.min(x + W - 12, b[2]) - Math.max(x + 12, b[0])) * Math.max(0, Math.min(y + H - 6, b[3]) - Math.max(y + 8, b[1])); const v = hit * 2 + Math.hypot(x - X, y - Y); if (!best || v < best[0]) best = [v, x, y]; }
+      return best ? list.map((e, j) => j === i ? move(e, { left: px(best[1]), top: px(best[2]) }) : e) : list; };
+    const scene = (list) => { const back = [], hud = []; each(list, (e) => { const s = e && e.props && e.props.style || {}, l = num(s.left), t = num(s.top); (e.type === 'nav' || s.right !== undefined || (l !== null && l <= 32 && (t >= 24 && t <= 118 && e.type !== 'img' || s.bottom !== undefined)) ? hud : back).push(e); return e; });
+      /* подписи не прячутся под шапку, карточку миссии и край экрана */
+      const top = (104 - oy) / k, end = (L.h - oy) / k - 94, lf = (12 - ox) / k, card = name === 'WorldMap' ? [(262 - ox) / k, (350 - oy) / k] : [lf, 0];
+      const lab = (e) => { const s = e.props && e.props.style; if (e.type !== 'button' || !s) return e; const sx = (num(s.left) + 100) * k + ox - L.w / 2, y = Math.max(top, Math.min(Math.abs(sx) < 330 + 100 * k ? (L.h - 102 - oy) / k - 76 : end, num(s.top))), pad = name === 'WorldMap' ? 12 : 0, x = Math.max((y < card[1] ? card[0] : lf) - pad, Math.min((L.w - 14 - ox) / k - 226, num(s.left))); return move(e, { left: px(x), top: px(y) }); };
+      return [h('div', { key: 'scene', style: { position: 'absolute', left: ox, top: oy, width: bw, height: bh, transformOrigin: '0 0', transform: `scale(${k})` } }, ...free(back.map(lab), k, ox, oy, name)), ...hud]; };
+    return out.map((e) => { const s = e && e.props && e.props.style; return !s || num(s.width) !== bw ? e : R.cloneElement(e, { style: Object.assign({}, s, { width: px(L.w), height: px(L.h) }) }, ...(SCENE[name] ? scene(e.props.children) : each(e.props.children, one))); });
+  }
+  class DCLogic extends R.Component { renderVals() { return {}; } componentDidCatch() {} render() { const s = this.renderVals(); s.G = G.view(); return h(R.Fragment, null, ...place(this.props.name, tpl(this.props.name)(s))); } }
   window.DCLogic = DCLogic; const cls = {};
   function klass(name) { if (!cls[name]) { const C = LG[name] ? LG[name](DCLogic, OrleStore) : class extends DCLogic {}; C.prototype.load = () => G.hero(); C.prototype.save = C.prototype.save || (() => {}); const mt = C.prototype.componentDidMount, un = C.prototype.componentWillUnmount; C.prototype.componentDidMount = function () { this._u = G.sub(() => { this.s = G.hero(); this.forceUpdate(); }); if (mt) mt.call(this); }; C.prototype.componentWillUnmount = function () { this._u(); if (un) un.call(this); }; cls[name] = C; } return cls[name]; }
   /* ---------- размер ---------- */
   const L = window.OrleLayout = { phone: false, s: 1, w: 1440, h: 810, d: 0, vw: 0, vh: 0 }; let navBox = null;
+  /* Игра горизонтальная. Телефон или планшет держат вертикально — просим повернуть, а сцену под просьбой раскладываем уже для поворота,
+     чтобы начатое задание не сбросилось. Отчёт для родителя (?p=) читается и вертикально. */
   function measure(route) {
-    const W = innerWidth, H = innerHeight, wide = Math.min(W / 1440, H / 810); L.phone = wide < .56 && W < 1100 && H > 380 && !(W > H * 1.5); L.vw = W; L.vh = H;
-    if (L.phone && route !== 'admin') { L.w = 390; L.s = Math.max(Math.min(W / 390, H / 734), Math.min(W / 390, 1) * .88); const av = H / L.s; L.h = SC[ROUTES[route][1]].full ? 844 : Math.max(734, Math.min(av, 932)); L.d = Math.max(0, 844 - L.h); L.av = av; }
-    else { L.w = 1440; L.h = 810; L.d = 0; L.s = route === 'admin' ? Math.max(wide, .62) : Math.max(wide, .4); L.av = H / L.s; }
-  }
-  /* ---------- фон во весь экран ----------
-     Сцена 16:9. Если окно другой формы, поля по краям продолжают фон сцены его зеркальным отражением: шва не видно, а острова на карте не сдвигаются. */
-  let sideOb = null;
-  function sides(box, layer, W, H) {
-    if (sideOb) sideOb.disconnect(); if (!layer) return; layer.textContent = ''; if (box) box.parentNode.style.overflow = ''; const st = box && box.firstElementChild, gx = Math.ceil((L.vw - W) / 2), gy = Math.ceil((L.vh - H) / 2); if (!st || (gx < 1 && gy < 1)) return;
-    const full = (e) => e.tagName === 'HEADER' || (!e.children.length && e.tagName === 'DIV' && /inset: 0|left: 0(px)?;.*right: 0/.test(e.getAttribute('style') || '')), kids = [...st.children], bg = kids.find((e) => e.tagName === 'IMG' && e.style.position === 'absolute' && (e.style.width.includes('%') || parseInt(e.style.width) >= L.w));
-    const cv = kids.find((e) => e.tagName === 'CANVAS' && parseInt(e.style.width) >= L.w);   // сундук рисует фон сам: просто расширяем холст
-    if (cv && !L.phone) { st.style.overflow = box.parentNode.style.overflow = 'visible'; cv.style.left = -gx / L.s + 'px'; cv.style.width = L.w + 2 * gx / L.s + 'px'; cv.style.top = -gy / L.s + 'px'; cv.style.height = L.h + 2 * gy / L.s + 'px'; return; }
-    const make = (x, y) => { const cut = document.createElement('div'), in_ = document.createElement('div'), r = st.cloneNode(false); cut.style.cssText = `position:absolute;overflow:hidden;left:${x < 0 ? 0 : x > 0 ? gx + W - 1 : gx}px;top:${y < 0 ? 0 : y > 0 ? gy + H - 1 : gy}px;width:${x ? gx + 1 : W}px;height:${y ? gy + 1 : H}px`;
-      in_.style.cssText = `position:absolute;transform-origin:0 0;width:${L.w}px;height:${L.h}px;` + (x < 0 ? `left:${gx + 1}px;` : x > 0 ? `left:${W}px;` : 'left:0;') + (y < 0 ? `top:${gy + 1}px;` : y > 0 ? `top:${H}px;` : 'top:0;') + `transform:scale(${x ? -L.s : L.s},${y ? -L.s : L.s})`;
-      kids.forEach((e) => { if (e === bg || full(e)) r.appendChild(e.cloneNode(false)); }); in_.appendChild(r); cut.appendChild(in_); layer.appendChild(cut); };
-    if (gx > 0) { make(-1, 0); make(1, 0); } if (gy > 0) { make(0, -1); make(0, 1); }
-    if (bg) { sideOb = new MutationObserver(() => sides(box, layer, W, H)); sideOb.observe(bg, { attributes: true, attributeFilter: ['src', 'style'] }); }
+    let W = innerWidth, H = innerHeight; const up = H > W && W < 1100, admin = route === 'admin'; L.phone = up && !!G.report; L.turn = up && !L.phone && !admin; if (L.turn) [W, H] = [H, W]; L.vw = W; L.vh = H; L.d = 0;
+    if (L.phone) { L.w = 390; L.s = W / 390; L.h = L.av = H / L.s; return; }
+    const wide = Math.min(W / 1440, H / 810), text = route === 'play' || route === 'growth'; L.s = admin ? Math.max(wide, .62) : Math.max(wide, .4); if (text && L.s < .7) L.s = Math.min(Math.max(L.s, H / 560), W / 1000);   // задания на телефоне крупнее: они умеют прокручиваться
+    L.av = H / L.s; L.w = admin ? 1440 : text ? W / L.s : Math.max(1440, W / L.s); L.h = admin ? 810 : text ? L.av : Math.max(810, L.av);
   }
   /* ---------- приложение ---------- */
   const NONAV = ['welcome', 'register', 'hero', 'flight', 'meeting', 'reward', 'heroes', 'arlan', 'emotions', 'ages', 'subscription', 'parent', 'admin', 'play', 'growth'];
@@ -56,9 +73,14 @@
   const read = () => { const r = (location.hash || '').slice(1); return ROUTES[r] ? r : ''; };
   const libs = {}; function lib(u) { return libs[u] || (libs[u] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
   class Safe extends R.Component { constructor(p) { super(p); this.state = { e: 0 }; } static getDerivedStateFromError() { return { e: 1 }; } componentDidCatch(e) { console.error(e); } render() { return this.state.e ? h('div', { style: { position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: '#173F50' } }, h('button', { className: 'cta', onClick: () => { this.setState({ e: 0 }); G.nav('map'); } }, G.tr('Вернуться на карту'))) : this.props.children; } }
+  /* ---------- «Поверни телефон» ---------- */
+  function Turn() {
+    const can = document.documentElement.requestFullscreen && screen.orientation && screen.orientation.lock && matchMedia('(pointer: coarse)').matches;
+    const go = async () => { try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch (e) { if (document.fullscreenElement) document.exitFullscreen(); G.say(G.tr('Поверни телефон рукой')); } };
+    return h('div', { className: 'turn', role: 'dialog', 'aria-modal': true, 'aria-labelledby': 'turn-h' }, h('svg', { viewBox: '0 0 120 120', 'aria-hidden': true }, h('rect', { x: 36, y: 14, width: 48, height: 92, rx: 10 }), h('path', { d: 'M54 96h12' })), h('h1', { id: 'turn-h' }, G.tr('Поверни телефон')), h('p', null, G.tr('Мир ÖRLE открывается на горизонтальном экране.')), can ? h('button', { type: 'button', className: 'cta', onClick: go }, G.tr('Повернуть и играть')) : h('small', null, G.tr('Не поворачивается? Выключи блокировку поворота в настройках телефона.')));
+  }
   function App() {
-    const [route, setRoute] = R.useState(() => { const r0 = read(), r = (r0 === 'play' || r0 === 'mission') && G.locked(G.sel()) ? 'map' : r0; const on = G.S().on; if (G.report) return 'growth'; if (G.cloud && !on) return r === 'hero' ? r : 'welcome'; return !on && !['admin'].includes(r) ? (r === 'hero' || r === 'register' ? r : 'welcome') : r && (on || FREE.includes(r)) ? r : on ? 'map' : 'welcome'; }), [, tick] = R.useReducer((x) => x + 1, 0), [ready, setReady] = R.useState(!!window.OrleAvatar), [nb, setNb] = R.useState(null), box = R.useRef(null), wrap = R.useRef(null), [key, setKey] = R.useState(0), sideRef = R.useRef(null);
-    R.useEffect(() => { if (route !== 'admin') sides(box.current, sideRef.current, L.w * L.s, L.h * L.s); else if (sideRef.current) sideRef.current.textContent = ''; });
+    const [route, setRoute] = R.useState(() => { const r0 = read(), r = (r0 === 'play' || r0 === 'mission') && G.locked(G.sel()) ? 'map' : r0; const on = G.S().on; if (G.report) return 'growth'; if (G.cloud && !on) return r === 'hero' ? r : 'welcome'; return !on && !['admin'].includes(r) ? (r === 'hero' || r === 'register' ? r : 'welcome') : r && (on || FREE.includes(r)) ? r : on ? 'map' : 'welcome'; }), [, tick] = R.useReducer((x) => x + 1, 0), [ready, setReady] = R.useState(!!window.OrleAvatar), [nb, setNb] = R.useState(null), box = R.useRef(null), wrap = R.useRef(null), [key, setKey] = R.useState(0);
     navBox = nb; G.setRoute(route); measure(route);
     R.useEffect(() => G.sub(tick), []);
     R.useEffect(() => { let t; const f = () => { clearTimeout(t); t = setTimeout(tick, 60); }; addEventListener('resize', f); const g = () => { const r = read(); if (r && r !== G.route()) go(r, true); }; addEventListener('hashchange', g); return () => { removeEventListener('resize', f); removeEventListener('hashchange', g); }; }, []);
@@ -75,9 +97,9 @@
     const name = ROUTES[route][L.phone && route !== 'admin' ? 1 : 0], C = klass(name), W = L.w * L.s, H = L.h * L.s, V = G.view(), scroll = H > L.vh + 1 || W > L.vw + 1, wait = route === 'hero' && !ready;
     const phone = L.phone && route !== 'admin';
     return h('div', { className: 'app' + (phone ? ' phone' : ''), onClick: click, style: { '--h': L.h + 'px', '--d': L.d + 'px' } },
-      h('div', { className: 'back', 'aria-hidden': true }), h('div', { ref: sideRef, className: 'sides', 'aria-hidden': true }),
+      h('div', { className: 'back', 'aria-hidden': true }),
       h('main', { ref: wrap, className: 'wrap', style: { overflow: scroll ? 'auto' : 'hidden' } }, h('div', { className: 'hold', style: { width: W, height: H, marginTop: Math.max(0, (L.vh - H) / 2), marginLeft: Math.max(0, (L.vw - W) / 2) } }, h('div', { ref: box, className: 'stage', style: { width: L.w, height: L.h, transform: `scale(${L.s})` } }, wait ? h('div', { className: 'load' }, h('img', { src: 'a/c_p_idle.webp', alt: '' }), h('p', null, G.tr('Арлан готовит мастерскую героев…')), h('i', null)) : h(Safe, { key: name + key }, h(C, { name, key: name + key + (route === 'hero' ? G.S().cur : '') })), BACK[route] && !(phone && route === 'heroes') && h('button', { className: 'home', 'data-do': G.S().on ? 'home' : '', onClick: G.S().on ? undefined : () => G.nav('welcome'), 'aria-label': G.tr('На карту') }, h('svg', { viewBox: '0 0 24 24', width: 28, height: 28, 'aria-hidden': true }, h('path', { d: 'M15 5l-7 7 7 7', fill: 'none', stroke: '#fff', strokeWidth: 3.6, strokeLinecap: 'round', strokeLinejoin: 'round' })))))),
-      h('div', { className: 'navlayer', ref: setNb, style: { display: phone && !NONAV.includes(route) ? 'block' : 'none', width: 390, transform: `translateX(-50%) scale(${L.s})` } }),
+      L.turn && h(Turn), h('div', { className: 'navlayer', ref: setNb, style: { display: phone && !NONAV.includes(route) ? 'block' : 'none', width: 390, transform: `translateX(-50%) scale(${L.s})` } }),
       h(CUSTOM.dialogs, { V, phone, s: phone ? L.s : Math.max(.62, Math.min(1.1, L.s)), dlg: G.dlg() }),
       G.toast() && h('div', { className: 'toast', role: 'status', style: { fontSize: phone ? 17 * L.s : Math.max(15, 20 * L.s) } }, h('img', { src: 'a/kid_arlan.webp', alt: '' }), h('span', null, G.tr(G.toast()))));
   }
