@@ -122,7 +122,7 @@
   }
   window.OrleStart = async () => {
     const w = document.getElementById('boot');
-    try { await G.connect(); } catch (e) { w.innerHTML = '<p>' + G.tr('Нет связи с сервером. Проверь интернет.') + '</p><button class="cta" onclick="location.reload()">' + G.tr('Попробовать ещё раз') + '</button>'; return; }
+    try { await G.connect(); await G.ready(); } catch (e) { w.innerHTML = '<p>' + G.tr('Нет связи с сервером. Проверь интернет.') + '</p><button class="cta" onclick="location.reload()">' + G.tr('Попробовать ещё раз') + '</button>'; return; }
     if (window.OrleAnim && G.S().mute) OrleAnim.mute(true); ReactDOM.createRoot(document.getElementById('app')).render(h(App)); if (w) w.remove();
   };
 })();
