@@ -35,6 +35,11 @@ p { margin: 0 0 .8em; }
 .top { display: flex; align-items: center; gap: 14px; padding: 12px 18px; max-width: 1080px; margin: 0 auto; }
 .brand { font: 500 14px var(--display); color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 9px; }
 .back-main { font-size: 14px; color: var(--ink-soft); text-decoration: none; }
+.langs { display: flex; gap: 2px; margin-left: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 3px; flex: none; }
+.langs[hidden] { display: none; }
+.langs button { border: 0; background: none; font: 600 13px var(--text); color: var(--ink-soft); padding: 6px 10px; border-radius: 999px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (max-width: 420px) { .top { gap: 8px; padding: 12px; } .back-main { white-space: nowrap; font-size: 13px; } .brand { gap: 6px; font-size: 13px; } .brand svg { width: 26px; height: 26px; } .langs { padding: 2px; } .langs button { font-size: 12px; padding: 6px 7px; } }
 .demo-bar { background: #FFF3CF; color: #6A4B00; font-size: 13px; text-align: center; padding: 6px 12px; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 16px; border: 0; cursor: pointer;
@@ -47,6 +52,7 @@ p { margin: 0 0 .8em; }
 .linkbtn { background: none; border: 0; padding: 6px 2px; color: var(--juniper-dark); font: 600 15px var(--text); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; } .between { justify-content: space-between; align-items: flex-start; }
 .form { display: grid; gap: 12px; }
+.form + p { margin-top: 18px; }
 .form label, label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
 input, select, textarea { font: 400 16px var(--text); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 13px; width: 100%; }
 textarea { resize: vertical; }

@@ -7,7 +7,8 @@
   const withBase = p => (p.startsWith('/') && !p.startsWith(BASE + '/') && p !== BASE ? BASE + p : p);
   const TOK = { get: k => localStorage.getItem('pks:t:' + k), set: (k, v) => (v ? localStorage.setItem('pks:t:' + k, v) : localStorage.removeItem('pks:t:' + k)) };
   const CFG = window.PKS_CONFIG || {};
-  let lang = localStorage.getItem('pks:lang') || 'ru';
+  const readLang = () => { const l = localStorage.getItem('pks:lang'); return ['ru', 'kk', 'en'].includes(l) ? l : 'ru'; };
+  let lang = readLang();
   const t = k => (I18N[lang] && I18N[lang][k]) || I18N.ru[k] || k;
   const terr = code => (I18N[lang].errors || I18N.ru.errors)[code] || I18N.ru.errors[code] || code;
   const visitor = localStorage.getItem('pks:v') || (localStorage.setItem('pks:v', Math.random().toString(36).slice(2)), localStorage.getItem('pks:v'));
@@ -64,6 +65,8 @@
   async function render() {
     const p = appPath();
     document.documentElement.lang = lang;
+    document.title = `${t('brand')} — ${t('project')}`;
+    document.querySelector('meta[name=description]').content = t('metaDesc');
     document.getElementById('brandText').textContent = t('brand');
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     document.getElementById('foot').textContent = `${t('project')} · ${t('footer')}`;
@@ -73,6 +76,8 @@
   document.addEventListener('click', e => { const a = e.target.closest('a[data-link]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); go(a.getAttribute('href')); } });
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; localStorage.setItem('pks:lang', lang); render(); }));
   window.addEventListener('popstate', render);
+  /* язык сменили на соседней странице и вернулись кнопкой «назад» */
+  window.addEventListener('pageshow', e => { const l = readLang(); if (e.persisted && l !== lang) { lang = l; render(); } });
 
   // ---------- тропа (главный визуальный мотив) ----------
   function trail(stops, active = -1, w = 420, hgt = 300) {
@@ -87,7 +92,7 @@
       stops.forEach((label, i) => {
         const pt = path.getPointAtLength(L * (i / Math.max(1, stops.length - 1)));
         const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 11); c.setAttribute('class', 'stop' + (i <= active ? ' on' : '')); svg.append(c);
-        if (label) { const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', Math.min(pt.x + 18, w - 8)); tx.setAttribute('y', pt.y + 5); if (pt.x > w - 120) { tx.setAttribute('x', pt.x - 18); tx.setAttribute('text-anchor', 'end'); } tx.textContent = label; svg.append(tx); }
+        if (label) { const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', Math.min(pt.x + 18, w - 8)); tx.setAttribute('y', pt.y + 28); if (pt.x > w - 120) { tx.setAttribute('x', pt.x - 18); tx.setAttribute('y', pt.y - 6); tx.setAttribute('text-anchor', 'end'); } tx.textContent = label; svg.append(tx); }
       });
     });
     return svg;
@@ -330,11 +335,30 @@
         ['Чего мы не делаем', 'Не используем ответы детей для рекламы, не передаём их третьим лицам, не публикуем отчёты, не составляем рейтинги и не сравниваем детей.'],
         ['Отзыв согласия и удаление', 'В кабинете семьи есть кнопка «Удалить все данные семьи». Она удаляет аккаунт, анкеты и отчёты и отзывает согласие на обработку данных.'],
         ['Что это за диагностика', 'Это образовательная диагностика, а не медицинское или психологическое заключение. Методика авторская и пока не прошла научную валидацию.']],
+      kk: [['Біз не жинаймыз', 'Ата-ананың поштасы мен құпиясөзін (кіру үшін), баланың атын немесе бүркеншік атын, жасын және сауалнамаларға берген жауаптарын. Біз тегін, мекенжайын, мектебін, ЖСН-ін және фотосуреттерін сұрамаймыз.'],
+        ['Деректер қайда сақталады', '«Дербес деректер және оларды қорғау туралы» ҚР Заңы талап еткендей, Қазақстан Республикасының аумағындағы сервердегі қорғалған дерекқорда. Құпиясөздер тек шифрланған түрде сақталады.'],
+        ['Жауаптарды кім көреді', 'Ата-ана өз жауаптарын және отбасылық есепті көреді. 11–18 жастағы жасөспірімнің жеке жауаптары оның PIN-кодымен қорғалған және ата-анаға көрсетілмейді. Әкімшілер тек иесіздендірілген статистиканы көреді; сапаны тексеру үшін есептерге қол жеткізу журналға тіркеледі.'],
+        ['Баланың қауіпсіздігі', 'Егер баланың жауаптарында оның өміріне немесе қауіпсіздігіне қауіп төнген белгілер болса, жауап жауапты маман үшін белгіленеді. Балаға бірден тегін көмек телефондары көрсетіледі: 150, 111 және 112. Жауапты қызметкер қауіпсіздік хаттамасы бойынша әрекет етеді.'],
+        ['Біз не істемейміз', 'Балалардың жауаптарын жарнамаға пайдаланбаймыз, үшінші тұлғаларға бермейміз, есептерді жарияламаймыз, рейтинг жасамаймыз және балаларды салыстырмаймыз.'],
+        ['Келісімді кері қайтарып алу және жою', 'Отбасы кабинетінде «Отбасының барлық деректерін жою» түймесі бар. Ол аккаунтты, сауалнамалар мен есептерді жояды және деректерді өңдеуге берілген келісімді кері қайтарып алады.'],
+        ['Бұл қандай диагностика', 'Бұл — білім беру диагностикасы, медициналық немесе психологиялық қорытынды емес. Әдістеме авторлық және әзірге ғылыми валидациядан өткен жоқ.']],
+      en: [['What we collect', 'The parent\'s email and password (for signing in), the child\'s name or nickname, age and answers to the questionnaires. We do not ask for a surname, address, school, IIN (individual identification number) or photos.'],
+        ['Where data is stored', 'In a protected database on a server in the territory of the Republic of Kazakhstan, as required by the Law of the Republic of Kazakhstan "On Personal Data and Their Protection". Passwords are stored only in encrypted form.'],
+        ['Who sees the answers', 'A parent sees their own answers and the family report. The personal answers of a teen aged 11–18 are protected by their PIN and are not shown to the parent. Administrators see only anonymised statistics; access to reports for quality checks is logged.'],
+        ['Child safety', 'If a child\'s answers contain signs of a threat to their life or safety, the answer is flagged for the responsible specialist. The child is immediately shown free helpline numbers: 150, 111 and 112. The responsible staff member follows the safety protocol.'],
+        ['What we do not do', 'We do not use children\'s answers for advertising, do not pass them to third parties, do not publish reports, do not make rankings and do not compare children.'],
+        ['Withdrawing consent and deletion', 'The family dashboard has a "Delete all family data" button. It deletes the account, questionnaires and reports and withdraws consent to data processing.'],
+        ['What this assessment is', 'This is an educational assessment, not a medical or psychological evaluation. The method is our own and has not yet been scientifically validated.']],
+    };
+    const draft = {
+      ru: 'Черновик для проверки юристом. Полный текст политики и согласия — в пакете документов. Версия: 2026-12-v1.',
+      kk: 'Заңгердің тексеруіне арналған алдын ала нұсқа (жоба). Саясат пен келісімнің толық мәтіні — құжаттар топтамасында. Нұсқасы: 2026-12-v1.',
+      en: 'Draft for review by a lawyer. The full text of the policy and the consent is in the document package. Version: 2026-12-v1.',
     };
     const items = T[lang] || T.ru;
-    mount(h('div', { class: 'wrap' }, h('h1', {}, t('privacyTitle')), lang !== 'ru' ? h('p', { class: 'flag-note' }, { kk: 'Бұл беттің аудармасы әлі дайын емес.', en: 'This page has not been translated yet.' }[lang]) : null,
+    mount(h('div', { class: 'wrap' }, h('h1', {}, t('privacyTitle')),
       ...items.map(([a, b]) => h('section', { class: 'panel' }, h('h3', {}, a), h('p', { style: 'margin:0' }, b))),
-      h('p', { class: 'small muted' }, 'Черновик для проверки юристом. Полный текст политики и согласия — в пакете документов. Версия: 2026-12-v1.')));
+      h('p', { class: 'small muted' }, draft[lang])));
   }
 
   // ---------- админ-панель ----------

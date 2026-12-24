@@ -6,12 +6,16 @@
   const appPath = () => (location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : location.pathname).replace(/^\/index\.html$/, '/') || '/';
   const withBase = p => (p.startsWith('/') && !p.startsWith(BASE + '/') && p !== BASE ? BASE + p : p);
   const TOK = { get: k => localStorage.getItem('pks:t:' + k), set: (k, v) => (v ? localStorage.setItem('pks:t:' + k, v) : localStorage.removeItem('pks:t:' + k)) };
-  const lang = 'ru';
+  /* Язык общий для всего сайта (i18n/lang.js), переводы — в i18n.js. h() сам переводит русские строки, T() — строки с подстановкой {x} */
+  const inAdmin = () => /^\/admin/.test(appPath()), L = () => (inAdmin() ? 'ru' : LANG.get());
+  const T = (s, o) => (inAdmin() ? s : LANG.t(s, o));
   const AGE = { '7-10': '7–10 лет', '11-14': '11–14 лет', '15-18': '15–18 лет' };
-  const money = n => (Number(n) || 0).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
-  const date = s => (s ? new Date(s).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : '—');
+  const money = n => (Number(n) || 0).toLocaleString(L() === 'en' ? 'en-US' : 'ru-RU').replace(/\u00a0/g, ' ') + ' ₸';
+  /* в Chrome нет казахских названий месяцев («2027 M01 25»), поэтому пишем их сами */
+  const KK_M = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+  const date = s => { if (!s) return '—'; const d = new Date(s); return L() === 'kk' ? `${d.getFullYear()} жылғы ${d.getDate()} ${KK_M[d.getMonth()]}` : d.toLocaleDateString(L() === 'en' ? 'en-GB' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }); };
   const ERR = { network: 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.', auth: 'Нужно войти заново.', wrong: 'Неверный email или пароль.', pin: 'Нужен PIN.', wrong_pin: 'PIN не подошёл.', pin_format: 'PIN — 4 цифры.', too_many: 'Слишком много попыток. Подождите 15 минут.', locked: 'Этот день откроется после предыдущего.', subscription: 'Этот день входит в подписку клуба.', contacts: 'Для безопасности нельзя писать телефоны, ссылки, ники в соцсетях и адреса.', nick: 'Придумай имя героя.', consent: 'Для офлайн-мероприятия нужно согласие законного представителя.', full: 'Мест больше нет.', already: 'Ребёнок уже записан.', too_long: 'Слишком длинный текст.', server_error: 'Ошибка на сервере. Мы её видим и исправим.', not_found: 'Не найдено.', ref: 'Укажите номер операции.', reason: 'Укажите причину.' };
-  const terr = m => ERR[m] || m;
+  const terr = m => T(ERR[m] || m);
 
   function h(tag, attrs, ...kids) {
     const el = document.createElement(tag);
@@ -21,9 +25,9 @@
       else if (k === 'class') el.className = v;
       else if (k === 'html') el.innerHTML = v;
       else if (k === 'href' && typeof v === 'string') el.setAttribute(k, v.startsWith(PUT) || v.startsWith(GAME) ? v : withBase(v));   // «Путь к себе» и игра — отдельные страницы
-      else el.setAttribute(k, v === true ? '' : v);
+      else el.setAttribute(k, v === true ? '' : k === 'alt' || k === 'placeholder' || k === 'aria-label' ? T(v) : v);
     }
-    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(T(String(kid))));
     return el;
   }
   const mount = (...n) => { app.replaceChildren(...n); window.scrollTo(0, 0); };
@@ -32,7 +36,7 @@
   if (window.PKS_DEMO) document.addEventListener('DOMContentLoaded', () => document.body.prepend(h('div', { class: 'demo-bar' }, 'Демо-просмотр: данные хранятся только в этом браузере. Пароль админки — demo.')));
 
   async function api(method, path, body) {
-    const req = { method, path, lang, body: body || {}, auth: { pks: TOK.get('pks'), pkc: TOK.get('pkc'), pka: TOK.get('pka') } };
+    const req = { method, path, lang: LANG.get(), body: body || {}, auth: { pks: TOK.get('pks'), pkc: TOK.get('pkc'), pka: TOK.get('pka') } };
     let res;
     if (window.PKS_DEMO) res = JSON.parse(JSON.stringify(window.pksHandle_(JSON.parse(JSON.stringify(req)))));
     else try { res = await (await fetch(CFG.apiUrl, { method: 'POST', body: JSON.stringify({ pks: req }) })).json(); } catch (x) { const e = new Error('network'); e.status = 0; throw e; }
@@ -40,8 +44,8 @@
     if (res.status >= 400) { const e = new Error((res.data && res.data.error) || 'http_' + res.status); e.status = res.status; throw e; }
     return res.data;
   }
-  let C = null;
-  const content = async () => C || (C = await (await fetch(`${BASE}/content/${lang}.json`)).json());
+  const CC = {}; let C = null;
+  const content = async () => { const l = L(); C = CC[l] || (CC[l] = await (await fetch(`${BASE}/content/${l}.json`)).json()); };
 
   // ---------- маршрутизация ----------
   const routes = [
@@ -51,6 +55,7 @@
   ];
   function go(p, replace) { history[replace ? 'replaceState' : 'pushState']({}, '', withBase(p)); render(); }
   async function render() {
+    head();
     await content();
     const p = appPath();
     for (const [re, fn] of routes) { const m = p.match(re); if (m) { try { await fn(...m.slice(1)); } catch (e) { if (e.status === 401 && !p.startsWith('/c/') && !p.startsWith('/admin')) return go('/login', true); mount(h('div', { class: 'wrap' }, h('p', { class: 'error' }, terr(e.message)), h('a', { href: '/', 'data-link': true }, '← В начало'))); } return; } }
@@ -78,7 +83,7 @@
       h('section', { class: 'prices' }, h('h2', {}, 'Семейная подписка'), h('p', {}, 'Первые 3 дня игры бесплатны. Одна подписка на родителя и всех детей.'),
         h('div', { class: 'grid2' },
           h('div', { class: 'tile' }, h('p', { class: 'big' }, money(5900), h('span', { class: 'muted' }, ' / месяц'))),
-          h('div', { class: 'tile accent' }, h('p', { class: 'big' }, money(59000), h('span', { class: 'muted' }, ' / год')), h('p', { class: 'small' }, `Выгода ${money(5900 * 12 - 59000)} по сравнению с помесячной оплатой.`))),
+          h('div', { class: 'tile accent' }, h('p', { class: 'big' }, money(59000), h('span', { class: 'muted' }, ' / год')), h('p', { class: 'small' }, T('Выгода {m} по сравнению с помесячной оплатой.', { m: money(5900 * 12 - 59000) })))),
         h('p', { class: 'small muted' }, 'Встречи с экспертами, мастер-классы и экскурсии продаются отдельно в афише — для прохождения игры они не обязательны.'))));
   }
   function login() {
@@ -98,13 +103,13 @@
     const tabs = [['kids', 'Дети'], ['sub', 'Подписка'], ['events', 'Афиша'], ['remind', 'Напоминания'], ['help', 'Материалы'], ['privacy', 'Приватность']];
     const body = h('div', { class: 'tabbody' });
     mount(h('div', { class: 'wrap wide' },
-      h('div', { class: 'cab-head' }, h('div', {}, h('p', { class: 'eyebrow' }, 'Кабинет семьи'), h('h2', {}, F.family.parent_name ? `Здравствуйте, ${F.family.parent_name}` : 'Кабинет семьи')),
-        h('div', { class: 'subpill ' + (F.sub.active ? 'on' : 'off') }, F.sub.active ? `Подписка до ${date(F.sub.endsAt)}` : F.sub.requested ? 'Заявка на подписку' : `Бесплатно: первые ${F.settings.freeDays} дней`)),
+      h('div', { class: 'cab-head' }, h('div', {}, h('p', { class: 'eyebrow' }, 'Кабинет семьи'), h('h2', {}, F.family.parent_name ? T('Здравствуйте, {n}', { n: F.family.parent_name }) : 'Кабинет семьи')),
+        h('div', { class: 'subpill ' + (F.sub.active ? 'on' : 'off') }, F.sub.active ? T('Подписка до {d}', { d: date(F.sub.endsAt) }) : F.sub.requested ? 'Заявка на подписку' : T('Бесплатно: первые {n} дней', { n: F.settings.freeDays }))),
       h('nav', { class: 'tabs', role: 'tablist' }, tabs.map(([k, l]) => h('a', { href: '/family/' + k, 'data-link': true, role: 'tab', 'aria-selected': String(k === tab), class: k === tab ? 'on' : '' }, l))),
       body,
       h('p', { class: 'small muted foot-links' }, h('a', { href: PUT + '/family' }, 'Диагностика «Путь к себе»'), ' · ', h('a', { href: '#', onclick: async e => { e.preventDefault(); await api('POST', '/api/logout'); go('/'); } }, 'Выйти'))));
-    const T = { kids: famKids, sub: famSub, events: famEvents, remind: famRemind, help: famHelp, privacy: famPrivacy }[tab] || famKids;
-    body.append(...[].concat(await T(F)));
+    const TAB = { kids: famKids, sub: famSub, events: famEvents, remind: famRemind, help: famHelp, privacy: famPrivacy }[tab] || famKids;
+    body.append(...[].concat(await TAB(F)));
   }
   function famKids(F) {
     if (!F.children.length) return h('div', { class: 'tile' }, h('p', {}, 'В семье пока нет детских профилей. Профиль появляется после регистрации ребёнка в «Пути к себе» — там же определяется возрастная группа.'), h('a', { class: 'btn', href: PUT + '/family' }, 'Добавить ребёнка'));
@@ -112,7 +117,7 @@
       const n = k.orle.done, link = `${location.origin}${BASE}/c/${k.token}`, i = ['7-10', '11-14', '15-18'].indexOf(k.ageGroup);
       return h('article', { class: 'kid' },
         h('div', { class: 'kid-top' }, h('img', { class: 'kid-pic', src: `${GAME}a/kid_head${['_0', '', '_2'][i]}.webp`, alt: '' }),
-          h('div', {}, h('h3', {}, k.name), h('p', { class: 'small muted' }, `${AGE[k.ageGroup]} · пройдено ${n} из 30 дней`, k.orle.at ? ` · последняя игра ${date(k.orle.at)}` : ''),
+          h('div', {}, h('h3', {}, k.name), h('p', { class: 'small muted' }, T('{a} · пройдено {n} из 30 дней', { a: T(AGE[k.ageGroup]), n }), k.orle.at ? ' ' + T('· последняя игра {d}', { d: date(k.orle.at) }) : ''),
             h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(n / 30 * 100)}%` })))),
         h('div', { class: 'row' },
           h('a', { class: 'btn small', href: '/c/' + k.token, 'data-link': true }, 'Играть на этом устройстве'),
@@ -123,17 +128,17 @@
   }
   async function famSub(F) {
     const s = F.sub, pays = await api('GET', '/api/club/payments');
-    const wa = plan => `https://wa.me/${F.settings.supportWhatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`Здравствуйте! Хочу оплатить подписку «Мир ÖRLE»: ${plan === 'year' ? 'год — 59 000 ₸' : 'месяц — 5 900 ₸'}. Email в кабинете: ${F.family.email}`)}`;
+    const wa = plan => `https://wa.me/${F.settings.supportWhatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(T('Здравствуйте! Хочу оплатить подписку «Мир ÖRLE»: {p}. Email в кабинете: {e}', { p: T(plan === 'year' ? 'год — 59 000 ₸' : 'месяц — 5 900 ₸'), e: F.family.email }))}`;
     const plan = (id, price, label, note) => h('div', { class: 'tile plan-card' + (id === 'year' ? ' accent' : '') }, h('h3', {}, label), h('p', { class: 'big' }, money(price)), h('p', { class: 'small muted' }, note),
       h('button', { class: 'btn', onclick: async e => { await busy(e.target, () => api('POST', '/api/club/sub/request', { plan: id })); go('/family/sub', true); } }, s.active ? 'Продлить' : 'Оформить'));
     return [
       h('div', { class: 'tile' }, h('h3', {}, 'Статус'),
-        s.active ? h('p', {}, `Подписка активна: ${s.plan === 'year' ? 'годовая' : 'месячная'}, оплачено до ${date(s.endsAt)}.`, s.cancelled ? ' Продление отменено — доступ сохранится до конца оплаченного периода.' : '') : h('p', {}, `Подписки нет. Бесплатно доступны первые ${F.settings.freeDays} дней игры.`),
-        s.requested && h('div', { class: 'note' }, h('p', {}, h('b', {}, `Заявка: ${s.requested.plan === 'year' ? 'год' : 'месяц'} — ${money(s.requested.amount)}.`), ' Оплата сейчас проходит через Kaspi: напишите нам в WhatsApp, мы пришлём реквизиты. Доступ откроется сразу после подтверждения оплаты администратором.'),
+        s.active ? h('p', {}, T(s.plan === 'year' ? 'Подписка активна: годовая, оплачено до {d}.' : 'Подписка активна: месячная, оплачено до {d}.', { d: date(s.endsAt) }), s.cancelled ? ' Продление отменено — доступ сохранится до конца оплаченного периода.' : '') : h('p', {}, T('Подписки нет. Бесплатно доступны первые {n} дней игры.', { n: F.settings.freeDays })),
+        s.requested && h('div', { class: 'note' }, h('p', {}, h('b', {}, T(s.requested.plan === 'year' ? 'Заявка: год — {m}.' : 'Заявка: месяц — {m}.', { m: money(s.requested.amount) })), ' Оплата сейчас проходит через Kaspi: напишите нам в WhatsApp, мы пришлём реквизиты. Доступ откроется сразу после подтверждения оплаты администратором.'),
           F.settings.kaspiNote && h('p', { class: 'small' }, F.settings.kaspiNote), h('a', { class: 'btn small', href: wa(s.requested.plan), target: '_blank', rel: 'noopener' }, 'Написать в WhatsApp')),
         h('p', { class: 'small muted' }, 'Автоматических списаний нет: вы продлеваете подписку сами, а мы напомним на email за 3 дня до конца периода. Смена тарифа не сокращает уже оплаченный период — новый начнётся после него.'),
-        (s.active && !s.cancelled || s.requested) && h('button', { class: 'linkbtn', onclick: async e => { if (!confirm(s.requested && !s.active ? 'Отменить заявку?' : 'Отменить продление? Доступ сохранится до конца оплаченного периода.')) return; await busy(e.target, () => api('POST', '/api/club/sub/cancel')); go('/family/sub', true); } }, s.requested && !s.active ? 'Отменить заявку' : 'Отменить продление')),
-      h('div', { class: 'grid2' }, plan('month', 5900, 'Месяц', 'Родитель и все дети: игра, семейные миссии, отчёты.'), plan('year', 59000, 'Год', `12 месяцев доступа. Выгода ${money(5900 * 12 - 59000)} по сравнению с помесячной оплатой.`)),
+        (s.active && !s.cancelled || s.requested) && h('button', { class: 'linkbtn', onclick: async e => { if (!confirm(T(s.requested && !s.active ? 'Отменить заявку?' : 'Отменить продление? Доступ сохранится до конца оплаченного периода.'))) return; await busy(e.target, () => api('POST', '/api/club/sub/cancel')); go('/family/sub', true); } }, s.requested && !s.active ? 'Отменить заявку' : 'Отменить продление')),
+      h('div', { class: 'grid2' }, plan('month', 5900, 'Месяц', 'Родитель и все дети: игра, семейные миссии, отчёты.'), plan('year', 59000, 'Год', T('12 месяцев доступа. Выгода {m} по сравнению с помесячной оплатой.', { m: money(5900 * 12 - 59000) }))),
       h('div', { class: 'tile' }, h('h3', {}, 'История платежей'), pays.length ? h('table', { class: 'tbl' }, h('tr', {}, h('th', {}, 'Дата'), h('th', {}, 'Что'), h('th', {}, 'Сумма'), h('th', {}, 'Период')),
         pays.map(p => h('tr', {}, h('td', {}, date(p.at)), h('td', {}, { sub_month: 'Подписка: месяц', sub_year: 'Подписка: год', event: 'Мероприятие', refund: 'Возврат' }[p.kind] || p.kind, p.status === 'failed' ? ' (не прошёл)' : ''), h('td', {}, (p.kind === 'refund' ? '−' : '') + money(p.amount)), h('td', { class: 'small' }, p.from && p.kind !== 'event' ? `${date(p.from)} — ${date(p.to)}` : '')))) : h('p', { class: 'muted' }, 'Платежей пока нет.'))];
   }
@@ -149,9 +154,9 @@
           ev.image && h('img', { src: ev.image, alt: '', class: 'poster', loading: 'lazy' }),
           h('p', { class: 'eyebrow' }, ev.format === 'offline' ? 'Офлайн' : 'Онлайн', ' · ', ev.age), h('h3', {}, ev.title),
           h('p', { class: 'small' }, `${ev.date ? date(ev.date) : ''} ${ev.time || ''}`, ev.place ? ` · ${ev.place}` : ''), ev.descr && h('p', {}, ev.descr),
-          h('p', {}, h('b', {}, price ? money(price) : 'Бесплатно'), E.member && ev.member_price != null && ev.member_price !== ev.price ? h('span', { class: 'muted small' }, ` (обычная цена ${money(ev.price)})`) : '', ev.left != null ? h('span', { class: 'muted small' }, ` · мест: ${ev.left}`) : ''),
+          h('p', {}, h('b', {}, price ? money(price) : 'Бесплатно'), E.member && ev.member_price != null && ev.member_price !== ev.price ? h('span', { class: 'muted small' }, ' ' + T('(обычная цена {m})', { m: money(ev.price) })) : '', ev.left != null ? h('span', { class: 'muted small' }, ' ' + T('· мест: {n}', { n: ev.left })) : ''),
           ev.cancel_rules && h('p', { class: 'small muted' }, 'Отмена: ', ev.cancel_rules),
-          ev.mine.map(r => h('p', { class: 'note' }, `Записан: ${(F.children.find(k => k.id === r.child_id) || {}).name || ''} — ${{ pending: 'ждёт оплаты', confirmed: 'участие подтверждено', attended: 'посетил' }[r.status] || r.status}`, r.status !== 'attended' ? h('button', { class: 'linkbtn', onclick: async e => { if (!confirm('Отменить регистрацию?')) return; const x = await busy(e.target, () => api('POST', `/api/club/regs/${r.id}/cancel`)); if (x.refundByAdmin) toast('Возврат оплаты — по правилам события, мы свяжемся с вами.'); go('/family/events', true); } }, ' Отменить') : '')),
+          ev.mine.map(r => h('p', { class: 'note' }, T('Записан: {n} — ' + ({ pending: 'ждёт оплаты', confirmed: 'участие подтверждено', attended: 'посетил' }[r.status] || r.status), { n: (F.children.find(k => k.id === r.child_id) || {}).name }), r.status !== 'attended' ? h('button', { class: 'linkbtn', onclick: async e => { if (!confirm(T('Отменить регистрацию?'))) return; const x = await busy(e.target, () => api('POST', `/api/club/regs/${r.id}/cancel`)); if (x.refundByAdmin) toast('Возврат оплаты — по правилам события, мы свяжемся с вами.'); go('/family/events', true); } }, ' Отменить') : '')),
           ev.status === 'published' && (ev.left == null || ev.left > 0) && F.children.length ? h('div', { class: 'reg' }, h('label', {}, 'Кто пойдёт', kid),
             ev.format === 'offline' && h('label', { class: 'check' }, consent, h('span', { class: 'small' }, 'Я законный представитель и даю согласие на участие ребёнка. Ребёнок до 14 лет приходит в сопровождении взрослого; передача ребёнка после мероприятия — только сопровождающему.')),
             h('button', { class: 'btn small', onclick: async e => { const r = await busy(e.target, () => api('POST', `/api/club/events/${ev.id}/register`, { childId: Number(kid.value), consent: consent.checked })); toast(r.reg.status === 'pending' ? 'Регистрация создана. Оплату подтвердит администратор.' : 'Вы записаны!'); go('/family/events', true); } }, 'Записаться')) : ev.status === 'published' ? h('p', { class: 'muted small' }, 'Мест нет') : null);
@@ -164,7 +169,7 @@
     const hr = h('select', {}, Array.from({ length: 13 }, (_, i) => i + 8).map(x => h('option', { value: x, selected: r.hour === x }, `${x}:00`)));
     const btn = h('button', { class: 'btn', type: 'submit' }, 'Сохранить');
     return h('form', { class: 'form tile', onsubmit: async e => { e.preventDefault(); await busy(btn, () => api('PUT', '/api/club/reminders', { freq: fq.value, weekday: Number(wd.value), hour: Number(hr.value) })); toast('Сохранено'); } },
-      h('h3', {}, 'Напоминания на email'), h('p', {}, `Письмо придёт на ${F.family.email}: какой день следующий у каждого ребёнка. Без давления: пропуски — это нормально, прогресс не сгорает.`),
+      h('h3', {}, 'Напоминания на email'), h('p', {}, T('Письмо придёт на {e}: какой день следующий у каждого ребёнка. Без давления: пропуски — это нормально, прогресс не сгорает.', { e: F.family.email })),
       h('label', {}, 'Как часто', fq), h('label', {}, 'День', wd), h('label', {}, 'Время (Астана)', hr),
       h('p', { class: 'small muted' }, 'При «два раза в неделю» второе письмо придёт через 3 дня после выбранного. Мы не присылаем ежедневных уведомлений.'), btn);
   }
@@ -181,7 +186,7 @@
   /* ================= игра ребёнка ================= */
   async function pinGate(token, S) {
     const pin = h('input', { inputmode: 'numeric', maxlength: 4, pattern: '\\d{4}', autocomplete: 'off', class: 'pin' }), err = h('p', { class: 'error', role: 'alert' });
-    mount(h('div', { class: 'wrap narrow center' }, h('h2', {}, `Привет, ${S.name}!`), h('p', {}, S.pinSet ? 'Введи свой PIN из «Пути к себе».' : 'Придумай PIN из 4 цифр — он защитит твою игру.'),
+    mount(h('div', { class: 'wrap narrow center' }, h('h2', {}, T('Привет, {n}!', { n: S.name })), h('p', {}, S.pinSet ? 'Введи свой PIN из «Пути к себе».' : 'Придумай PIN из 4 цифр — он защитит твою игру.'),
       h('form', { onsubmit: async e => { e.preventDefault(); try { await api('POST', `/api/child/${token}/pin`, { pin: pin.value }); render(); } catch (x) { err.textContent = terr(x.message); } } }, pin, err, h('button', { class: 'btn' }, 'Войти'))));
   }
   // ссылка ребёнка: спросить PIN, если он нужен, и открыть игру
@@ -304,5 +309,9 @@
       h('p', { class: 'small muted' }, 'Цены подписки фиксированы: 5 900 ₸ / месяц и 59 000 ₸ / год.'), h('button', { class: 'btn' }, 'Сохранить'));
   }
 
+  /* шапка и заголовок вкладки; при смене языка страница рисуется заново */
+  const ruHead = [document.title, document.querySelector('meta[name=description]').content, document.querySelector('.brand span').textContent];
+  function head() { document.documentElement.lang = L(); document.title = T(ruHead[0]); document.querySelector('meta[name=description]').content = T(ruHead[1]); document.querySelector('.brand span').textContent = T(ruHead[2]); document.querySelector('.langs').hidden = inAdmin(); }
+  LANG.on(render);
   render();
 })();

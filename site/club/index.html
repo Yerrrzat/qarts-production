@@ -21,11 +21,14 @@
     <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#17324D"/><path d="M17 6l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#F2B33D"/></svg>
     <span>Мир ÖRLE</span>
   </a>
+  <div class="langs" role="group" aria-label="Язык / Тіл / Language">
+    <button type="button" data-lang="kk" lang="kk">ҚАЗ</button><button type="button" data-lang="ru" lang="ru">РУС</button><button type="button" data-lang="en" lang="en">ENG</button>
+  </div>
 </header>
 <main id="app" tabindex="-1"></main>
 <script>
   var demo = /claudeusercontent|claude\.(ai|site)|^$/i.test(location.hostname); /* демо только в превью */
-  [CLUB_SITE + 'put/config.js'].concat(demo ? [CLUB_SITE + 'put/demo/demo-bundle.js'] : [], [CLUB_BASE + '/club.js']).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
+  [CLUB_SITE + 'put/config.js'].concat(demo ? [CLUB_SITE + 'put/demo/demo-bundle.js'] : [], [CLUB_SITE + 'i18n/lang.js', CLUB_BASE + '/i18n.js', CLUB_BASE + '/club.js']).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
   document.querySelector('.back-main').href = CLUB_SITE + '#orle';
   document.querySelector('.brand').href = CLUB_BASE + '/';
 </script>

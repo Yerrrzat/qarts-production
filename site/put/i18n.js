@@ -2,6 +2,7 @@
 window.I18N = {
   ru: {
     brand: 'Путь к себе', project: 'ÖRLE',
+    metaDesc: 'Бесплатная диагностика интересов и сильных сторон для детей 7–18 лет и их родителей.',
     heroTitle: 'Путь к себе начинается с возможности лучше узнать себя',
     heroLead: 'Бесплатная диагностика для детей и подростков 7–18 лет и их родителей. Ребёнок и родитель отвечают отдельно, а семья получает персональный отчёт и план на ближайший месяц.',
     start: 'Пройти бесплатную диагностику', haveAccount: 'Я уже начинал(а) — войти',
@@ -46,7 +47,8 @@ window.I18N = {
     notFound: 'Страница не найдена', toHome: 'На главную', footer: 'Образовательная диагностика. Не является медицинским или психологическим заключением.',
   },
   kk: {
-    brand: 'Өзіңе жол', project: 'Жасампаздар буыны',
+    brand: 'Өзіңе жол', project: 'ÖRLE',
+    metaDesc: '7–18 жастағы балалар мен олардың ата-аналарына арналған қызығушылықтар мен күшті жақтардың тегін диагностикасы.',
     heroTitle: 'Өзіңе жол өзіңді жақсырақ тану мүмкіндігінен басталады',
     heroLead: '7–18 жастағы балалар мен жасөспірімдерге және олардың ата-аналарына арналған тегін диагностика. Бала мен ата-ана бөлек жауап береді, ал отбасы жеке есеп пен жақын айға жоспар алады.',
     start: 'Тегін диагностикадан өту', haveAccount: 'Мен бастағанмын — кіру',
@@ -91,7 +93,8 @@ window.I18N = {
     notFound: 'Бет табылмады', toHome: 'Басты бетке', footer: 'Білім беру диагностикасы. Медициналық не психологиялық қорытынды болып табылмайды.',
   },
   en: {
-    brand: 'Path to Yourself', project: 'Generation of Creators',
+    brand: 'Path to Yourself', project: 'ÖRLE',
+    metaDesc: 'A free assessment of interests and strengths for children aged 7–18 and their parents.',
     heroTitle: 'The path to yourself starts with a chance to know yourself better',
     heroLead: 'A free self-discovery tool for children and teens aged 7–18 and their parents. Child and parent answer separately, and the family gets a personal report and a plan for the month ahead.',
     start: 'Take the free assessment', haveAccount: 'I have already started — sign in',
@@ -130,7 +133,7 @@ window.I18N = {
     reportTitle: '"Path to Yourself" personal report', reportFor: 'For the family', print: 'Download PDF', printHint: 'A print window will open — choose "Save as PDF".',
     reviewed: 'Report reviewed by a specialist', autoGen: 'Report generated automatically using the approved method',
     talkTitle: 'Questions to talk about', pillarsList: 'Strengths', reflectList: 'To reflect on',
-    clubTitle: 'Would you like to continue this path together?', clubText: 'The "World of ÖRLE" family game is a 30-day adventure (in Russian): exploring interests, building skills and joint missions for children and parents. The first 3 days are free. Family subscription: 5,900 ₸ a month or 59,000 ₸ a year. The report above is fully yours and does not depend on a subscription.', clubBtn: 'Open the game', clubSoon: 'The club page is coming soon.',
+    clubTitle: 'Would you like to continue this path together?', clubText: 'The "World of ÖRLE" family game is a 30-day adventure: exploring interests, building skills and joint missions for children and parents. The first 3 days are free. Family subscription: 5,900 ₸ a month or 59,000 ₸ a year. The report above is fully yours and does not depend on a subscription.', clubBtn: 'Open the game', clubSoon: 'The club page is coming soon.',
     shareDiag: 'Share the assessment with friends', notReady: 'The report is not ready yet', childPending: 'Your child has not finished their questionnaire yet.', parentPending: 'You have not finished your questionnaire yet.',
     privacyTitle: 'How we protect data', adminTitle: 'Administration', adminPass: 'Admin password',
     notFound: 'Page not found', toHome: 'Go to home page', footer: 'An educational assessment. Not a medical or psychological evaluation.',

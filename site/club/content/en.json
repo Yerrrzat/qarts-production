@@ -1,0 +1,42 @@
+{
+ "parentNotes": [
+  {
+   "title": "You are a partner, not an inspector",
+   "text": "Tasks are not checked or graded. Your role is to be curious, ask questions and do the family tasks together. If a day is missed, nothing is lost: you can come back to the game at any time."
+  },
+  {
+   "title": "What is private stays private",
+   "text": "Texts, decisions, the diary and mood notes of children aged 11–18 are visible only to them. You see progress and a report on which strengths came through in the game. The child can choose to show you the rest."
+  },
+  {
+   "title": "The game is safe",
+   "text": "Children do not message each other and do not see each other’s work. There are no rankings or comparisons. Drawings and photos from missions stay on the child’s device."
+  },
+  {
+   "title": "How to help if your child doesn’t feel like it",
+   "text": "Don’t insist. Offer to do the task together or pick another time. Some days are for rest and observation, and that is part of the journey too."
+  }
+ ],
+ "library": [
+  {
+   "title": "How to talk with your child about interests",
+   "kind": "For parents",
+   "text": "Ask “What do you like about it?” instead of “Why do you need this?” Interest grows where it is noticed."
+  },
+  {
+   "title": "It’s fine to try something new and drop it",
+   "kind": "For children and parents",
+   "text": "Trying something and realising “this isn’t for me” is a result too. It narrows the search."
+  },
+  {
+   "title": "A mini job trial at home",
+   "kind": "11–18",
+   "text": "Choose a profession and live one of its “working hours”: a blogger films a clip, a cook plans a menu, a designer makes a poster for a family dinner."
+  },
+  {
+   "title": "A family council in 15 minutes",
+   "kind": "For parents",
+   "text": "A three-point agenda, a different host each time, decisions written down. It works better than long conversations."
+  }
+ ]
+}
