@@ -79,7 +79,7 @@
     text: ({ dlg }) => [Title(dlg.t, dlg.s), btn(tr('Понятно'), G.close, 't')]
   };
   U.dialogs = ({ V, phone, s, dlg }) => { const ref = R.useRef(null), prev = R.useRef(null); R.useEffect(() => { if (!dlg) return; prev.current = document.activeElement; const e = ref.current; if (e) e.focus(); const f = (x) => { if (x.key === 'Escape') G.close(); }; addEventListener('keydown', f); return () => { removeEventListener('keydown', f); if (prev.current && prev.current.isConnected && prev.current.focus) prev.current.focus(); }; }, [dlg && dlg.id]); if (!dlg || !DLG[dlg.k]) return null; const w = phone ? 366 : dlg.w || 560, mh = (innerHeight - 24) / s;
-    return h('div', { className: 'veil', onPointerDown: (e) => { if (e.target === e.currentTarget) G.close(); } }, h('div', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': 'dlgt', className: 'dlg', key: dlg.id, style: { width: w, maxHeight: mh, zoom: s } }, h('button', { type: 'button', className: 'x', 'aria-label': tr('Закрыть'), onClick: G.close }, '×'), h(Dlg, { V, dlg, k: dlg.k }))); };
+    return h('div', { className: 'veil', onPointerDown: (e) => { if (e.target === e.currentTarget) G.close(); } }, h('div', { ref, tabIndex: -1, role: 'dialog', 'aria-modal': true, 'aria-labelledby': 'dlgt', className: 'dlg k-' + dlg.k, key: dlg.id, style: { width: w, maxHeight: mh, zoom: s } }, h('button', { type: 'button', className: 'x', 'aria-label': tr('Закрыть'), onClick: G.close }, '×'), h(Dlg, { V, dlg, k: dlg.k }))); };
   function Dlg(p) { return h(R.Fragment, null, ...[].concat(DLG[p.k](p)).filter(Boolean)); }
   window.OrleUIKit = { DLG, btn, Seg, Tg, Title, Live, F9, F8 };
 })();
