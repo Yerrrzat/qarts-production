@@ -11,6 +11,7 @@ button,input,textarea,select{font-family:inherit;color:inherit}button{touch-acti
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid #E7B64E;outline-offset:3px}
 .stage button:not(:disabled),.stage a{transition:filter .15s,scale .12s}.stage button:hover,.stage a:hover{filter:brightness(1.05)}.stage button:active,.stage a:active{scale:.97}
 .app{position:fixed;inset:0}.back{position:absolute;inset:-40px;background:#173F50 url(../a/b_map.webp) center/cover;filter:blur(16px) brightness(.72)}
+.sides{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .wrap{position:absolute;inset:0;overscroll-behavior:none}.hold{position:relative;overflow:hidden}.stage{position:absolute;left:0;top:0;transform-origin:0 0}
 .navlayer{position:fixed;left:50%;bottom:0;height:0;transform-origin:50% 100%}
 .home{position:absolute;left:18px;top:18px;z-index:3;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:3px solid #E7B64E;background:#173F50;cursor:pointer;transform-origin:0 0;padding:0}

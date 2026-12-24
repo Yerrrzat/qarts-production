@@ -36,6 +36,20 @@
     if (L.phone && route !== 'admin') { L.w = 390; L.s = Math.max(Math.min(W / 390, H / 734), Math.min(W / 390, 1) * .88); const av = H / L.s; L.h = SC[ROUTES[route][1]].full ? 844 : Math.max(734, Math.min(av, 932)); L.d = Math.max(0, 844 - L.h); L.av = av; }
     else { L.w = 1440; L.h = 810; L.d = 0; L.s = route === 'admin' ? Math.max(wide, .62) : Math.max(wide, .4); L.av = H / L.s; }
   }
+  /* ---------- фон во весь экран ----------
+     Сцена 16:9. Если окно другой формы, поля по краям продолжают фон сцены его зеркальным отражением: шва не видно, а острова на карте не сдвигаются. */
+  let sideOb = null;
+  function sides(box, layer, W, H) {
+    if (sideOb) sideOb.disconnect(); if (!layer) return; layer.textContent = ''; if (box) box.parentNode.style.overflow = ''; const st = box && box.firstElementChild, gx = Math.ceil((L.vw - W) / 2), gy = Math.ceil((L.vh - H) / 2); if (!st || (gx < 1 && gy < 1)) return;
+    const full = (e) => e.tagName === 'HEADER' || (!e.children.length && e.tagName === 'DIV' && /inset: 0|left: 0(px)?;.*right: 0/.test(e.getAttribute('style') || '')), kids = [...st.children], bg = kids.find((e) => e.tagName === 'IMG' && e.style.position === 'absolute' && (e.style.width.includes('%') || parseInt(e.style.width) >= L.w));
+    const cv = kids.find((e) => e.tagName === 'CANVAS' && parseInt(e.style.width) >= L.w);   // сундук рисует фон сам: просто расширяем холст
+    if (cv && !L.phone) { st.style.overflow = box.parentNode.style.overflow = 'visible'; cv.style.left = -gx / L.s + 'px'; cv.style.width = L.w + 2 * gx / L.s + 'px'; cv.style.top = -gy / L.s + 'px'; cv.style.height = L.h + 2 * gy / L.s + 'px'; return; }
+    const make = (x, y) => { const cut = document.createElement('div'), in_ = document.createElement('div'), r = st.cloneNode(false); cut.style.cssText = `position:absolute;overflow:hidden;left:${x < 0 ? 0 : x > 0 ? gx + W - 1 : gx}px;top:${y < 0 ? 0 : y > 0 ? gy + H - 1 : gy}px;width:${x ? gx + 1 : W}px;height:${y ? gy + 1 : H}px`;
+      in_.style.cssText = `position:absolute;transform-origin:0 0;width:${L.w}px;height:${L.h}px;` + (x < 0 ? `left:${gx + 1}px;` : x > 0 ? `left:${W}px;` : 'left:0;') + (y < 0 ? `top:${gy + 1}px;` : y > 0 ? `top:${H}px;` : 'top:0;') + `transform:scale(${x ? -L.s : L.s},${y ? -L.s : L.s})`;
+      kids.forEach((e) => { if (e === bg || full(e)) r.appendChild(e.cloneNode(false)); }); in_.appendChild(r); cut.appendChild(in_); layer.appendChild(cut); };
+    if (gx > 0) { make(-1, 0); make(1, 0); } if (gy > 0) { make(0, -1); make(0, 1); }
+    if (bg) { sideOb = new MutationObserver(() => sides(box, layer, W, H)); sideOb.observe(bg, { attributes: true, attributeFilter: ['src', 'style'] }); }
+  }
   /* ---------- приложение ---------- */
   const NONAV = ['welcome', 'register', 'hero', 'flight', 'meeting', 'reward', 'heroes', 'arlan', 'emotions', 'ages', 'subscription', 'parent', 'admin', 'play', 'growth'];
   const BACK = { growth: 1, heroes: 1, arlan: 1, emotions: 1, ages: 1, subscription: 1 };
@@ -43,7 +57,8 @@
   const libs = {}; function lib(u) { return libs[u] || (libs[u] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
   class Safe extends R.Component { constructor(p) { super(p); this.state = { e: 0 }; } static getDerivedStateFromError() { return { e: 1 }; } componentDidCatch(e) { console.error(e); } render() { return this.state.e ? h('div', { style: { position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: '#173F50' } }, h('button', { className: 'cta', onClick: () => { this.setState({ e: 0 }); G.nav('map'); } }, G.tr('Вернуться на карту'))) : this.props.children; } }
   function App() {
-    const [route, setRoute] = R.useState(() => { const r0 = read(), r = (r0 === 'play' || r0 === 'mission') && G.locked(G.sel()) ? 'map' : r0; const on = G.S().on; if (G.report) return 'growth'; if (G.cloud && !on) return r === 'hero' ? r : 'welcome'; return !on && !['admin'].includes(r) ? (r === 'hero' || r === 'register' ? r : 'welcome') : r && (on || FREE.includes(r)) ? r : on ? 'map' : 'welcome'; }), [, tick] = R.useReducer((x) => x + 1, 0), [ready, setReady] = R.useState(!!window.OrleAvatar), [nb, setNb] = R.useState(null), box = R.useRef(null), wrap = R.useRef(null), [key, setKey] = R.useState(0);
+    const [route, setRoute] = R.useState(() => { const r0 = read(), r = (r0 === 'play' || r0 === 'mission') && G.locked(G.sel()) ? 'map' : r0; const on = G.S().on; if (G.report) return 'growth'; if (G.cloud && !on) return r === 'hero' ? r : 'welcome'; return !on && !['admin'].includes(r) ? (r === 'hero' || r === 'register' ? r : 'welcome') : r && (on || FREE.includes(r)) ? r : on ? 'map' : 'welcome'; }), [, tick] = R.useReducer((x) => x + 1, 0), [ready, setReady] = R.useState(!!window.OrleAvatar), [nb, setNb] = R.useState(null), box = R.useRef(null), wrap = R.useRef(null), [key, setKey] = R.useState(0), sideRef = R.useRef(null);
+    R.useEffect(() => { if (route !== 'admin') sides(box.current, sideRef.current, L.w * L.s, L.h * L.s); else if (sideRef.current) sideRef.current.textContent = ''; });
     navBox = nb; G.setRoute(route); measure(route);
     R.useEffect(() => G.sub(tick), []);
     R.useEffect(() => { let t; const f = () => { clearTimeout(t); t = setTimeout(tick, 60); }; addEventListener('resize', f); const g = () => { const r = read(); if (r && r !== G.route()) go(r, true); }; addEventListener('hashchange', g); return () => { removeEventListener('resize', f); removeEventListener('hashchange', g); }; }, []);
@@ -60,7 +75,7 @@
     const name = ROUTES[route][L.phone && route !== 'admin' ? 1 : 0], C = klass(name), W = L.w * L.s, H = L.h * L.s, V = G.view(), scroll = H > L.vh + 1 || W > L.vw + 1, wait = route === 'hero' && !ready;
     const phone = L.phone && route !== 'admin';
     return h('div', { className: 'app' + (phone ? ' phone' : ''), onClick: click, style: { '--h': L.h + 'px', '--d': L.d + 'px' } },
-      h('div', { className: 'back', 'aria-hidden': true }),
+      h('div', { className: 'back', 'aria-hidden': true }), h('div', { ref: sideRef, className: 'sides', 'aria-hidden': true }),
       h('main', { ref: wrap, className: 'wrap', style: { overflow: scroll ? 'auto' : 'hidden' } }, h('div', { className: 'hold', style: { width: W, height: H, marginTop: Math.max(0, (L.vh - H) / 2), marginLeft: Math.max(0, (L.vw - W) / 2) } }, h('div', { ref: box, className: 'stage', style: { width: L.w, height: L.h, transform: `scale(${L.s})` } }, wait ? h('div', { className: 'load' }, h('img', { src: 'a/c_p_idle.webp', alt: '' }), h('p', null, G.tr('Арлан готовит мастерскую героев…')), h('i', null)) : h(Safe, { key: name + key }, h(C, { name, key: name + key + (route === 'hero' ? G.S().cur : '') })), BACK[route] && !(phone && route === 'heroes') && h('button', { className: 'home', 'data-do': G.S().on ? 'home' : '', onClick: G.S().on ? undefined : () => G.nav('welcome'), 'aria-label': G.tr('На карту') }, h('svg', { viewBox: '0 0 24 24', width: 28, height: 28, 'aria-hidden': true }, h('path', { d: 'M15 5l-7 7 7 7', fill: 'none', stroke: '#fff', strokeWidth: 3.6, strokeLinecap: 'round', strokeLinejoin: 'round' })))))),
       h('div', { className: 'navlayer', ref: setNb, style: { display: phone && !NONAV.includes(route) ? 'block' : 'none', width: 390, transform: `translateX(-50%) scale(${L.s})` } }),
       h(CUSTOM.dialogs, { V, phone, s: phone ? L.s : Math.max(.62, Math.min(1.1, L.s)), dlg: G.dlg() }),

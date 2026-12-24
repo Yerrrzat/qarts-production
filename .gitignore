@@ -4,3 +4,7 @@ backups/
 .env
 qarts-export.json
 *.db
+
+tools/heroes3d/glb/
+tools/heroes3d/png/
+tools/heroes3d/node_modules/
