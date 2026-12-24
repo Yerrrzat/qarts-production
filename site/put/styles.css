@@ -50,6 +50,13 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .langs { display: flex; gap: 2px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
 .langs button { border: 0; background: none; font: 600 13px var(--text); color: var(--ink-soft); padding: 6px 10px; border-radius: 999px; cursor: pointer; }
 .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (max-width: 374px) { /* узкие телефоны: шапка целиком помещается в экран */
+  .top { gap: 8px; padding: 12px 12px; }
+  .brand { font-size: 14px; gap: 6px; }
+  .brand svg { width: 26px; height: auto; }
+  .langs { padding: 2px; }
+  .langs button { font-size: 12px; padding: 6px 7px; }
+}
 
 /* Кнопки и поля */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 0; cursor: pointer;
