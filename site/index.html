@@ -307,7 +307,7 @@ footer img { height: 34px; width: auto; }
 .has-img { position: relative; border-style: solid; padding: 0; overflow: hidden; }
 .has-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
 .media.has-img .in { position: relative; color: #fff; font-weight: 600; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
-.slide-media.has-img { min-height: 220px; }
+.slide-media.has-img { min-height: 220px; border: 0; }
 
 /* Кнопка-карточка «смотреть отрывок» */
 button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; }
@@ -477,16 +477,16 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
           <div class="slide-media has-img"><img src="img/teaser-poster.jpg" alt="Кадр из сериала «Тоғыз тағдыр»"></div>
           <div class="slide-text"><span class="tag" style="background:#fff">Киношкола</span><h3>Наши ученики снимаются в настоящем кино</h3><p>Сериалы на YouTube и полный метр</p><span class="go">Смотреть кейсы →</span></div>
         </a>
-        <a class="slide c-qpro" href="#qpro">
-          <div class="slide-media"><span class="ph">Фото артиста</span></div>
-          <div class="slide-text"><span class="tag" style="background:#fff">Q-pro Studio</span><h3>Имя артиста — новый трек</h3><p>Инициалы · клип снят на Q-pro Studio</p><span class="go">Слушать →</span></div>
+        <a class="slide c-qpro watch" href="#qpro" data-video="img/video/nurzhan-clip.mp4" data-title="NURZHAN — Paradise">
+          <div class="slide-media has-img"><img src="img/video/nurzhan-clip.jpg" alt="Кадр из клипа NURZHAN — Paradise" loading="lazy"></div>
+          <div class="slide-text"><span class="tag" style="background:#fff">Q-pro Studio</span><h3>NURZHAN — Paradise</h3><p>Клип снят на Q-pro Studio</p><span class="go">Смотреть клип →</span></div>
         </a>
         <a class="slide c-qpro" href="#qpro">
-          <div class="slide-media"><span class="ph">Фото студии</span></div>
+          <div class="slide-media has-img"><img src="img/bts/bts-10.jpg" alt="Оператор за камерой на съёмках" loading="lazy"></div>
           <div class="slide-text"><span class="tag" style="background:#fff">Q-pro Studio</span><h3>Свой трек с клипом от 350 000 ₸</h3><p>Запись, клип и релиз на всех площадках</p><span class="go">Выбрать пакет →</span></div>
         </a>
         <a class="slide c-orle" href="#orle">
-          <div class="slide-media"><span class="ph">Фото с занятий</span></div>
+          <div class="slide-media has-img"><img src="img/orle-heroes.webp" alt="Герои игры ÖRLE" loading="lazy"></div>
           <div class="slide-text"><span class="tag" style="background:#fff">ÖRLE</span><h3>Академия юных лидеров</h3><p>Для школьников 5–11 классов</p><span class="go">Подробнее →</span></div>
         </a>
       </div>
@@ -998,7 +998,8 @@ button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; 
     var screen = box.querySelector(".player-screen");
     function close() { screen.innerHTML = ""; box.hidden = true; }
     document.querySelectorAll(".watch").forEach(function (b) {
-      b.addEventListener("click", function () {
+      b.addEventListener("click", function (e) {
+        if (b.tagName === "A") e.preventDefault();
         var src = b.getAttribute("data-video") || "";
         document.getElementById("player-title").textContent = b.getAttribute("data-title") || "Отрывок";
         var yt = src.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
