@@ -14,7 +14,7 @@ html.questing #app { height: 100vh; height: 100dvh; outline: none; }
 @keyframes q-bob { 50% { transform: translateY(-8px); } }
 .quest .hud { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 10px; align-items: flex-start; pointer-events: none; }
 .quest .hud-l { background: rgba(255,255,255,.92); border-radius: 16px; padding: 7px 12px; flex: 1; min-width: 0; }
-.quest .hud-l b { display: block; font: 700 14px 'Unbounded', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quest .hud-l b { display: block; font: 700 14px 'Montserrat', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .quest .hud-l span { font-size: 12px; color: var(--soft); }
 .quest .dots { display: none; }
 .quest .voice { pointer-events: auto; border: 0; background: rgba(255,255,255,.92); border-radius: 14px; width: 42px; height: 42px; font-size: 18px; }
@@ -63,7 +63,7 @@ html.questing #app { height: 100vh; height: 100dvh; outline: none; }
 .quest .eagle-say { position: relative; background: linear-gradient(transparent, rgba(10,16,30,.85) 28%); color: #fff; padding: 80px 20px calc(24px + env(safe-area-inset-bottom)); max-width: 640px; width: 100%; margin: 0 auto; }
 .quest .eagle-say .eyebrow { color: #FFD9A8; }
 .quest .eagle-say .go { width: 100%; }
-.quest .eagle-msg { font: 700 19px/1.35 'Unbounded', 'Golos', sans-serif; margin: 0 0 16px; animation: q-up .5s .2s both; }
+.quest .eagle-msg { font: 700 19px/1.35 'Montserrat', 'Golos', sans-serif; margin: 0 0 16px; animation: q-up .5s .2s both; }
 .quest .feathers i { position: absolute; top: -20px; left: calc(var(--k) * 10% + 2%); width: 10px; height: 22px; border-radius: 10px 10px 2px 2px; background: hsl(calc(20 + var(--k) * 8), 90%, 60%); z-index: 2; animation: q-fall 2.4s calc(var(--k) * .12s) ease-in forwards; }
 @keyframes q-fadein { from { opacity: 0; } }
 @keyframes q-fadeout { to { opacity: 0; } }

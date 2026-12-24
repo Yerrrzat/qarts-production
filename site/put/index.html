@@ -10,7 +10,7 @@
   /* Адрес подсайта: /put на сайте, другой префикс в превью. Всё грузится от него — так работают и прямые ссылки (/put/c/…). */
   window.PKS_BASE = (location.pathname.match(/^(.*?\/put)(\/|$)/) || [, '/put'])[1];
   window.PKS_SITE = window.PKS_BASE.replace(/\/put$/, '') + '/';
-  document.write('<link rel="preload" href="' + PKS_BASE + '/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="' + PKS_BASE + '/styles.css">');
+  document.write('<link rel="preload" href="' + PKS_BASE + '/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="' + PKS_BASE + '/styles.css">');
 </script>
 </head>
 <body>
