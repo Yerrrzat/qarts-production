@@ -306,6 +306,7 @@ function clubDaysState_(p, st, subv) {
 function clubAdmin_(method, path, body, ok, bad) {
   var m, now = pksNow_();
   if (method === 'GET' && path === '/api/club/admin/finance') return ok(clubFinance_());
+  if (method === 'GET' && path === '/api/club/admin/report') { pksAudit_('admin', 'club_report'); return ok(clubReport_()); }
   if (method === 'GET' && path === '/api/club/admin/families') {
     var fams = pksAll_('families'), kids = pksAll_('children');
     return ok(fams.map(function (f) {
@@ -419,6 +420,18 @@ function clubAdmin_(method, path, body, ok, bad) {
 }
 
 /* Финансы: продажи, поступления, возвраты, комиссии, обязательства по будущему доступу и выручка по периодам обслуживания. */
+/* отчёт для таблиц: без имён, почты, номеров семей и личных ответов. Разделитель «;» понимает русский Excel, время — Казахстан (UTC+5) */
+function clubCsv_(rows) {
+  return rows.map(function (r) { return r.map(function (v) { var s = String(v == null ? '' : v); if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[";\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';'); }).join('\r\n');
+}
+function clubReport_() {
+  var day = function (iso) { return iso ? new Date(new Date(iso).getTime() + 5 * 36e5).toISOString().slice(0, 10).split('-').reverse().join('.') : ''; };
+  var game = pksAll_('children').map(function (c) { var s = orleSum_(c.id); return [c.age_group, s.done, day(s.at), clubActiveSub_(c.family_id) ? 'да' : 'нет']; })
+    .sort(function (a, b) { return ORLE_AGES.indexOf(a[0]) - ORLE_AGES.indexOf(b[0]) || b[1] - a[1]; });
+  var KIND = { sub_month: 'месяц', sub_year: 'год', event: 'мероприятие', refund: 'возврат' }, STATUS = { paid: 'оплачено', failed: 'не прошла', refunded: 'возврат' };
+  var pay = pksAll_('club_pay').slice().sort(function (a, b) { return a.id - b.id; }).map(function (p) { return [p.id, day(p.created_at), KIND[p.kind] || p.kind, (p.kind === 'refund' ? -1 : 1) * (Number(p.amount) || 0), Number(p.fee) || 0, STATUS[p.status] || p.status, p.method, p.refund_of || '']; });
+  return { game: clubCsv_([['Возраст', 'Пройдено дней', 'Последняя игра', 'Подписка действует']].concat(game)), pay: clubCsv_([['№ оплаты', 'Дата', 'Тариф', 'Сумма, ₸', 'Комиссия, ₸', 'Статус', 'Способ', 'Возврат по оплате №']].concat(pay)) };
+}
 function clubFinance_() {
   var pays = pksAll_('club_pay'), subs = pksAll_('club_subs'), now = new Date(), nowIso = now.toISOString();
   var sum = function (arr) { return arr.reduce(function (a, x) { return a + (Number(x.amount) || 0); }, 0); };

@@ -44,6 +44,13 @@ test('игра ÖRLE', async () => {
   r = await kid('PUT', A, { s: state(20, { badges: { maker: 1 } }), base: 1 }); assert.equal(r.data.rev, 2); assert.equal(r.data.access.active, true);
   assert.deepEqual((await admin('GET', '/api/club/admin/orle')).data[0].prizes, ['Скидка 10%', 'Мастер-класс']);
 
+  assert.equal((await p('GET', '/api/club/admin/report')).status, 401);   // отчёт — только администратору и без личных данных
+  await admin('POST', '/api/club/admin/pay', { family_id: 2, kind: 'sub_year', amount: 59000, fee: 100, ref: 'K-2', method: '=1;"x' }); await admin('POST', '/api/club/admin/refund/2', { amount: 9000 });
+  const rep = (await admin('GET', '/api/club/admin/report')).data, game = rep.game.split('\r\n'), pay = rep.pay.split('\r\n');
+  assert.match(game[1], /^7-10;20;\d\d\.\d\d\.\d{4};да$/); assert.match(game[2], /^11-14;1;.+;да$/); assert.equal(game.length, 3);
+  assert.match(pay[1], /^1;[\d.]+;месяц;5900;0;оплачено;kaspi;$/); assert.ok(pay[2].endsWith(`;год;59000;100;оплачено;"'=1;""x";`)); assert.match(pay[3], /;возврат;-9000;0;возврат;.*;2$/);
+  for (const x of ['Алия', 'Искра', 'a@t.kz', 'K-1', a.token, 'секрет']) assert.ok(!(rep.game + rep.pay).includes(x));
+
   store.all('club_subs').forEach(s => store.update('club_subs', s, { ends_at: '2020-01-01T00:00:00.000Z' }));   // подписка кончилась
   assert.equal((await kid('PUT', A, { s: state(20), base: 2 })).status, 200); assert.equal((await kid('PUT', A, { s: state(21), base: 3 })).status, 402);
 

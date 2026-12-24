@@ -198,8 +198,13 @@
       return mount(h('div', { class: 'wrap narrow' }, h('h2', {}, 'Администратор «Мир ÖRLE»'), h('form', { class: 'form', onsubmit: async e => { e.preventDefault(); try { await api('POST', '/api/admin/login', { password: pw.value }); render(); } catch (x) { err.textContent = terr(x.message); } } }, h('label', {}, 'Пароль', pw), err, h('button', { class: 'btn' }, 'Войти'))));
     }
     const tabs = [['finance', 'Финансы'], ['calc', 'Калькулятор'], ['families', 'Семьи и подписки'], ['payments', 'Платежи'], ['events', 'Мероприятия'], ['expenses', 'Расходы'], ['activity', 'Активность'], ['settings', 'Настройки']];
+    const save = (key, name) => h('button', { class: 'btn small', onclick: async e => {
+      const r = await busy(e.target, () => api('GET', '/api/club/admin/report')), u = URL.createObjectURL(new Blob(['\ufeff' + r[key]], { type: 'text/csv;charset=utf-8' })), a = h('a', { href: u, download: `orle-${name}-${new Date().toLocaleDateString('sv')}.csv` });
+      a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+    } }, key === 'game' ? 'Игра' : 'Оплаты');
+    const files = h('div', { class: 'tile', hidden: true }, h('p', { class: 'small muted' }, 'Файлы откроются в Excel и Google Таблицах. Имён, почты и личных ответов в них нет.'), h('div', { class: 'row' }, save('game', 'igra'), save('pay', 'oplaty')));
     const body = h('div', { class: 'tabbody' });
-    mount(h('div', { class: 'wrap wide admin' }, h('div', { class: 'cab-head' }, h('h2', {}, '«Мир ÖRLE» · администрирование'), h('button', { class: 'linkbtn', onclick: async () => { await api('POST', '/api/admin/logout'); TOK.set('pka', null); render(); } }, 'Выйти')),
+    mount(h('div', { class: 'wrap wide admin' }, h('div', { class: 'cab-head' }, h('h2', {}, '«Мир ÖRLE» · администрирование'), h('button', { class: 'btn small ghost', 'aria-expanded': 'false', onclick: e => { files.hidden = !files.hidden; e.target.setAttribute('aria-expanded', String(!files.hidden)); } }, 'Скачать отчёт'), h('button', { class: 'linkbtn', onclick: async () => { await api('POST', '/api/admin/logout'); TOK.set('pka', null); render(); } }, 'Выйти')), files,
       h('nav', { class: 'tabs' }, tabs.map(([k, l]) => h('a', { href: '/admin/' + k, 'data-link': true, class: k === tab ? 'on' : '' }, l))), body));
     try { body.append(...[].concat(await ({ finance: aFinance, calc: aCalc, families: aFamilies, payments: aPayments, events: aEvents, expenses: aExpenses, activity: aActivity, settings: aSettings }[tab] || aFinance)())); }
     catch (e) { if (e.status === 401) { TOK.set('pka', null); return render(); } throw e; }
