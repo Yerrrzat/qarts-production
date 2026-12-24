@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÖRLE — семейная игра</title>
+<meta name="description" content="ÖRLE — семейная игра для детей 7–18 лет: 30 дней приключений для каждого возраста.">
+<meta name="theme-color" content="#173F50">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preload" href="f/n-c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>
+/* Чья игра: ?c=<ссылка ребёнка> или ?p=<номер ребёнка> для отчёта родителю. Ссылку сразу убираем из адреса и помним на этом устройстве */
+(function () {
+  var q = new URLSearchParams(location.search), c = q.get('c'), p = q.get('p'), local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if (c && /^[\w-]+$/.test(c)) { try { localStorage.setItem('orle-c', c); } catch (e) {} history.replaceState(null, '', location.pathname + location.hash); }
+  else if (p) { window.ORLE_WHO = { p: parseInt(p, 10) || 0 }; return; }
+  else try { c = localStorage.getItem('orle-c'); } catch (e) {}
+  if (c && !(local && q.has('dev'))) window.ORLE_WHO = { c: c }; else if (!local) location.replace('../club/');
+})();
+</script>
+<div id="boot" class="load"><img src="a/i_logo.webp" alt="ÖRLE"><p>Арлан уже летит…</p><i></i></div>
+<div id="app"></div>
+<script src="js/react.production.min.js"></script>
+<script src="js/react-dom.production.min.js"></script>
+<script src="js/animkit.js"></script>
+<script src="js/relief.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/campkit.js"></script>
+<script src="js/camp7.js"></script>
+<script src="js/camp11.js"></script>
+<script src="js/camp15.js"></script>
+<script src="js/kk.js"></script>
+<script src="js/game.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/play.js"></script>
+<script src="js/growth.js"></script>
+<script src="js/admin.js"></script>
+<script>OrleStart();</script>
+</body>
+</html>

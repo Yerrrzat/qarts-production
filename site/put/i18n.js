@@ -1,7 +1,7 @@
 // Тексты интерфейса. RU — основной; KK и EN — черновик перевода на проверку.
 window.I18N = {
   ru: {
-    brand: 'Путь к себе', project: 'Поколение созидателей',
+    brand: 'Путь к себе', project: 'ÖRLE',
     heroTitle: 'Путь к себе начинается с возможности лучше узнать себя',
     heroLead: 'Бесплатная диагностика для детей и подростков 7–18 лет и их родителей. Ребёнок и родитель отвечают отдельно, а семья получает персональный отчёт и план на ближайший месяц.',
     start: 'Пройти бесплатную диагностику', haveAccount: 'Я уже начинал(а) — войти',
@@ -40,7 +40,7 @@ window.I18N = {
     reportTitle: 'Персональный отчёт «Путь к себе»', reportFor: 'Для семьи', print: 'Скачать PDF', printHint: 'Откроется окно печати — выберите «Сохранить как PDF».',
     reviewed: 'Отчёт проверен специалистом', autoGen: 'Отчёт сформирован автоматически по утверждённой методике',
     talkTitle: 'Вопросы для разговора', pillarsList: 'Опоры', reflectList: 'Над чем подумать',
-    clubTitle: 'Хотите продолжить этот путь вместе?', clubText: 'Семейный клуб «Поколение созидателей» — это игровые миссии, исследование интересов, развитие навыков и совместные проекты для детей и родителей. Подписка на семью — 5 900 ₸ в месяц или 59 000 ₸ в год. Отчёт выше полностью ваш и не зависит от подписки.', clubBtn: 'Узнать о клубе', clubSoon: 'Страница клуба скоро откроется.',
+    clubTitle: 'Хотите продолжить этот путь вместе?', clubText: 'Семейная игра «Мир ÖRLE» — 30 дней приключений: исследование интересов, развитие навыков и совместные миссии для детей и родителей. Первые 3 дня бесплатно. Подписка на семью — 5 900 ₸ в месяц или 59 000 ₸ в год. Отчёт выше полностью ваш и не зависит от подписки.', clubBtn: 'Открыть игру', clubSoon: 'Страница клуба скоро откроется.',
     shareDiag: 'Поделиться диагностикой с друзьями', notReady: 'Отчёт ещё не готов', childPending: 'Ребёнок ещё не завершил анкету.', parentPending: 'Вы ещё не завершили свою анкету.',
     privacyTitle: 'Как мы защищаем данные', adminTitle: 'Администрирование', adminPass: 'Пароль администратора',
     notFound: 'Страница не найдена', toHome: 'На главную', footer: 'Образовательная диагностика. Не является медицинским или психологическим заключением.',
@@ -85,7 +85,7 @@ window.I18N = {
     reportTitle: '«Өзіңе жол» жеке есебі', reportFor: 'Отбасы үшін', print: 'PDF жүктеу', printHint: 'Басып шығару терезесі ашылады — «PDF ретінде сақтау» таңдаңыз.',
     reviewed: 'Есепті маман тексерді', autoGen: 'Есеп бекітілген әдістеме бойынша автоматты түрде жасалды',
     talkTitle: 'Әңгімеге арналған сұрақтар', pillarsList: 'Тіректер', reflectList: 'Не туралы ойлану керек',
-    clubTitle: 'Бұл жолды бірге жалғастырғыңыз келе ме?', clubText: '«Жасампаздар буыны» отбасылық клубы — балалар мен ата-аналарға арналған ойын миссиялары, қызығушылықтарды зерттеу, дағдыларды дамыту және бірлескен жобалар. Отбасылық жазылым — айына 5 900 ₸ немесе жылына 59 000 ₸. Жоғарыдағы есеп толығымен сіздікі және жазылымға тәуелді емес.', clubBtn: 'Клуб туралы білу', clubSoon: 'Клуб беті жақында ашылады.',
+    clubTitle: 'Бұл жолды бірге жалғастырғыңыз келе ме?', clubText: '«ÖRLE әлемі» отбасылық ойыны — 30 күндік шытырман оқиға: балалар мен ата-аналарға арналған миссиялар, қызығушылықтарды зерттеу және дағдыларды дамыту. Алғашқы 3 күн тегін. Отбасылық жазылым — айына 5 900 ₸ немесе жылына 59 000 ₸. Жоғарыдағы есеп толығымен сіздікі және жазылымға тәуелді емес.', clubBtn: 'Ойынды ашу', clubSoon: 'Клуб беті жақында ашылады.',
     shareDiag: 'Диагностиканы достарыңызбен бөлісу', notReady: 'Есеп әлі дайын емес', childPending: 'Бала сауалнамасын әлі аяқтаған жоқ.', parentPending: 'Сіз өз сауалнамаңызды әлі аяқтаған жоқсыз.',
     privacyTitle: 'Деректерді қалай қорғаймыз', adminTitle: 'Әкімшілік', adminPass: 'Әкімші құпиясөзі',
     notFound: 'Бет табылмады', toHome: 'Басты бетке', footer: 'Білім беру диагностикасы. Медициналық не психологиялық қорытынды болып табылмайды.',
@@ -130,7 +130,7 @@ window.I18N = {
     reportTitle: '"Path to Yourself" personal report', reportFor: 'For the family', print: 'Download PDF', printHint: 'A print window will open — choose "Save as PDF".',
     reviewed: 'Report reviewed by a specialist', autoGen: 'Report generated automatically using the approved method',
     talkTitle: 'Questions to talk about', pillarsList: 'Strengths', reflectList: 'To reflect on',
-    clubTitle: 'Would you like to continue this path together?', clubText: 'The "Generation of Creators" family club offers game missions, exploring interests, building skills and joint projects for children and parents. Family subscription: 5,900 ₸ a month or 59,000 ₸ a year. The report above is fully yours and does not depend on a subscription.', clubBtn: 'Learn about the club', clubSoon: 'The club page is coming soon.',
+    clubTitle: 'Would you like to continue this path together?', clubText: 'The "World of ÖRLE" family game is a 30-day adventure (in Russian): exploring interests, building skills and joint missions for children and parents. The first 3 days are free. Family subscription: 5,900 ₸ a month or 59,000 ₸ a year. The report above is fully yours and does not depend on a subscription.', clubBtn: 'Open the game', clubSoon: 'The club page is coming soon.',
     shareDiag: 'Share the assessment with friends', notReady: 'The report is not ready yet', childPending: 'Your child has not finished their questionnaire yet.', parentPending: 'You have not finished your questionnaire yet.',
     privacyTitle: 'How we protect data', adminTitle: 'Administration', adminPass: 'Admin password',
     notFound: 'Page not found', toHome: 'Go to home page', footer: 'An educational assessment. Not a medical or psychological evaluation.',

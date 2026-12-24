@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Поколение созидателей — семейный игровой клуб</title>
-<meta name="description" content="Семейный игровой клуб для детей 7–18 лет и их родителей: герой, карта территорий, личные, командные и семейные миссии.">
+<title>Мир ÖRLE — семейная игра</title>
+<meta name="description" content="Семейная игра для детей 7–18 лет: 30 дней приключений с орлом Арланом, свой герой и семейные миссии.">
+<link rel="icon" href="/img/favicon.png">
 <meta name="theme-color" content="#17324D">
 <script>
   /* Адрес подсайта: /club на сайте, другой префикс в превью */
@@ -18,13 +19,13 @@
   <a class="back-main" href="/#orle" title="ÖRLE — Q-arts Production">← ÖRLE</a>
   <a class="brand" href="/club/" data-link>
     <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#17324D"/><path d="M17 6l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#F2B33D"/></svg>
-    <span>Поколение созидателей</span>
+    <span>Мир ÖRLE</span>
   </a>
 </header>
 <main id="app" tabindex="-1"></main>
 <script>
   var demo = /claudeusercontent|claude\.(ai|site)|^$/i.test(location.hostname); /* демо только в превью */
-  [CLUB_SITE + 'put/config.js'].concat(demo ? [CLUB_SITE + 'put/demo/demo-bundle.js'] : [], [CLUB_BASE + '/art.js', CLUB_BASE + '/club.js']).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
+  [CLUB_SITE + 'put/config.js'].concat(demo ? [CLUB_SITE + 'put/demo/demo-bundle.js'] : [], [CLUB_BASE + '/club.js']).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
   document.querySelector('.back-main').href = CLUB_SITE + '#orle';
   document.querySelector('.brand').href = CLUB_BASE + '/';
 </script>

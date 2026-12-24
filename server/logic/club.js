@@ -1,6 +1,7 @@
 'use strict';
 /* ============================================================
-   «ПОКОЛЕНИЕ СОЗИДАТЕЛЕЙ»: семейный игровой клуб, правила и маршруты.
+   Игра «Мир ÖRLE» и кабинет семьи: подписка, афиша, правила и маршруты.
+   Маршруты /day, /hero, /team, /project остались от прежнего клуба, сайт ими не пользуется.
    Перенесено из gas/pks_server_club.gs без изменения правил.
    ============================================================ */
 const store = require('../store');
@@ -25,7 +26,7 @@ var CLUB_TERR = [['island', 1], ['garden', 8], ['city', 15], ['familylab', 22]];
 
 function clubSettings_() {
   var s = pksBlobGet_('club:settings') || {};
-  return { freeDays: s.freeDays == null ? 7 : Number(s.freeDays), extraChildPrice: s.extraChildPrice == null ? null : Number(s.extraChildPrice), supportWhatsapp: s.supportWhatsapp || '+77773446050', kaspiNote: s.kaspiNote || '' };
+  return { freeDays: s.freeDays == null ? 3 : Number(s.freeDays), extraChildPrice: s.extraChildPrice == null ? null : Number(s.extraChildPrice), supportWhatsapp: s.supportWhatsapp || '+77773446050', kaspiNote: s.kaspiNote || '' };
 }
 function clubLevel_(xp) { var l = 1; for (var i = 0; i < CLUB_LEVELS.length; i++) if (xp >= CLUB_LEVELS[i]) l = i + 1; return { level: l, xp: xp, next: CLUB_LEVELS[l] == null ? null : CLUB_LEVELS[l] }; }
 function clubProg_(cid) { return pksBlobGet_('prog:' + cid) || { days: {}, art: {} }; }
@@ -59,6 +60,47 @@ function clubHasContacts_(t) {
   var s = String(t || '');
   return /(\+?\d[\d\s\-()]{7,}\d)|(@\w{2,})|(https?:\/\/|www\.)|(\b[\w.-]+@[\w-]+\.\w{2,})|(\b[\w-]+\.(kz|ru|com|net|org|me|io)\b)|(t\.me|wa\.me|instagram|whatsapp|телеграм|инстаграм|ватсап|tiktok|тикток)/i.test(s);
 }
+/* ---------- игра «Мир ÖRLE» (site/orle) ----------
+   Состояние игры ребёнка лежит в orle:<id>, краткая сводка для кабинета и админки — в orlesum:<id>. */
+var ORLE_MAX = 300000, ORLE_AGES = ['7-10', '11-14', '15-18'];
+function orleSum_(cid) { var s = pksBlobGet_('orlesum:' + cid) || {}; return { done: s.done || 0, maker: !!s.maker, at: s.at || null }; }
+function orleGift_(fid) {   // подарок: подписка действует и семья с нами не меньше 90 дней
+  if (!clubActiveSub_(fid)) return false;
+  var first = pksAll_('club_subs').reduce(function (a, s) { return s.family_id === fid && s.status !== 'requested' && s.starts_at && (!a || s.starts_at < a) ? s.starts_at : a; }, null);
+  return !!first && clubDayAddDays_(first, 90) <= pksNow_();
+}
+function orlePrizes_(sum, fid) { var o = []; if (sum.done >= 20) o.push('Скидка 10%'); if (sum.maker) o.push('Мастер-класс'); if (orleGift_(fid)) o.push('Подарок за 3 месяца'); return o; }
+function orleAccess_(c) { return { free: clubSettings_().freeDays, active: !!clubActiveSub_(c.family_id), gift: orleGift_(c.family_id) }; }
+function orleView_(c) {
+  var b = pksBlobGet_('orle:' + c.id) || {};
+  return { name: c.display_name, age: Math.max(0, ORLE_AGES.indexOf(c.age_group)), rev: b.rev || 0, s: b.s || null, access: orleAccess_(c) };
+}
+function orleSave_(c, body, bad, ok) {
+  var s = body.s, S, prev = pksBlobGet_('orle:' + c.id) || {}, sum = orleSum_(c.id), acc = orleAccess_(c);
+  if (typeof s !== 'string') return bad(400, 'state');
+  if (s.length > ORLE_MAX) return bad(400, 'too_long');
+  try { S = JSON.parse(s); } catch (e) { return bad(400, 'state'); }
+  var k = S && S.v === 1 && Array.isArray(S.kids) && S.kids.length === 1 && S.kids[0], days = k && k.done && typeof k.done === 'object' && !Array.isArray(k.done) ? Object.keys(k.done).map(Number) : null;
+  if (!days || days.length > 30 || days.some(function (d) { return !(d >= 1 && d <= 30 && d % 1 === 0); })) return bad(400, 'state');
+  if ((prev.rev || 0) !== (Number(body.base) || 0)) return ok(Object.assign({ conflict: true }, orleView_(c)));   // играли на другом устройстве
+  var done = days.length;
+  if (done > acc.free && done > sum.done && !acc.active) return bad(402, 'subscription');   // уже пройденное после конца подписки не пропадает
+  var rev = (prev.rev || 0) + 1;
+  pksBlobSet_('orle:' + c.id, { rev: rev, s: s });
+  for (var d = sum.done + 1; d <= done; d++) pksEvent_('club_day_done', d, c.age_group);
+  pksBlobSet_('orlesum:' + c.id, { done: done, maker: !!(k.badges && k.badges.maker), at: pksNow_() });
+  return ok({ rev: rev, access: acc });
+}
+// отчёт для родителя: без дневника, настроения и черновиков; у 11–18 лет — ещё и без собственных текстов и решений
+function orleReport_(c) {
+  var v = orleView_(c), out = { v: 1, on: true, kids: [] };
+  if (!v.s) { v.s = null; return v; }
+  var S = JSON.parse(v.s), k = S.kids[0], done = {}, log = {}, young = c.age_group === '7-10';
+  Object.keys(k.done).forEach(function (d) { done[d] = { at: k.done[d].at }; });
+  Object.keys(k.log || {}).forEach(function (d) { var l = Object.assign({}, k.log[d], { fl: -1 }); if (!young) { l.made = []; l.ev = -1; l.fam = ''; } log[d] = l; });
+  out.lang = S.lang; out.kids.push({ name: k.name, age: v.age, done: done, log: log, badges: k.badges, ls: { 'orle-shot': (k.ls || {})['orle-shot'], 'orle-avatar': (k.ls || {})['orle-avatar'] } });
+  v.s = JSON.stringify(out); return v;
+}
 function clubDayAddDays_(iso, days) { return new Date(new Date(iso).getTime() + days * 864e5).toISOString(); }
 
 /* ---------- маршруты ---------- */
@@ -82,6 +124,8 @@ function clubRoute_(method, path, body, auth, lang, res, bad, ok) {
         days: p0 ? clubDaysState_(p0, st, subv) : null, access: { freeDays: st.freeDays, active: subv.active } });
     }
     if (!authed) return bad(401, 'pin');
+    if (sub === '/orle' && method === 'GET') return ok(orleView_(c));
+    if (sub === '/orle' && method === 'PUT') return orleSave_(c, body, bad, ok);
     if (sub === '/hero' && method === 'PUT') {
       var h = body.hero || {}, nick = String(h.nick || '').trim().slice(0, 24);
       if (!nick) return bad(400, 'nick');
@@ -176,6 +220,11 @@ function clubRoute_(method, path, body, auth, lang, res, bad, ok) {
     for (var dd in pp.days) { var r = pp.days[dd]; out[dd] = { started: r.s, done: r.d || null, shared: !!r.share, answers: r.share ? r.a : null }; }
     return ok({ name: kc.display_name, ageGroup: kc.age_group, progress: clubSummary_(pp), days: out });
   }
+  if (method === 'GET' && path === '/api/club/orle') return ok({ gift: orleGift_(fid), children: kids.map(function (x) { return Object.assign({ id: x.id }, orleSum_(x.id)); }) });
+  if ((m = path.match(/^\/api\/club\/child\/(\d+)\/orle$/)) && method === 'GET') {
+    var ko = kids.filter(function (x) { return x.id === Number(m[1]); })[0]; if (!ko) return bad(404, 'not_found');
+    return ok(orleReport_(ko));
+  }
   if (method === 'PUT' && path === '/api/club/project') {
     var pj = body.project || {}, cur = pksBlobGet_('proj:' + fid) || { created_at: pksNow_() };
     ['title', 'kind', 'descr', 'result', 'presentation'].forEach(function (k) { if (pj[k] != null) cur[k] = String(pj[k]).slice(0, 3000); });
@@ -264,6 +313,7 @@ function clubAdmin_(method, path, body, ok, bad) {
       return { id: f.id, email: f.email, parent_name: f.parent_name, created_at: f.created_at, children: ks.map(function (c) { var su = clubSummary_(clubProg_(c.id)); return { id: c.id, name: c.display_name, ageGroup: c.age_group, done: su.done, level: su.level }; }), sub: sv };
     }).sort(function (a, b) { return b.id - a.id; }));
   }
+  if (method === 'GET' && path === '/api/club/admin/orle') return ok(pksAll_('children').map(function (c) { var sm = orleSum_(c.id); return { id: c.id, done: sm.done, at: sm.at, prizes: orlePrizes_(sm, c.family_id) }; }));
   if (method === 'GET' && path === '/api/club/admin/subs') return ok(pksAll_('club_subs').slice().sort(function (a, b) { return b.id - a.id; }));
   if (method === 'GET' && path === '/api/club/admin/payments') return ok(pksAll_('club_pay').slice().sort(function (a, b) { return b.id - a.id; }));
   if (method === 'POST' && path === '/api/club/admin/pay') {
@@ -411,16 +461,16 @@ async function clubReminders(sendEmail, site, now) {
   var part = function (opt) { return new Intl.DateTimeFormat('en-CA', Object.assign({ timeZone: 'Asia/Almaty' }, opt)).format(now); };
   var today = part({ year: 'numeric', month: '2-digit', day: '2-digit' }), hr = Number(part({ hour: '2-digit', hourCycle: 'h23' }));
   var wd = new Date(today + 'T00:00:00Z').getUTCDay();   // 0 — воскресенье, как в кабинете родителя
-  var name = 'Поколение созидателей', sent = 0;
+  var name = 'Мир ÖRLE', sent = 0;
   for (var r of pksAll_('club_reminders').slice()) {
     try {
       if (r.freq === 'off' || r.last_sent === today || r.hour !== hr) continue;
       var due = r.weekday === wd || (r.freq === 'twice' && (r.weekday + 3) % 7 === wd);
       if (!due) continue;
       var f = pksFind_('families', function (x) { return x.id === r.family_id; }); if (!f || !f.email) continue;
-      var lines = pksAll_('children').filter(function (k) { return k.family_id === f.id; }).map(function (k) { var su = clubSummary_(clubProg_(k.id)); return '• ' + k.display_name + ': пройдено дней — ' + su.done + ' из 30' + (su.done < 30 ? ', следующий — день ' + Math.min(30, su.lastDay + 1) : ''); });
-      await sendEmail({ to: f.email, name: name, subject: 'Загляните в клуб, когда будет удобно',
-        body: 'Здравствуйте' + (f.parent_name ? ', ' + f.parent_name : '') + '!\n\nНапоминаем о клубе «Поколение созидателей». Пропуски — это нормально: прогресс сохраняется, и продолжить можно в любой день.\n\n' + lines.join('\n') + '\n\nОткрыть клуб: ' + site + '/club/\n\nНапоминания можно выключить или сделать реже в кабинете родителя → «Напоминания».' });
+      var lines = pksAll_('children').filter(function (k) { return k.family_id === f.id; }).map(function (k) { var su = orleSum_(k.id); return '• ' + k.display_name + ': пройдено дней — ' + su.done + ' из 30' + (su.done < 30 ? ', следующий — день ' + (su.done + 1) : ''); });
+      await sendEmail({ to: f.email, name: name, subject: 'Загляните в игру, когда будет удобно',
+        body: 'Здравствуйте' + (f.parent_name ? ', ' + f.parent_name : '') + '!\n\nНапоминаем об игре «Мир ÖRLE». Пропуски — это нормально: прогресс сохраняется, и продолжить можно в любой день.\n\n' + lines.join('\n') + '\n\nОткрыть игру: ' + site + '/club/\n\nНапоминания можно выключить или сделать реже в кабинете родителя → «Напоминания».' });
       pksUpdate_('club_reminders', r, { last_sent: today }); sent++;
     } catch (e) { pksLogErr_('clubReminders', e); }
   }
@@ -431,8 +481,8 @@ async function clubReminders(sendEmail, site, now) {
       if (s.status !== 'active' || s.notified_at || !s.ends_at || s.ends_at > soon || s.ends_at < nowIso) continue;
       if (pksAll_('club_subs').some(function (o) { return o.family_id === s.family_id && o.ends_at > s.ends_at && o.status === 'active'; })) continue;
       var f2 = pksFind_('families', function (x) { return x.id === s.family_id; }); if (!f2 || !f2.email) continue;
-      await sendEmail({ to: f2.email, name: name, subject: 'Подписка клуба заканчивается ' + s.ends_at.slice(0, 10),
-        body: 'Здравствуйте! Оплаченный период подписки «Поколение созидателей» заканчивается ' + s.ends_at.slice(0, 10) + '. Автоматического списания нет. Если захотите продолжить, продлите подписку в кабинете родителя: ' + site + '/club/\n\nПрогресс детей сохранится в любом случае.' });
+      await sendEmail({ to: f2.email, name: name, subject: 'Подписка «Мир ÖRLE» заканчивается ' + s.ends_at.slice(0, 10),
+        body: 'Здравствуйте! Оплаченный период подписки «Мир ÖRLE» заканчивается ' + s.ends_at.slice(0, 10) + '. Автоматического списания нет. Если захотите продолжить, продлите подписку в кабинете родителя: ' + site + '/club/\n\nПрогресс детей сохранится в любом случае.' });
       pksUpdate_('club_subs', s, { notified_at: pksNow_() }); sent++;
     } catch (e) { pksLogErr_('clubSubNotice', e); }
   }
@@ -443,7 +493,7 @@ async function clubReminders(sendEmail, site, now) {
    Платёжные записи остаются для бухгалтерии — без имён и ответов. */
 function clubDeleteFamily_(fid) {
   var ids = pksAll_('children').filter(function (c) { return c.family_id === fid; }).map(function (c) { return c.id; });
-  var keys = ['proj:' + fid]; ids.forEach(function (id) { keys.push('hero:' + id, 'prog:' + id); });
+  var keys = ['proj:' + fid]; ids.forEach(function (id) { keys.push('hero:' + id, 'prog:' + id, 'orle:' + id, 'orlesum:' + id); });
   keys.forEach(pksBlobDel_);
   pksDeleteRows_('club_team', function (t) { return ids.indexOf(t.child_id) >= 0; });
   pksDeleteRows_('club_reminders', function (r) { return r.family_id === fid; });

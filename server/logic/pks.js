@@ -107,7 +107,7 @@ function route(req) {
       return { child: c, diag: d };
     };
 
-    /* клуб «Поколение созидателей» — club.js */
+    /* игра «Мир ÖRLE» и кабинет семьи — club.js */
     if (path.indexOf('/api/club/') === 0) return club.clubRoute_(method, path, body, auth, lang, res, bad, ok);
     if (method === 'GET' && path === '/api/health') return ok({ ok: true, content: pksContent_().version });
     if (method === 'POST' && path === '/api/events') {

@@ -22,7 +22,7 @@ try {
 }
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml',
+  '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp',
   '.mp4': 'video/mp4', '.woff2': 'font/woff2',
 };
 const statFile = f => { try { const s = fs.statSync(f); return s.isFile() ? s : null; } catch { return null; } };
@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
   if (req.url.startsWith('/api/')) { handle(req, res); return; }
   let p;
   try { p = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400).end(); return; }
-  if (p === '/put' || p === '/club') { res.writeHead(302, { Location: p + '/' }).end(); return; }
+  if (p === '/put' || p === '/club' || p === '/orle') { res.writeHead(302, { Location: p + '/' }).end(); return; }
   if (p === '/test') p = '/test.html';
   if (p.endsWith('/')) p += 'index.html';
 

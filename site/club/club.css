@@ -167,3 +167,6 @@ label.check input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
 @keyframes fall { to { transform: translateY(520px) rotate(540deg); opacity: 0; } }
 .pin { font: 700 28px var(--display); text-align: center; letter-spacing: .4em; max-width: 200px; margin: 10px auto; display: block; }
 .admin .tile p { margin-bottom: 4px; }
+.world { width: 100%; height: auto; border-radius: 22px; display: block; margin: 14px 0; }
+.hero-age { text-align: center; } .hero-age img { height: 190px; width: 100%; object-fit: contain; }
+.kid-pic { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #E3EEF3; }

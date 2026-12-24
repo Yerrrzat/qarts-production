@@ -11,6 +11,7 @@ const { webcrypto } = require('node:crypto');
 
 const store = require('../store');
 store.open(':memory:');
+store.blobSet('club:settings', { freeDays: 7 });   // в новой игре по умолчанию 3 бесплатных дня, в старом сервере было 7
 const auth = require('../auth');
 const { pksHandle_ } = require('../logic/pks');
 const content = require('../logic/content');
