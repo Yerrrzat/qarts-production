@@ -19,9 +19,10 @@
     if (t === 'sc-for') { const f = val(n.getAttribute('list')), as = n.getAttribute('as'); return (s) => h(R.Fragment, null, ...(f(s) || []).map((it, i) => { const c = Object.create(s); c[as] = it; return h(R.Fragment, { key: i }, ...run(c)); })); }
     const at = []; let av = null, st = null, sf = null;
     for (const a of n.attributes) { const k = a.name; if (k.startsWith('hint-')) continue; if (k === 'data-av') { av = a.value; continue; } if (k === 'style') { if (a.value.indexOf('{{') < 0) st = css(a.value); else sf = val(a.value); continue; } const f = val(a.value), nm = NAMES[k] || (k.startsWith('aria-') || k.startsWith('data-') ? k : camel(k)); at.push([nm, k === 'aria-label' || k === 'alt' || k === 'placeholder' || k === 'title' ? (s) => { const v = f(s); return typeof v === 'string' ? G.tr(v) : v; } : f]); }
-    const C = t.startsWith('orle-') ? CUSTOM[t.slice(5)] : null, isNav = t === 'nav' && n.getAttribute('aria-label') === 'Главное меню';
+    const C = t.startsWith('orle-') ? CUSTOM[t.slice(5)] : null, grow = n.getAttribute('aria-label') === 'Герой игрока', isNav = t === 'nav' && n.getAttribute('aria-label') === 'Главное меню';
     return (s) => { const p = {}; for (const [k, f] of at) p[k] = f(s); p.style = st || (sf ? css(sf(s)) : undefined); if (!p.style) delete p.style; let c = kids.length ? run(s) : null; const V = s.G;
       if (av === 'name') c = [V.name]; else if (av) p.src = V[av]; if (t === 'img') { if (p.src === 'a/kid_head.webp') p.src = V.head; else if (p.src === 'a/kid_full.webp') p.src = V.full; else if (!['ages', 'hero', 'register'].includes(G.route())) p.src = G.art(p.src); if (!p.alt) p.alt = ''; p.draggable = false; }
+      if (grow && G.route() !== 'profile') p.style = Object.assign({}, p.style, { transform: `scale(${G.grow()})`, transformOrigin: '50% 100%' });
       if (C) return h(C, Object.assign(p, { G: V, scope: s }), ...(c || [])); if (isNav && L.phone) { p.style = Object.assign({}, p.style, { position: 'absolute' }); return navBox ? ReactDOM.createPortal(h('nav', p, ...(c || [])), navBox) : h('nav', p, ...(c || [])); } return h(NAMES[t] || t, p, ...(c || [])); };
   }
   const cache = {}; const VOID = /<(input|img|br)([^>]*?)\/?>/g;
@@ -72,6 +73,14 @@
   const BACK = { growth: 1, heroes: 1, arlan: 1, emotions: 1, ages: 1, subscription: 1 };
   const read = () => { const r = (location.hash || '').slice(1); return ROUTES[r] ? r : ''; };
   const libs = {}; function lib(u) { return libs[u] || (libs[u] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
+  /* герой ребёнка в другом возрасте: лицо, цвета и вещи остаются, а чего в этом возрасте нет, заменяется похожим */
+  window.OrleFitAge = (from, a, A) => { const c = A.CAT[a], d = A.DEF[a], s = Object.assign({}, from, { age: a }), gl = ['bob', 'long', 'braids', 'pony', 'bun'], ok = (x) => (gl.indexOf(x) >= 0) === !!s.g;
+    ['hair', 'top', 'low', 'shoe'].forEach((k) => { if (c[k].indexOf(s[k]) < 0) s[k] = d[k]; }); ['pin', 'medals', 'watch', 'patch'].forEach((k) => { if (s[k] && c.rare.indexOf(k) < 0) s[k] = 0; }); ['head', 'gl', 'bag'].forEach((k) => { if (s[k] && c[k].indexOf(s[k]) < 0) s[k] = d[k]; });
+    if (!ok(s.hair) && ok(from.hair)) s.hair = c.hair.filter(ok)[0] || s.hair; if (a === 2 && s.top === 'hoodie') s.top = 'tech'; if (a < 2 && s.top === 'tech') s.top = 'hoodie'; return s; };
+  /* программа ребёнка сменилась — один раз перерисовываем сохранённого героя под новый возраст */
+  let aging = false;
+  const grown = () => { const k = G.k(); if (aging || G.report || !k.ls['orle-avatar'] || G.avatarAge() === k.age) return; aging = true;
+    lib('js/avgeo.js').then(() => lib('js/avkit.js')).then(() => { const A = window.OrleAvatar, E = A.make(); if (!E || G.k() !== k || G.avatarAge() === k.age) return; const s = window.OrleFitAge(JSON.parse(k.ls['orle-avatar']), k.age, A), sh = A.shots(E, s); if (!sh.full || !sh.head) return; k.ls['orle-shot'] = JSON.stringify(sh); k.ls['orle-avatar'] = JSON.stringify(s); G.commit(); }).catch(() => {}); };
   class Safe extends R.Component { constructor(p) { super(p); this.state = { e: 0 }; } static getDerivedStateFromError() { return { e: 1 }; } componentDidCatch(e) { console.error(e); } render() { return this.state.e ? h('div', { style: { position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: '#173F50' } }, h('button', { className: 'cta', onClick: () => { this.setState({ e: 0 }); G.nav('map'); } }, G.tr('Вернуться на карту'))) : this.props.children; } }
   /* ---------- «Поверни телефон» ---------- */
   function Turn() {
@@ -83,6 +92,7 @@
     const [route, setRoute] = R.useState(() => { const r0 = read(), r = (r0 === 'play' || r0 === 'mission') && G.locked(G.sel()) ? 'map' : r0; const on = G.S().on; if (G.report) return 'growth'; if (G.cloud && !on) return r === 'hero' ? r : 'welcome'; return !on && !['admin'].includes(r) ? (r === 'hero' || r === 'register' ? r : 'welcome') : r && (on || FREE.includes(r)) ? r : on ? 'map' : 'welcome'; }), [, tick] = R.useReducer((x) => x + 1, 0), [ready, setReady] = R.useState(!!window.OrleAvatar), [nb, setNb] = R.useState(null), box = R.useRef(null), wrap = R.useRef(null), [key, setKey] = R.useState(0);
     navBox = nb; G.setRoute(route); measure(route);
     R.useEffect(() => G.sub(tick), []);
+    R.useEffect(() => { if (route !== 'hero' && route !== 'play') grown(); });
     R.useEffect(() => { let t; const f = () => { clearTimeout(t); t = setTimeout(tick, 60); }; addEventListener('resize', f); const g = () => { const r = read(); if (r && r !== G.route()) go(r, true); }; addEventListener('hashchange', g); return () => { removeEventListener('resize', f); removeEventListener('hashchange', g); }; }, []);
     const go = (r, quiet) => { if (!ROUTES[r]) return; if (G.report && r !== 'growth') { location.href = G.CLUB + '/family'; return; } if (r === 'register' && G.cloud) r = 'hero'; if ((r === 'play' || r === 'mission') && G.locked(G.sel())) { G.open('pay'); if (G.route() === 'map') { history.replaceState(null, '', '#map'); return; } r = 'map'; } if (r === 'welcome' && G.S().on) r = 'map'; if (!G.S().on && !FREE.includes(r)) r = 'welcome'; if (r === 'reward' && !G.last()) r = 'map'; const same = r === G.route(); if (!same || r === 'mission' || r === 'play') { G.setRoute(r); setKey((k) => k + 1); setRoute(r); if (!same) { G.snd(r === 'flight' ? 'flap' : 'whoosh', { d: .3 }); try { history[quiet ? 'replaceState' : 'pushState'](null, '', '#' + r); } catch (e) { location.hash = r; } } } if (G.dlg() && !['level', 'diploma', 'pay'].includes(G.dlg().k)) G.close(); G.emit(); };
     G.setNav((r) => { if (r !== 'mission') { if (r !== 'reward' && r !== 'finance' && r !== 'play') G.setSelQuiet && G.setSelQuiet(0); } go(r); });
